@@ -1,4 +1,4 @@
-# لقمه | lughme — نسخه‌ی ۲٫۵٫۱ (بسته‌ی GitHub Pages)
+# لقمه | lughme — نسخه‌ی ۲٫۵٫۲ (بسته‌ی GitHub Pages)
 
-فایل‌ها: `index.html` (خود برنامه)، `manifest.webmanifest`، `sw.js`، پوشه‌ی `icons`.
-همه‌ی فایل‌ها و پوشه‌ی `icons` را کنار هم و در ریشه‌ی مخزن آپلود کنید.
+فایل‌ها: `index.html` (خود برنامه)، `manifest.webmanifest`، `sw.js`.
+همه‌ی فایل‌ها و سه فایل آیکون (`icon-192.png`، `icon-512.png`، `maskable-512.png`) را کنار هم و در ریشه‌ی مخزن آپلود کنید.
