@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#1F5A2E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="لقمه">
+<meta name="apple-mobile-web-app-title" content="لقمه|lughme">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>لقمه|lughme</title>
@@ -360,9 +360,15 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 
 .next-badge { background: var(--chain); color: #fff; }
 
+/* v2.6: لوگوی کوچک بالا وسط، نسخه‌ی روزانه، هشدار پررنگ پشتیبان */
+#topbar { position: relative; }
+#top-logo { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 8px; pointer-events: none; box-shadow: 0 1px 3px rgba(21, 26, 45, .18); }
+.task-row.danger p { color: var(--danger); font-weight: 600; }
+.task-row.danger p::before { content: '⚠ '; }
+
 </style>
 <div id="app">
-  <header id="topbar"><h1>امروز</h1><span class="sub"></span></header>
+  <header id="topbar"><h1>امروز</h1><img id="top-logo" alt="" aria-hidden="true" width="32" height="32" src="data:image/png;base64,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"><span class="sub"></span></header>
   <main id="view"></main>
 </div>
 <nav id="tabs" aria-label="بخش‌های برنامه"><div class="inner"></div></nav>
@@ -390,7 +396,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 
   /* ========================= Config ========================= */
   const CONFIG = {
-    APP_VERSION: '2.5.2',
+    APP_VERSION: '2.7.1',
     APP_NAME: 'لقمه|lughme',
     FILE_NAME: 'lughme',
     STORAGE_KEY: 'lughmeh:v1',
@@ -627,7 +633,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     s.settings.semiFromCycle = Number.isInteger(semi) && semi > 0 ? semi : CONFIG.DEFAULTS.semiFromCycle;
     if (st.scoreV3 !== true && s.settings.semiFromCycle === 6) s.settings.semiFromCycle = CONFIG.DEFAULTS.semiFromCycle; // مهاجرت به امتیازدهی ۱۰۰تایی
     s.settings.proHabitCount = Number.isInteger(st.proHabitCount) && st.proHabitCount > 0 ? st.proHabitCount : CONFIG.DEFAULTS.proHabitCount;
-    s.settings.backupEvery = [0, 3, 7, 14, 30].indexOf(st.backupEvery) >= 0 ? st.backupEvery : 7; // یادآور پشتیبان (روز؛ ۰ = خاموش)
+    s.settings.backupEvery = [0, 1, 3, 7, 14, 30].indexOf(st.backupEvery) >= 0 ? st.backupEvery : 7; // یادآور پشتیبان (روز؛ ۰ = خاموش)
     s.settings.chainSort = ['manual', 'time', 'alpha', 'created'].indexOf(st.chainSort) >= 0 ? st.chainSort : 'manual';
     s.settings.fontScale = [1, 1.15, 1.3].indexOf(st.fontScale) >= 0 ? st.fontScale : 1;
     const rs = Array.isArray(st.reasons) ? st.reasons.map((x) => String(x || '').trim().slice(0, 30)).filter((x, i, a) => x && a.indexOf(x) === i && x !== CONFIG.OTHER_REASON).slice(0, 12) : [];
@@ -1832,6 +1838,30 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     else if (e !== null && total >= e) status = 'EMERGENCY';
     return { unit: true, total: total, planned: planned, status: status };
   }
+  // اگر همه‌ی مرحله‌های یک عادت دارای واحد در زنجیره‌ها انجام شود (به‌علاوه‌ی extra برای مرحله‌ای که هنوز افزوده نشده)،
+  // مجموع عددها به کدام لقمه می‌رسد؟ short=true یعنی به لقمه‌ی کوچک نمی‌رسد (هشدار توصیه‌ای، نه مانع).
+  function chainPlanReach(state, habitId, extra) {
+    const hb = habitById(state, habitId);
+    if (!hb || !hb.hasUnit || hb.negative) return null;
+    const add = typeof extra === 'number' && Number.isFinite(extra) && extra > 0 ? extra : 0;
+    const steps = habitSteps(state, habitId);
+    if (!steps.length && !add) return null;
+    const total = steps.reduce((a, t) => a + (t.amount || 0), 0) + add;
+    const cyc = activeCycle(state);
+    const g = (cyc && cyc.goals.find((x) => x.habitId === habitId)) || hb;
+    const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+    const sm = num(g.small), sp = num(g.special), em = g.noEmergency ? null : num(g.emergency);
+    let reach = null;
+    if (sm !== null && total >= sm) reach = 'SMALL';
+    else if (sp !== null && total >= sp) reach = 'SPECIAL';
+    else if (em !== null && total >= em) reach = 'EMERGENCY';
+    return { habitId: habitId, name: hb.name, unit: hb.unit || '', total: total, small: sm, special: sp, emergency: em, reach: reach, short: sm !== null && reach !== 'SMALL' };
+  }
+  function chainPlanGaps(state) {
+    const ids = [];
+    (state.chains || []).forEach((c) => c.steps.forEach((t) => { if (ids.indexOf(t.habitId) < 0) ids.push(t.habitId); }));
+    return ids.map((id) => chainPlanReach(state, id, 0)).filter((r) => r && r.short);
+  }
   // هماهنگ‌کردن ثبت روزانه‌ی عادت با مرحله‌های زنجیره.
   // بدون واحد: همه‌ی بخش‌ها تیک خورد → لقمه کوچک. دارای واحد: مجموع عددهای انجام‌شده با لقمه‌ها سنجیده می‌شود.
   // ثبت‌های دستی کاربر هیچ‌وقت دست نمی‌خورند؛ فقط ثبت‌هایی که خودِ زنجیره ساخته (viaChain) تغییر می‌کنند یا پاک می‌شوند.
@@ -1963,7 +1993,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     effectiveEnd: effectiveEnd, nextCycleNumber: nextCycleNumber, firstFreeDate: firstFreeDate,
     startCycle: startCycle, addPaperCycle: addPaperCycle, addHabitToPaperCycle: addHabitToPaperCycle, setPaperStatus: setPaperStatus, isPaperDay: isPaperDay, isPaperDate: isPaperDate, extendCycle: extendCycle, closeCycle: closeCycle, reopenableCycle: reopenableCycle, reopenCycle: reopenCycle, updateCycle: updateCycle, orphanedLogCount: orphanedLogCount, deleteCycle: deleteCycle, deleteHabit: deleteHabit, cycleLogsToDelete: cycleLogsToDelete,
     STAGES: STAGES, setStage: setStage, previousCycle: previousCycle, blockReasons: blockReasons, startOptions: startOptions,
-    chainStats: chainStats, moveChain: moveChain, sortedChains: sortedChains, todayGroup: todayGroup, isTime: isTime, habitChainTotal: habitChainTotal, chainGaps: chainGaps, chainById: chainById, chainsUnlocked: chainsUnlocked, addChain: addChain, renameChain: renameChain, deleteChain: deleteChain, addStep: addStep, removeStep: removeStep, moveStep: moveStep, stepDone: stepDone, chainProgress: chainProgress, habitSteps: habitSteps, habitChainComplete: habitChainComplete, setStepDone: setStepDone, completeChain: completeChain, resetChain: resetChain, chainsWithoutMalake: chainsWithoutMalake,
+    chainStats: chainStats, moveChain: moveChain, sortedChains: sortedChains, todayGroup: todayGroup, isTime: isTime, habitChainTotal: habitChainTotal, chainGaps: chainGaps, chainPlanReach: chainPlanReach, chainPlanGaps: chainPlanGaps, chainById: chainById, chainsUnlocked: chainsUnlocked, addChain: addChain, renameChain: renameChain, deleteChain: deleteChain, addStep: addStep, removeStep: removeStep, moveStep: moveStep, stepDone: stepDone, chainProgress: chainProgress, habitSteps: habitSteps, habitChainComplete: habitChainComplete, setStepDone: setStepDone, completeChain: completeChain, resetChain: resetChain, chainsWithoutMalake: chainsWithoutMalake,
     getLog: getLog, setLog: setLog, inRecovery: inRecovery, clearLog: clearLog, setNote: setNote, dayProgress: dayProgress,
     cycleStats: cycleStats, logOnTime: logOnTime, cycleScore: cycleScore, needsReason: needsReason, setReason: setReason, pendingReasons: pendingReasons, setReasons: setReasons, reasonStats: reasonStats, phaseQuality: phaseQuality, cycleComparison: cycleComparison, habitAnalysis: habitAnalysis, warningsHistory: warningsHistory, analysisInsights: analysisInsights, logsCSV: logsCSV, weekdayQuality: weekdayQuality, weeklyTrend: weeklyTrend, cycleWarnings: cycleWarnings, exportJSON: exportJSON, importJSON: importJSON, summarize: summarize,
   };
@@ -2141,6 +2171,55 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       this.write(arr);
     },
   };
+  // نسخه‌ی روزانه: روزی یک نسخه (به وقت تهران) در IndexedDB، ۱۴ روز آخر. نسخه‌ی امروز هنگام خروج به‌روز می‌شود.
+  const DAILY = {
+    DB: 'lughmeh-daily', ST: 'snaps', MAX: 14, items: [], ready: false, busy: false, failed: false,
+    open() {
+      return new Promise((res, rej) => {
+        try { const q = indexedDB.open(this.DB, 1); q.onupgradeneeded = () => { q.result.createObjectStore(this.ST, { keyPath: 'day' }); }; q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); } catch (e) { rej(e); }
+      });
+    },
+    async load() {
+      const db = await this.open();
+      const items = await new Promise((res, rej) => { const r = db.transaction(this.ST).objectStore(this.ST).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); });
+      db.close(); items.sort((a, b) => (a.day < b.day ? -1 : 1)); this.items = items; this.ready = true;
+    },
+    // force=true: نسخه‌ی امروز را حتی اگر هست به‌روز کن (هنگام خروج)
+    async save(force) {
+      if (this.busy || !Store.ok) return;
+      this.busy = true;
+      try {
+        if (!this.ready) await this.load();
+        if (!S.habits.length && !S.cycles.length && !S.logs.length) return;
+        const day = C.todayISO(); const had = this.items.some((x) => x.day === day);
+        if (had && !force) return;
+        const entry = { day: day, at: new Date().toISOString(), summary: C.summarize(S), json: JSON.stringify(S) };
+        const db = await this.open();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(this.ST, 'readwrite'); const st = tx.objectStore(this.ST);
+          st.put(entry);
+          const keys = this.items.map((x) => x.day).filter((d) => d !== day).concat([day]).sort();
+          keys.slice(0, Math.max(0, keys.length - this.MAX)).forEach((k) => st.delete(k));
+          tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+        });
+        db.close(); await this.load(); this.failed = false;
+        if (!had) softRefreshPrefs();
+      } catch (e) { this.failed = true; } finally { this.busy = false; }
+    },
+  };
+  // «ذخیره‌ی پایدار»: درخواست از مرورگر که داده‌ی سایت را هنگام کمبود فضا پاک نکند
+  const PERSIST = {
+    state: 'unknown',
+    async check(ask) {
+      try {
+        if (!navigator.storage || !navigator.storage.persisted) { this.state = 'unsupported'; return; }
+        let p = await navigator.storage.persisted();
+        if (!p && ask && navigator.storage.persist) p = await navigator.storage.persist();
+        this.state = p ? 'yes' : 'no';
+      } catch (e) { this.state = 'unsupported'; }
+    },
+  };
+  function softRefreshPrefs() { try { const a = document.activeElement; if (ui.tab === 'prefs' && !ui.sheet && !(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) render(); } catch (e) { /* ignore */ } }
   const ui = { tab: 'today', date: null, today: C.todayISO(), dashCycle: null, openCycle: null, showInactive: false, sheet: null, anTab: 'report', anCmp: 'prev', anHabit: 'all', anScope: 'cycle', prefTab: null, todayTab: null };
   const TABS = [
     ['today', 'امروز'], ['dashboard', 'داشبورد'], ['habits', 'عادت‌ها'], ['cycles', 'دوره‌ها'], ['prefs', 'تنظیمات'],
@@ -2295,7 +2374,8 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   function backupTask() {
     if (!backupStale()) return null;
     const d = backupDays();
-    return { id: 'backup', short: 'پشتیبان', tone: 'warn', btn: 'ارسال پشتیبان', text: d === null ? 'هنوز پشتیبان بیرونی نگرفته‌ای؛ داده‌ها فقط روی همین گوشی‌اند.' : fa(d) + ' روز از آخرین پشتیبان گذشته است.', go: shareBackup };
+    const n = S.settings.backupEvery;
+    return { id: 'backup', short: 'پشتیبان', tone: (d !== null && d >= 2 * n) ? 'danger' : 'warn', btn: 'ارسال پشتیبان', text: d === null ? 'هنوز پشتیبان بیرونی نگرفته‌ای؛ داده‌ها فقط روی همین گوشی‌اند.' : (d >= 2 * n ? 'مدت زیادی از آخرین پشتیبان گذشته است (' + fa(d) + ' روز). ' : fa(d) + ' روز از آخرین پشتیبان گذشته است. ') + 'یک فایل پشتیبان بگیر.', go: shareBackup };
   }
 
   /* ------------------------- Screen: امروز ------------------------ */
@@ -2362,7 +2442,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       const yp = ycyc ? C.dayProgress(S, ycyc, yd) : null;
       if (yp && yp.logged < yp.total) tasks.push({ id: 'yesterday', short: 'دیروز', tone: '', btn: 'ثبت دیروز', text: 'تا ساعت ' + fa(CFG.SAME_DAY_GRACE_HOURS) + ' بامداد، ثبت دیروز هنوز «هم‌روز» حساب می‌شود (' + fa(yp.total - yp.logged) + ' عادت ثبت‌نشده).', go: () => { ui.date = yd; render(); } });
     }
-    if (C.chainsUnlocked(S) || S.chains.length) {
+    if (C.chainsUnlocked(S)) {
       const late = date < today || new Date().getHours() >= 20;
       const gaps = late ? C.chainGaps(S, date) : [];
       if (gaps.length) {
@@ -2397,7 +2477,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
 
     const goals = cyc.goals.filter((g) => { const hb = C.habitById(S, g.habitId); return hb && hb.active; });
     if (!goals.length) root.append(h('div', { class: 'notice' }, 'عادت فعالی در این دوره نیست.'));
-    const liveChains = (C.chainsUnlocked(S) || S.chains.length) ? S.chains.filter((c) => c.active && c.steps.length) : [];
+    const liveChains = C.chainsUnlocked(S) ? S.chains.filter((c) => c.active && c.steps.length) : [];
     const orderedGoals = () => {
       const key = date + '|' + cyc.id;
       if (ui.orderHold && ui.orderKey === key && ui.orderIds) { const m = {}; goals.forEach((g) => { m[g.habitId] = g; }); const ids = ui.orderIds.filter((id) => m[id]); goals.forEach((g) => { if (ids.indexOf(g.habitId) < 0) ids.push(g.habitId); }); return ids.map((id) => m[id]); }
@@ -2500,6 +2580,11 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       return h('form', { class: 'stack', onsubmit: (e) => { e.preventDefault(); save.click(); } }, field('نام زنجیره', name), field('ساعت حدودی انجام (اختیاری)', tm, 'برای مرتب‌سازی بر اساس ساعت و نشان «بعدی».'), err, h('div', { class: 'actions' }, save, h('button', { class: 'btn', type: 'button', onclick: api.close }, 'انصراف')));
     });
   }
+  function planText(r) {
+    const u = r.unit ? ' ' + r.unit : '';
+    const what = r.reach === 'SPECIAL' ? 'فقط «لقمه ویژه» ثبت می‌شود' : r.reach === 'EMERGENCY' ? 'فقط «لقمه اضطراری» ثبت می‌شود' : 'هیچ لقمه‌ای ثبت نمی‌شود و باید خودت وارد کنی';
+    return 'جمع مرحله‌های «' + r.name + '» ' + fa(r.total) + u + ' است ولی لقمه کوچک ' + fa(r.small) + u + ' است؛ با انجام همه‌ی مرحله‌ها ' + what + '. (فقط هشدار است.)';
+  }
   function openStepSheet(chain) {
     openSheet('افزودن مرحله به ' + chain.name, (api) => {
       const hs = S.habits.filter((x) => x.active && !x.negative);
@@ -2508,13 +2593,20 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       const amt = h('input', { class: 'input', id: 'step-amount', inputmode: 'decimal', autocomplete: 'off', placeholder: 'فقط عدد' });
       const amtField = field('مقدار انجام‌شده در این مرحله', amt, 'فقط عدد؛ واحد خودش کنار عدد نشان داده می‌شود. مجموع عددهای انجام‌شده‌ی عادت در همه‌ی مرحله‌ها با لقمه‌ها سنجیده می‌شود.');
       const syncAmt = () => { const hb = C.habitById(S, sel.value); amtField.hidden = !(hb && hb.hasUnit); const lb = amtField.querySelector('label'); if (lb && hb && hb.unit) lb.textContent = 'مقدار انجام‌شده در این مرحله (' + hb.unit + ')'; };
-      sel.addEventListener('change', syncAmt); setTimeout(syncAmt, 0);
+      const planWarn = h('div', { class: 'notice warn small', id: 'step-warn', hidden: true });
+      const syncWarn = () => {
+        const hb = C.habitById(S, sel.value); const n = C.parseNum(amt.value);
+        const r = hb && hb.hasUnit && n ? C.chainPlanReach(S, hb.id, n) : null;
+        planWarn.hidden = !(r && r.short); if (r && r.short) planWarn.textContent = planText(r);
+      };
+      amt.addEventListener('input', syncWarn); sel.addEventListener('change', () => { syncAmt(); syncWarn(); });
+      setTimeout(syncAmt, 0);
       const err = errBox();
       const save = h('button', { class: 'btn primary', type: 'button', id: 'step-save', onclick: () => { try { C.addStep(S, chain.id, sel.value, label.value, amt.value); commit(); api.close(); } catch (e) { showErr(err, e.message); } } }, 'افزودن به انتهای زنجیره');
       if (!hs.length) return h('div', { class: 'notice' }, 'عادت فعالِ غیرسلبی نداری.');
       return h('form', { class: 'stack', onsubmit: (e) => { e.preventDefault(); save.click(); } },
         field('عادت', sel),
-        amtField,
+        amtField, planWarn,
         field('عنوان بخش (اختیاری)', label, 'اگر فقط بخشی از عادت را در این زنجیره انجام می‌دهی، همان بخش را بنویس؛ مثلاً «سلام و صدقه» برای عادت «ارتباط با امام زمان».'),
         err, h('div', { class: 'actions' }, save, h('button', { class: 'btn', type: 'button', onclick: api.close }, 'انصراف')));
     });
@@ -2529,14 +2621,11 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   function screenChains() {
     const root = h('div', { class: 'stack' });
     root.append(h('div', { class: 'row' }, tabBtn('habits', 'بازگشت به عادت‌ها', 'ghost')));
-    const unlocked = C.chainsUnlocked(S);
-    if (!unlocked && !S.chains.length) {
-      root.append(emptyState('زنجیره عادت', fa(C.activeHabits(S).length) + ' از ' + fa(S.settings.proHabitCount) + ' عادت فعال برای باز شدن زنجیره عادت. وقتی عادت‌هایت زیاد شد، می‌توانی آن‌ها را پشت‌سر‌هم در یک زنجیره (مثل صبح یا خواب) بچینی و با یک لمس ثبت کنی.', null));
-      return root;
-    }
+    if (!C.chainsUnlocked(S)) return root; // قابلیت مخفی است؛ داده‌ی زنجیره‌ها نگه داشته می‌شود
     root.append(h('button', { class: 'btn primary block', type: 'button', id: 'new-chain', 'aria-label': 'زنجیره‌ی جدید', title: 'زنجیره‌ی جدید', onclick: () => openChainNameSheet(null) }, icon('plus', 24)));
     if (!S.chains.length) root.append(emptyState('هنوز زنجیره‌ای نداری', 'یک زنجیره بساز و عادت‌ها یا بخشی از عادت‌ها را به ترتیب به آن اضافه کن؛ مثلاً زنجیره خواب: مسواک، وضو، سلام و صدقه.', null));
     const weak = new Set(C.chainsWithoutMalake(S).map((c) => c.id));
+    C.chainPlanGaps(S).forEach((r) => root.append(h('div', { class: 'notice warn small', 'data-plan-gap': r.habitId }, planText(r))));
     if (S.chains.length > 1) root.append(chainSortBar());
     const manual = (S.settings.chainSort || 'manual') === 'manual';
     C.sortedChains(S).forEach((ch) => {
@@ -2588,7 +2677,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     }));
     const card = h('section', { class: 'card habit-card', 'data-habit-card': goal.habitId, 'aria-label': goal.name },
       h('div', { class: 'habit-head' }, h('h3', {}, goal.name), levelChip(goal.level)),
-      (() => { const cs = S.chains.filter((c) => c.active && c.steps.some((t) => t.habitId === goal.habitId)); return cs.length ? h('div', { class: 'tiny chain-tag' }, '⛓ ' + cs.map((c) => c.name).join('، ')) : null; })(),
+      (() => { const cs = C.chainsUnlocked(S) ? S.chains.filter((c) => c.active && c.steps.some((t) => t.habitId === goal.habitId)) : []; return cs.length ? h('div', { class: 'tiny chain-tag' }, '⛓ ' + cs.map((c) => c.name).join('، ')) : null; })(),
       rec ? h('div', { class: 'notice' }, 'این عادت در فاز بازیابی است. تا «پایان بازیابی» را نزنی، فقط همین دو گزینه را داری.') : null,
       grid);
     if (log && CFG.REASON_STATUSES.indexOf(log.status) >= 0 && !C.isPaperDate(S, date)) {
@@ -3206,6 +3295,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     return out;
   }
   function chainStatsCard(cyc, today) {
+    if (!C.chainsUnlocked(S)) return null;
     const st = C.chainStats(S, cyc, today);
     if (!st.length) return null;
     const rows = st.map((x) => {
@@ -3348,7 +3438,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   function screenHabits() {
     const root = h('div', { class: 'stack' });
     root.append(h('button', { class: 'btn primary block', type: 'button', 'aria-label': 'عادت جدید', title: 'عادت جدید', id: 'new-habit', onclick: () => openHabitSheet(null) }, icon('plus', 24)));
-    root.append(h('a', { class: 'btn block chain-link', href: '#chains', id: 'open-chains' }, '⛓ زنجیره‌های عادت' + (S.chains.length ? ' (' + fa(S.chains.length) + ')' : (C.chainsUnlocked(S) ? '' : ' · با ' + fa(S.settings.proHabitCount) + ' عادت فعال باز می‌شود'))));
+    if (C.chainsUnlocked(S)) root.append(h('a', { class: 'btn block chain-link', href: '#chains', id: 'open-chains' }, '⛓ زنجیره‌های عادت' + (S.chains.length ? ' (' + fa(S.chains.length) + ')' : '')));
     const actives = S.habits.filter((x) => x.active);
     const inactives = S.habits.filter((x) => !x.active);
     if (!S.habits.length) {
@@ -4264,9 +4354,11 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       h('p', { class: 'small muted' }, 'داده‌ها فقط روی همین گوشی و در همین مرورگر ذخیره می‌شوند. با پاک شدن اطلاعات مرورگر از بین می‌روند، پس هر چند وقت یک بار پشتیبان بگیر.'),
       h('div', { class: 'small' }, 'آخرین پشتیبان: ', h('b', {}, last)),
       h('div', { class: 'small muted' }, fa(S.habits.length) + ' عادت · ' + fa(S.cycles.length) + ' دوره · ' + fa(S.logs.length) + ' ثبت'),
+      h('div', { class: 'small', id: 'persist-line' }, 'ذخیره‌ی پایدار: ', h('b', {}, PERSIST.state === 'yes' ? 'فعال' : PERSIST.state === 'no' ? 'فعال نیست' : PERSIST.state === 'unsupported' ? 'پشتیبانی نمی‌شود' : 'در حال بررسی'),
+        PERSIST.state === 'no' ? h('span', { class: 'muted' }, ' — مرورگر ممکن است هنگام کمبود فضا داده‌ها را پاک کند؛ پشتیبان فایل بگیر یا برنامه را نصب کن.') : null),
       h('div', { class: 'field' }, h('label', { for: 'backup-every' }, 'یادآور پشتیبان'),
         h('select', { class: 'input', id: 'backup-every', onchange: (e) => { S.settings.backupEvery = Number(e.target.value); commit(); toast('ذخیره شد'); } },
-          [[0, 'خاموش'], [3, 'هر ۳ روز'], [7, 'هر ۷ روز'], [14, 'هر ۱۴ روز'], [30, 'هر ۳۰ روز']].map((o) => h('option', { value: String(o[0]), selected: S.settings.backupEvery === o[0] }, o[1])))),
+          [[0, 'خاموش'], [1, 'هر روز'], [3, 'هر ۳ روز'], [7, 'هر ۷ روز'], [14, 'هر ۱۴ روز'], [30, 'هر ۳۰ روز']].map((o) => h('option', { value: String(o[0]), selected: S.settings.backupEvery === o[0] }, o[1])))),
       h('div', { class: 'row' },
         h('button', { class: 'btn primary', type: 'button', id: 'share-backup', onclick: shareBackup }, icon('share', 20), 'ارسال پشتیبان'),
         h('button', { class: 'btn', type: 'button', onclick: exportFile }, 'دریافت فایل پشتیبان'),
@@ -4283,6 +4375,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     sections.general.push(libraryCard());
     sections.general.push(h('section', { class: 'card stack', id: 'font-card' }, h('h2', {}, 'اندازه‌ی متن'),
       h('div', { class: 'row seg', role: 'radiogroup', 'aria-label': 'اندازه‌ی متن' }, [[1, 'عادی'], [1.15, 'بزرگ'], [1.3, 'بزرگ‌تر']].map((o) => h('button', { class: 'btn sm' + (S.settings.fontScale === o[0] ? ' primary' : ''), type: 'button', role: 'radio', 'aria-checked': S.settings.fontScale === o[0] ? 'true' : 'false', 'data-fs': String(o[0]), onclick: () => { S.settings.fontScale = o[0]; commit(); } }, o[1])))));
+    sections.data.push(dailyBackupCard());
     sections.data.push(autoBackupCard());
     sections.lock.push(lockCard());
     sections.support.push(supportCard());
@@ -4361,7 +4454,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     ov.replaceChildren(...kids); lockDots();
     const pw = document.getElementById('ov-pass'); if (pw) pw.focus();
   }
-  function lockHide() { const ov = document.getElementById('lock-ov'); if (ov) ov.hidden = true; if (!ui.sheet) document.body.classList.remove('sheet-open'); lk.fails = 0; lk.entered = ''; }
+  function lockHide() { const ov = document.getElementById('lock-ov'); if (ov) ov.hidden = true; if (!ui.sheet) document.body.classList.remove('sheet-open'); lk.fails = 0; lk.entered = ''; setTimeout(maybeWhatsNew, 0); }
   async function lockTry() {
     if (Date.now() < lk.until) { lockMsg('کمی صبر کن و دوباره امتحان کن'); lk.entered = ''; lockDots(); return; }
     let ok = false; try { ok = await lockCheck(lk.entered); } catch (e) { ok = false; }
@@ -4512,6 +4605,56 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       return h('div', { class: 'stack' }, body, dots, nav);
     });
   }
+  // تازه‌های نسخه: بعد از به‌روزرسانی فقط یک‌بار نشان داده می‌شود (آخرین نسخه‌ی دیده‌شده در localStorage، بیرون از داده‌ها).
+  // chain:true = فقط وقتی قابلیت زنجیره باز است نمایش داده می‌شود.
+  const SEEN_KEY = 'lughmeh:seenversion';
+  const CHANGELOG = [
+    { v: '2.6.0', items: [
+      'نسخه‌ی روزانه: برنامه روزی یک نسخه از داده‌هایت نگه می‌دارد (۱۴ روز آخر) و از تنظیمات، بخش «داده‌ها»، قابل بازیابی است.',
+      'ذخیره‌ی پایدار: برنامه از مرورگر می‌خواهد داده‌هایت را هنگام کمبود فضا پاک نکند؛ وضعیتش در تنظیمات نوشته می‌شود.',
+      'یادآور پشتیبان حالا گزینه‌ی «هر روز» دارد و اگر پشتیبان خیلی عقب بیفتد، هشدار قرمز می‌شود.',
+      'لوگوی برنامه بالای همه‌ی صفحه‌ها.',
+      { t: 'هنگام افزودن مرحله به زنجیره، اگر جمع مقدارهای یک عادت از لقمه کوچک کمتر باشد، هشدار می‌گیری.', chain: true },
+    ] },
+    { v: '2.6.1', items: [
+      { t: 'زنجیره عادت تا رسیدن به تعداد عادت لازم کاملاً مخفی می‌ماند، حتی اگر زنجیره‌ای ساخته باشی؛ زنجیره‌هایت پاک نمی‌شوند.', chain: true },
+    ] },
+    { v: '2.7.0', items: [
+      'بعد از هر به‌روزرسانی، تغییرات نسخه یک‌بار همین‌جا نشان داده می‌شود.',
+    ] },
+    { v: '2.7.1', items: [
+      'اسم برنامه‌ی نصب‌شده روی صفحه‌ی اصلی دوزبانه شد: «لقمه|lughme» (برای نصب‌های قبلی ممکن است فقط بعد از حذف و نصب دوباره عوض شود).',
+    ] },
+  ];
+  function verCmp(a, b) {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
+    return 0;
+  }
+  function maybeWhatsNew() {
+    try {
+      if (!(window.__lughmehWhatsNew === true || !navigator.webdriver)) return;
+      if (ui.sheet) return;
+      const ov = document.getElementById('lock-ov'); if (ov && !ov.hidden) return;
+      let seen = localStorage.getItem(SEEN_KEY);
+      const hasData = S.habits.length || S.cycles.length;
+      if (!seen) {
+        if (!hasData) { localStorage.setItem(SEEN_KEY, CFG.APP_VERSION); return; }
+        seen = '2.5.1'; // نسخه‌های قبلی نسخه‌ی دیده‌شده را ذخیره نمی‌کردند
+      }
+      if (verCmp(seen, CFG.APP_VERSION) >= 0) { localStorage.setItem(SEEN_KEY, CFG.APP_VERSION); return; }
+      const unlocked = C.chainsUnlocked(S);
+      const blocks = CHANGELOG.filter((e) => verCmp(e.v, seen) > 0 && verCmp(e.v, CFG.APP_VERSION) <= 0)
+        .map((e) => ({ v: e.v, items: e.items.filter((it) => typeof it === 'string' || !it.chain || unlocked).map((it) => (typeof it === 'string' ? it : it.t)) }))
+        .filter((e) => e.items.length);
+      localStorage.setItem(SEEN_KEY, CFG.APP_VERSION); // فقط یک‌بار
+      if (!blocks.length) return;
+      openSheet('تازه‌های نسخه ' + fa(CFG.APP_VERSION), (api) => h('div', { class: 'stack', id: 'whatsnew' },
+        h('p', { class: 'small muted' }, 'برنامه به‌روز شد. از نسخه‌ی ' + fa(seen) + ' تا ' + fa(CFG.APP_VERSION) + ':'),
+        blocks.map((e) => h('section', { class: 'stack', 'data-ver': e.v }, h('b', {}, 'نسخه ' + fa(e.v)), h('ul', { class: 'small' }, e.items.map((t) => h('li', {}, t))))),
+        h('button', { class: 'btn primary', type: 'button', id: 'whatsnew-ok', onclick: api.close }, 'متوجه شدم')));
+    } catch (e) { /* ignore */ }
+  }
   function maybeOnboard() {
     try {
       if (localStorage.getItem(ONB_KEY)) return;
@@ -4537,6 +4680,33 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       h('button', { class: 'btn primary', type: 'button', id: 'support-main', onclick: openSupportMail }, 'ارسال ایمیل به پشتیبانی'),
       h('div', { class: 'row' }, link('link-bale', 'https://ble.ir/mohandez1412', LOGOS.bale, 'بله'), link('link-eitaa', 'https://eitaa.com/mohandez1412', LOGOS.eitaa, 'ایتا')),
       h('p', { class: 'tiny muted' }, 'آی‌دی پیام‌رسان‌ها: mohandez1412'));
+  }
+
+  function dailyBackupCard() {
+    const rows = DAILY.items.slice().reverse().map((b) => {
+      const d = new Date(b.at);
+      let armed = false;
+      const btn = h('button', {
+        class: 'btn sm', type: 'button', 'data-daily-restore': b.day,
+        onclick: safe((e) => {
+          if (!armed) { armed = true; e.currentTarget.textContent = 'مطمئنم، جایگزین شود'; e.currentTarget.classList.add('danger'); return; }
+          const restored = C.normalizeState(JSON.parse(b.json));
+          AB.take('before-restore');
+          S = restored; ui.date = null; ui.dashCycle = null; ui.openCycle = null;
+          commit(); toast('بازیابی شد');
+        }),
+      }, 'بازیابی');
+      return h('div', { class: 'goal-row', 'data-daily': b.day },
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, C.formatJalali(b.day, { weekday: true })), h('span', { class: 'small muted' }, 'آخرین به‌روزرسانی ' + fa(pad2(d.getHours()) + ':' + pad2(d.getMinutes())))),
+        h('div', { class: 'small muted' }, fa(b.summary.habits) + ' عادت · ' + fa(b.summary.cycles) + ' دوره · ' + fa(b.summary.logs) + ' ثبت'),
+        h('div', { class: 'row' }, btn));
+    });
+    return h('section', { class: 'card stack', id: 'daily-backups' },
+      h('h2', {}, 'نسخه‌ی روزانه'),
+      h('p', { class: 'small muted' }, 'برنامه روزی یک نسخه از داده‌ها نگه می‌دارد (آخرین ' + fa(DAILY.MAX) + ' روز) و نسخه‌ی امروز هر بار که از برنامه خارج می‌شوی به‌روز می‌شود. اگر داده‌ای را اشتباهی حذف کردی، از همین‌جا برمی‌گردانی.'),
+      h('div', { class: 'notice' }, 'این نسخه‌ها در حافظه‌ی همین مرورگر هستند و جای فایل پشتیبان را نمی‌گیرند؛ با پاک شدن اطلاعات مرورگر از بین می‌روند. مرورگر اجازه‌ی نوشتن خودکار فایل را نمی‌دهد، پس فایل پشتیبان را گاهی دستی بگیر (یادآور بالا را روی «هر روز» هم می‌توان گذاشت).'),
+      DAILY.failed ? h('div', { class: 'notice warn' }, 'ذخیره‌ی نسخه‌ی روزانه در این مرورگر ممکن نشد.') : null,
+      rows.length ? h('div', {}, rows) : h('p', { class: 'small muted' }, DAILY.ready ? 'هنوز نسخه‌ای گرفته نشده.' : 'در حال بارگذاری…'));
   }
 
   function autoBackupCard() {
@@ -4672,7 +4842,8 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   }
   function route() {
     const name = (location.hash || '').replace('#', '');
-    const next = SCREENS[name] ? name : 'today';
+    let next = SCREENS[name] ? name : 'today';
+    if (next === 'chains' && !C.chainsUnlocked(S)) next = 'habits';
     if (next !== ui.tab) { ui.tab = next; closeSheet(); window.scrollTo(0, 0); }
     render();
   }
@@ -4680,12 +4851,15 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   document.documentElement.lang = 'fa';
   document.documentElement.dir = 'rtl';
   window.addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) AB.take('exit'); else render(); });
-  window.addEventListener('pagehide', () => AB.take('exit'));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { AB.take('exit'); DAILY.save(true); } else { render(); DAILY.save(false); if (PERSIST.state !== 'yes') PERSIST.check(true).then(softRefreshPrefs); } });
+  window.addEventListener('pagehide', () => { AB.take('exit'); DAILY.save(true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) closeSheet(); });
   lockInit();
   route();
+  DAILY.save(false);
+  PERSIST.check(true).then(softRefreshPrefs);
   maybeOnboard();
+  maybeWhatsNew();
   window.__lughmeh = { get state() { return S; }, Core: C }; // debug handle for tests
 })();
 

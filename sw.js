@@ -1,5 +1,5 @@
-/* lughme service worker — نسخه‌ی برنامه: 2.5.2 */
-const VERSION = '2.5.2';
+/* lughme service worker — نسخه‌ی برنامه: 2.7.1 */
+const VERSION = '2.7.1';
 const CACHE = 'lughme-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png'];
 self.addEventListener('install', (e) => {
