@@ -1,12 +1,12 @@
-/* loqme service worker — نسخه‌ی برنامه: 3.2.0 */
-const VERSION = '3.2.0';
+/* loqme service worker — نسخه‌ی برنامه: 3.3.0 */
+const VERSION = '3.3.0';
 const CACHE = 'loqme-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => (k.startsWith('lughme-') || k.startsWith('loqme-')) && k !== CACHE && k !== 'lughme-fonts').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => (k.startsWith('lughme-') || k.startsWith('loqme-')) && k !== CACHE && k !== 'loqme-fonts').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('fetch', (e) => {
@@ -21,6 +21,6 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => req.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
   } else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     // فونت: اگر یک‌بار دریافت شد برای بعد ذخیره می‌شود
-    e.respondWith(caches.open('lughme-fonts').then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { c.put(req, res.clone()); return res; }).catch(() => hit || Response.error()))));
+    e.respondWith(caches.open('loqme-fonts').then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { c.put(req, res.clone()); return res; }).catch(() => hit || Response.error()))));
   }
 });
