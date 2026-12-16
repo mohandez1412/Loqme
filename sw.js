@@ -1,12 +1,12 @@
-/* lughme service worker — نسخه‌ی برنامه: 2.7.1 */
-const VERSION = '2.7.1';
-const CACHE = 'lughme-' + VERSION;
+/* loqme service worker — نسخه‌ی برنامه: 3.2.0 */
+const VERSION = '3.2.0';
+const CACHE = 'loqme-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './maskable-512.png'];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('lughme-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => (k.startsWith('lughme-') || k.startsWith('loqme-')) && k !== CACHE && k !== 'lughme-fonts').map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('fetch', (e) => {

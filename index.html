@@ -4,10 +4,10 @@
 <meta name="theme-color" content="#1F5A2E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="لقمه|lughme">
+<meta name="apple-mobile-web-app-title" content="لقمه|loqme">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>لقمه|lughme</title>
+<title>لقمه|loqme</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
@@ -41,26 +41,18 @@
   --shadow: 0 1px 2px rgba(21, 26, 45, .06), 0 8px 24px rgba(21, 26, 45, .06);
   --font: 'Vazirmatn', 'Vazir', Tahoma, 'DejaVu Sans', system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1120; --surface: #171B2F; --surface-2: #1F243C; --fg: #ECEFF9; --muted: #9BA4BF; --line: #2B3150;
-    --accent: #8EA3FF; --accent-fg: #0E1120; --accent-soft: #242B54; --danger: #FF7B7F; --danger-soft: #3F1D22;
-    --s-small: #4FD992; --s-small-bg: #153627; --s-special: #F2C95A; --s-special-bg: #3A3213;
-    --s-emerg: #FF9D5E; --s-emerg-bg: #402716; --s-failed: #FF8084; --s-failed-bg: #412024;
-    --bar-small: #3CCB82; --bar-special: #E8BE3A; --bar-emerg: #F59A52; --bar-failed: #EE5A5E;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1120; --surface: #171B2F; --surface-2: #1F243C; --fg: #ECEFF9; --muted: #9BA4BF; --line: #2B3150;
-  --accent: #8EA3FF; --accent-fg: #0E1120; --accent-soft: #242B54; --danger: #FF7B7F; --danger-soft: #3F1D22;
-  --s-small: #4FD992; --s-small-bg: #153627; --s-special: #F2C95A; --s-special-bg: #3A3213;
-  --s-emerg: #FF9D5E; --s-emerg-bg: #402716; --s-failed: #FF8084; --s-failed-bg: #412024;
-  --bar-small: #3CCB82; --bar-special: #E8BE3A; --bar-emerg: #F59A52; --bar-failed: #EE5A5E;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
-  color-scheme: dark;
-}
+/* v3.1.0: تم‌ها (data-theme = پالت؛ بدون ویژگی = آبی) × حالت (data-mode = light/dark؛ بدون ویژگی = پیرو دستگاه) */
+:root[data-mode="dark"]:not([data-theme]) { --bg:#0E1120;--surface:#171B2F;--surface-2:#1F243C;--fg:#ECEFF9;--muted:#9BA4BF;--line:#2B3150;--accent:#8EA3FF;--accent-fg:#0E1120;--accent-soft:#242B54;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode]):not([data-theme]) { --bg:#0E1120;--surface:#171B2F;--surface-2:#1F243C;--fg:#ECEFF9;--muted:#9BA4BF;--line:#2B3150;--accent:#8EA3FF;--accent-fg:#0E1120;--accent-soft:#242B54;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; } }
+:root[data-theme="green"] { --bg:#FBF3E0;--surface:#FFFBF0;--surface-2:#F1E7CC;--fg:#1E2A1B;--muted:#5E6650;--line:#E2D6B4;--accent:#1F5A2E;--accent-fg:#FFFFFF;--accent-soft:#DDEBD3; }
+:root[data-mode="dark"][data-theme="green"] { --bg:#0C1510;--surface:#14211A;--surface-2:#1B2C23;--fg:#E7F1EA;--muted:#98AD9F;--line:#27392D;--accent:#6FD08C;--accent-fg:#0C1510;--accent-soft:#1F3A29;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode])[data-theme="green"] { --bg:#0C1510;--surface:#14211A;--surface-2:#1B2C23;--fg:#E7F1EA;--muted:#98AD9F;--line:#27392D;--accent:#6FD08C;--accent-fg:#0C1510;--accent-soft:#1F3A29;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; } }
+:root[data-theme="amber"] { --bg:#F6EFE6;--surface:#FFFFFF;--surface-2:#EFE4D4;--fg:#2B2118;--muted:#6D5E4E;--line:#E3D5C2;--accent:#B5541C;--accent-fg:#FFFFFF;--accent-soft:#F8E3D2; }
+:root[data-mode="dark"][data-theme="amber"] { --bg:#1C140D;--surface:#281D13;--surface-2:#33261A;--fg:#F5E9DA;--muted:#BBA68F;--line:#3F3022;--accent:#F29A5E;--accent-fg:#1C140D;--accent-soft:#4A2E1B;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode])[data-theme="amber"] { --bg:#1C140D;--surface:#281D13;--surface-2:#33261A;--fg:#F5E9DA;--muted:#BBA68F;--line:#3F3022;--accent:#F29A5E;--accent-fg:#1C140D;--accent-soft:#4A2E1B;--chain:#B394E6;--chain-soft:#2B2140;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; } }
+:root[data-theme="violet"] { --bg:#F4F0FA;--surface:#FFFFFF;--surface-2:#EBE4F6;--fg:#1F1830;--muted:#625A78;--line:#DDD3EE;--accent:#6B3FB8;--accent-fg:#FFFFFF;--accent-soft:#E7DDF7;--chain:#0F7A7A;--chain-soft:#D9F0F0; }
+:root[data-mode="dark"][data-theme="violet"] { --bg:#130E1F;--surface:#1D1630;--surface-2:#271E40;--fg:#EFE9FA;--muted:#AFA4C8;--line:#342A52;--accent:#B394E6;--accent-fg:#130E1F;--accent-soft:#33274F;--chain:#5FD0D0;--chain-soft:#123638;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-mode])[data-theme="violet"] { --bg:#130E1F;--surface:#1D1630;--surface-2:#271E40;--fg:#EFE9FA;--muted:#AFA4C8;--line:#342A52;--accent:#B394E6;--accent-fg:#130E1F;--accent-soft:#33274F;--chain:#5FD0D0;--chain-soft:#123638;--danger:#FF7B7F;--danger-soft:#3F1D22;--s-small:#4FD992;--s-small-bg:#153627;--s-special:#F2C95A;--s-special-bg:#3A3213;--s-emerg:#FF9D5E;--s-emerg-bg:#402716;--s-failed:#FF8084;--s-failed-bg:#412024;--bar-small:#3CCB82;--bar-special:#E8BE3A;--bar-emerg:#F59A52;--bar-failed:#EE5A5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark; } }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -341,8 +333,6 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 
 /* زنجیره عادت */
 :root { --chain: #7A4FB5; --chain-soft: #EFE7FA; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chain: #B394E6; --chain-soft: #2B2140; } }
-:root[data-theme="dark"] { --chain: #B394E6; --chain-soft: #2B2140; }
 .chain-card { border: 2px solid var(--chain); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
 .chain-card h3 { color: var(--chain); }
 .chain-chip { background: var(--chain-soft); color: var(--chain); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
@@ -366,9 +356,38 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 .task-row.danger p { color: var(--danger); font-weight: 600; }
 .task-row.danger p::before { content: '⚠ '; }
 
+.goal-chips .chip{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border-radius:12px;max-width:100%;line-height:1.6;padding:3px 10px;overflow-wrap:anywhere}
+.list-btn{overflow:hidden}
+.cg span{overflow-wrap:anywhere}
+.micro-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cg.wide{grid-column:span 2;font-size:.8rem;line-height:1.6}.cg.wide b{font-size:.82rem}
+.micro-box{gap:6px;background:var(--surface-2);border-radius:12px;padding:10px}
+.micro-item{appearance:none;text-align:right;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-weight:500}
+.micro-item.on{border-color:var(--s-small);background:var(--s-small-bg);color:var(--s-small);font-weight:700}
+/* v2.9.0: نقشه دوره (دو ردیف ۲۰تایی با شماره‌ی روز) */
+.g20wrap{display:flex;flex-direction:column;gap:3px}
+.g20{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;direction:rtl}
+.g20c{position:relative;display:block;height:22px;padding:0;border:0;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font:inherit;cursor:pointer;color:var(--muted)}
+.g20c b{position:absolute;inset:0;font-weight:500;font-size:9px;line-height:22px;text-align:center}
+.g20c.s-SMALL{background:var(--bar-small)}.g20c.s-SPECIAL{background:var(--bar-special)}.g20c.s-EMERGENCY{background:var(--bar-emerg)}.g20c.s-FAILED{background:var(--bar-failed)}.g20c.s-RECOVERING,.g20c.s-RECOVERED{background:var(--accent)}
+.g20c[class*=" s-"] b{color:rgba(255,255,255,.9)}
+.g20c.future{opacity:.35;cursor:default}.g20c.out{visibility:hidden}
+.g20c.today{box-shadow:0 0 0 2px var(--accent)}
+.hmap-habit+.hmap-habit{margin-top:8px}
+
+  --bar-small:#3CCB82; --bar-special:#E8BE3A; --bar-emerg:#F59A52; --bar-failed:#EE5A5E; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --chain:#B394E6; --chain-soft:#2B2140; color-scheme:dark; }
+.theme-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.theme-opt { display:flex; flex-direction:column; gap:6px; align-items:stretch; padding:8px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--fg); font:inherit; cursor:pointer; text-align:center; }
+.theme-opt[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+.theme-opt .sw { display:flex; height:34px; border-radius:8px; overflow:hidden; border:1px solid rgba(128,128,128,.35); }
+.theme-opt .sw i { flex:1; display:block; }
+
+.opt-row { display:flex; gap:8px; flex-wrap:wrap; }
+.opt-row .btn[aria-checked="true"] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+
 </style>
 <div id="app">
-  <header id="topbar"><h1>امروز</h1><img id="top-logo" alt="" aria-hidden="true" width="32" height="32" src="data:image/png;base64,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"><span class="sub"></span></header>
+  <header id="topbar"><h1>امروز</h1><img id="top-logo" alt="" aria-hidden="true" width="32" height="32" src="data:image/png;base64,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"><span class="sub"></span></header>
   <main id="view"></main>
 </div>
 <nav id="tabs" aria-label="بخش‌های برنامه"><div class="inner"></div></nav>
@@ -396,11 +415,11 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 
   /* ========================= Config ========================= */
   const CONFIG = {
-    APP_VERSION: '2.7.1',
-    APP_NAME: 'لقمه|lughme',
-    FILE_NAME: 'lughme',
+    APP_VERSION: '3.2.0',
+    APP_NAME: 'لقمه|loqme',
+    FILE_NAME: 'loqme',
     STORAGE_KEY: 'lughmeh:v1',
-    SCHEMA_VERSION: 1,
+    SCHEMA_VERSION: 2,
     DEFAULTS: { baseDays: 40, semiFromCycle: 5, proHabitCount: 6 },
     SAME_DAY_GRACE_HOURS: 3,
     ANALYSIS_EVERY: 10, ANALYSIS_SECONDS: 15, ANALYSIS_EXTRA_SECONDS: 15,
@@ -567,8 +586,8 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     return {
       version: CONFIG.SCHEMA_VERSION,
       settings: { baseDays: CONFIG.DEFAULTS.baseDays, semiFromCycle: CONFIG.DEFAULTS.semiFromCycle, proHabitCount: CONFIG.DEFAULTS.proHabitCount, chainSort: 'manual', migrationDone: false, scoreV3: true, reasons: CONFIG.DEFAULT_REASONS.slice() },
-      habits: [], cycles: [], logs: [], chains: [], chainDone: [],
-      meta: { createdAt: nowISO(), lastBackupAt: null },
+      habits: [], cycles: [], logs: [], chains: [], chainDone: [], microDone: [],
+      meta: { createdAt: nowISO(), lastBackupAt: null, sync: { deviceId: uuid(), changeSeq: 0, changes: [], tombstones: [], lastSyncAt: null } },
     };
   }
   function normDigits(s) {
@@ -620,9 +639,19 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     });
     return out;
   }
+  function cleanSyncStamp(v) {
+    v = v && typeof v === 'object' ? v : {};
+    return {
+      createdAt: typeof v.createdAt === 'string' ? v.createdAt : null,
+      updatedAt: typeof v.updatedAt === 'string' ? v.updatedAt : null,
+      revision: Number.isInteger(v.revision) && v.revision > 0 ? v.revision : 1,
+      deviceId: typeof v.deviceId === 'string' ? v.deviceId : null,
+      deletedAt: typeof v.deletedAt === 'string' ? v.deletedAt : null,
+    };
+  }
   function normalizeState(raw) {
     if (!raw || typeof raw !== 'object') throw new Error('داده نامعتبر است.');
-    if (raw.version !== CONFIG.SCHEMA_VERSION) throw new Error('نسخه این پشتیبان پشتیبانی نمی‌شود.');
+    if (!Number.isInteger(raw.version) || raw.version < 1 || raw.version > CONFIG.SCHEMA_VERSION) throw new Error('نسخه این پشتیبان پشتیبانی نمی‌شود.');
     ['habits', 'cycles', 'logs'].forEach((k) => {
       if (!Array.isArray(raw[k])) throw new Error('ساختار پشتیبان نامعتبر است.');
     });
@@ -636,25 +665,43 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     s.settings.backupEvery = [0, 1, 3, 7, 14, 30].indexOf(st.backupEvery) >= 0 ? st.backupEvery : 7; // یادآور پشتیبان (روز؛ ۰ = خاموش)
     s.settings.chainSort = ['manual', 'time', 'alpha', 'created'].indexOf(st.chainSort) >= 0 ? st.chainSort : 'manual';
     s.settings.fontScale = [1, 1.15, 1.3].indexOf(st.fontScale) >= 0 ? st.fontScale : 1;
+    // تم = پالت رنگی (blue/green/amber/violet)، حالت = روز/شب/خودکار؛ مقدارهای قدیمی نسخه‌ی ۲٫۱۰ به این دو تبدیل می‌شوند
+    const legacyTheme = { auto: ['blue', 'auto'], light: ['blue', 'light'], dark: ['blue', 'dark'], nightgreen: ['green', 'dark'] };
+    const palettes = ['blue', 'green', 'amber', 'violet'], modes = ['auto', 'light', 'dark'];
+    if (legacyTheme[st.theme]) { s.settings.theme = legacyTheme[st.theme][0]; s.settings.themeMode = legacyTheme[st.theme][1]; }
+    else { s.settings.theme = palettes.indexOf(st.theme) >= 0 ? st.theme : 'blue'; s.settings.themeMode = modes.indexOf(st.themeMode) >= 0 ? st.themeMode : (st.theme && st.theme !== 'blue' && legacyTheme[st.theme] === undefined && palettes.indexOf(st.theme) >= 0 && !st.themeMode ? 'light' : 'auto'); }
+    s.settings.mapStyle = st.mapStyle === 'bar' ? 'bar' : 'grid';
     const rs = Array.isArray(st.reasons) ? st.reasons.map((x) => String(x || '').trim().slice(0, 30)).filter((x, i, a) => x && a.indexOf(x) === i && x !== CONFIG.OTHER_REASON).slice(0, 12) : [];
     s.settings.reasons = rs.length ? rs : CONFIG.DEFAULT_REASONS.slice();
     // حالت انتقال از دفتر کاغذی: برای داده‌های قدیمی که دوره دارند، پایان‌یافته فرض می‌شود
     s.settings.migrationDone = st.migrationDone === true || (st.migrationDone === undefined && raw.cycles.length > 0);
     s.meta.createdAt = (raw.meta && raw.meta.createdAt) || s.meta.createdAt;
     s.meta.lastBackupAt = (raw.meta && raw.meta.lastBackupAt) || null;
+    // Sync-ready metadata: local-only for now; no account, network call, or server dependency.
+    const oldSync = raw.meta && raw.meta.sync && typeof raw.meta.sync === 'object' ? raw.meta.sync : {};
+    s.meta.sync = {
+      deviceId: typeof oldSync.deviceId === 'string' && oldSync.deviceId ? oldSync.deviceId : uuid(),
+      changeSeq: Number.isInteger(oldSync.changeSeq) && oldSync.changeSeq >= 0 ? oldSync.changeSeq : 0,
+      changes: Array.isArray(oldSync.changes) ? oldSync.changes.filter((x) => x && typeof x.id === 'string' && typeof x.entity === 'string' && typeof x.op === 'string') : [],
+      tombstones: Array.isArray(oldSync.tombstones) ? oldSync.tombstones.filter((x) => x && typeof x.id === 'string' && typeof x.entity === 'string') : [],
+      lastSyncAt: typeof oldSync.lastSyncAt === 'string' ? oldSync.lastSyncAt : null,
+      bootstrapDone: oldSync.bootstrapDone === true,
+      stamps: oldSync.stamps && typeof oldSync.stamps === 'object' && !Array.isArray(oldSync.stamps) ? oldSync.stamps : {},
+      ackSeq: Number.isInteger(oldSync.ackSeq) && oldSync.ackSeq >= 0 ? oldSync.ackSeq : 0,
+    };
     const ids = new Set();
     raw.habits.forEach((h) => {
       if (!h || typeof h.id !== 'string' || typeof h.name !== 'string' || !h.name.trim()) throw new Error('یکی از عادت‌ها نامعتبر است.');
       if (ids.has(h.id)) throw new Error('شناسه عادت تکراری است.');
       ids.add(h.id);
       s.habits.push({
-        id: h.id, name: h.name.trim(), unit: typeof h.unit === 'string' ? h.unit : '',
+        id: h.id, _sync: cleanSyncStamp(h._sync), name: h.name.trim(), unit: typeof h.unit === 'string' ? h.unit : '',
         malake: stageOfRaw(h) !== 'BUILDING', stage: stageOfRaw(h), stageCycles: Number.isInteger(h.stageCycles) && h.stageCycles >= 0 ? h.stageCycles : 0, stageFree: h.stageFree === true || (h.stage === undefined && h.malake === true),
         lastChoice: ['STABLE', 'UP', 'DOWN', 'ENTER', 'MADE'].indexOf(h.lastChoice) >= 0 ? h.lastChoice : null,
         negative: h.negative === true, hasUnit: h.hasUnit !== false, active: h.active !== false,
         createdAt: isISO(h.createdAt) ? h.createdAt : null,
         deactivatedAt: isISO(h.deactivatedAt) ? h.deactivatedAt : null,
-        cycleCount: Number.isInteger(h.cycleCount) && h.cycleCount >= 0 ? h.cycleCount : 0,
+        cycleCount: Number.isInteger(h.cycleCount) && h.cycleCount >= 0 ? h.cycleCount : 0, micros: cleanMicros(h.micros),
         small: looseAmount(h.small), special: looseAmount(h.special), emergency: h.noEmergency === true ? null : looseAmount(h.emergency), noEmergency: h.noEmergency === true,
       });
     });
@@ -665,14 +712,16 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
       chainIds.add(c.id);
       const steps = [];
       (Array.isArray(c.steps) ? c.steps : []).forEach((t) => {
-        if (!t || typeof t.id !== 'string' || stepIds.has(t.id) || !ids.has(t.habitId)) return;
-        stepIds.add(t.id); steps.push({ id: t.id, habitId: t.habitId, label: String(t.label || '').trim().slice(0, 120), amount: typeof t.amount === 'number' && Number.isFinite(t.amount) && t.amount > 0 ? t.amount : null });
+        if (!t || typeof t.id !== 'string' || stepIds.has(t.id) || !ids.has(t.habitId) || (t.microId && !s.habits.find((x) => x.id === t.habitId).micros.some((m) => m.id === t.microId))) return;
+        stepIds.add(t.id); steps.push({ id: t.id, habitId: t.habitId, microId: t.microId ? String(t.microId) : '', label: String(t.label || '').trim().slice(0, 120), amount: typeof t.amount === 'number' && Number.isFinite(t.amount) && t.amount > 0 ? t.amount : null });
       });
-      s.chains.push({ id: c.id, name: c.name.trim().slice(0, 60), active: c.active !== false, time: isTime(c.time) ? c.time : '', createdAt: typeof c.createdAt === 'string' ? c.createdAt : '', steps: steps });
+      s.chains.push({ id: c.id, _sync: cleanSyncStamp(c._sync), name: c.name.trim().slice(0, 60), active: c.active !== false, time: isTime(c.time) ? c.time : '', createdAt: typeof c.createdAt === 'string' ? c.createdAt : '', steps: steps });
     });
     (Array.isArray(raw.chainDone) ? raw.chainDone : []).forEach((d) => {
       if (d && isISO(d.date) && stepIds.has(d.stepId) && !s.chainDone.some((x) => x.date === d.date && x.stepId === d.stepId)) s.chainDone.push({ date: d.date, stepId: d.stepId });
     });
+    const mset = new Set(); s.habits.forEach((x) => x.micros.forEach((m) => mset.add(m.id)));
+    (Array.isArray(raw.microDone) ? raw.microDone : []).forEach((d) => { if (d && isISO(d.date) && mset.has(d.microId) && !s.microDone.some((x) => x.date === d.date && x.microId === d.microId)) s.microDone.push({ date: d.date, microId: d.microId }); });
     let actives = 0;
     raw.cycles.forEach((c) => {
       if (!c || typeof c.id !== 'string' || !isISO(c.startDate) || !Number.isInteger(c.number) || !Number.isInteger(c.baseDays) || c.baseDays < 1) throw new Error('یکی از دوره‌ها نامعتبر است.');
@@ -683,7 +732,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
       if (exFlag && exUntil === null && c.status === 'ACTIVE' && isISO(c.startDate)) { exUntil = Math.max(0, diffDays(todayISO(), c.startDate)); exFlag = false; }
       if (exUntil === null) exUntil = 0;
       s.cycles.push({
-        id: c.id, number: c.number, startDate: c.startDate, baseDays: c.baseDays,
+        id: c.id, _sync: cleanSyncStamp(c._sync), number: c.number, startDate: c.startDate, baseDays: c.baseDays,
         extensionDays: Number.isInteger(c.extensionDays) && c.extensionDays >= 0 ? c.extensionDays : 0,
         status: c.status, closedAt: isISO(c.closedAt) ? c.closedAt : null,
         paper: c.paper && isISO(c.paper.until) ? { until: c.paper.until } : null,
@@ -693,7 +742,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
         goals: (Array.isArray(c.goals) ? c.goals : []).filter((g) => g && typeof g.habitId === 'string').map((g) => ({
           habitId: g.habitId, name: String(g.name || ''),
           small: looseAmount(g.small), special: looseAmount(g.special), emergency: g.noEmergency === true ? null : looseAmount(g.emergency),
-          hasUnit: g.hasUnit !== false, noEmergency: g.noEmergency === true,
+          hasUnit: g.hasUnit !== false, noEmergency: g.noEmergency === true, micros: cleanMicros(g.micros),
           level: g.level === 'PROFESSIONAL' || g.level === 'SEMI' ? 'SEMI' : 'BEGINNER',
         })),
       });
@@ -702,8 +751,8 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     raw.logs.forEach((l) => {
       if (!l || !isISO(l.date) || typeof l.habitId !== 'string' || !CONFIG.STATUS[l.status]) throw new Error('یکی از ثبت‌ها نامعتبر است.');
       s.logs.push({
-        id: typeof l.id === 'string' ? l.id : uuid(), date: l.date, habitId: l.habitId, status: l.status,
-        note: typeof l.note === 'string' ? l.note : '', createdAt: l.createdAt || nowISO(),
+        id: typeof l.id === 'string' ? l.id : uuid(), _sync: cleanSyncStamp(l._sync), date: l.date, habitId: l.habitId, status: l.status,
+        note: typeof l.note === 'string' ? l.note : '', createdAt: l.createdAt || nowISO(), updatedAt: typeof l.updatedAt === 'string' ? l.updatedAt : '',
         recovery: l.recovery === true, reason: typeof l.reason === 'string' ? l.reason.slice(0, 40) : '', reasonPending: l.reasonPending === true, viaChain: l.viaChain === true,
         prevCycleCount: Number.isInteger(l.prevCycleCount) && l.prevCycleCount >= 0 ? l.prevCycleCount : null,
       });
@@ -731,7 +780,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   function makeGoal(state, h, over) {
     over = over || {};
     const pick = (k) => (over[k] !== undefined ? over[k] : h[k]);
-    return { habitId: h.id, name: h.name, hasUnit: h.hasUnit !== false, small: pick('small'), special: pick('special'), emergency: h.noEmergency ? null : pick('emergency'), noEmergency: h.noEmergency === true, level: habitLevel(state, h) };
+    return { habitId: h.id, name: h.name, hasUnit: h.hasUnit !== false, small: pick('small'), special: pick('special'), emergency: h.noEmergency ? null : pick('emergency'), noEmergency: h.noEmergency === true, level: habitLevel(state, h), micros: (h.micros || []).map((m) => ({ id: m.id, name: m.name, amount: m.amount })) };
   }
   function habitFields(data) {
     const name = String(data.name || '').trim();
@@ -755,9 +804,9 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     const cc = data.cycleCount === undefined || String(data.cycleCount).trim() === ''
       ? (cyc ? 1 : 0)
       : needInt(data.cycleCount, 0, 500, 'شماره دوره باید عدد صحیح باشد.');
-    const h = Object.assign({ id: uuid(), active: true, createdAt: today, deactivatedAt: null, cycleCount: cc, stageCycles: cyc ? 1 : 0, stageFree: false, lastChoice: null }, f);
+    const h = Object.assign({ id: uuid(), active: true, createdAt: today, deactivatedAt: null, cycleCount: cc, stageCycles: cyc ? 1 : 0, stageFree: false, lastChoice: null, micros: [] }, f);
     h.malake = h.stage !== 'BUILDING';
-    state.habits.push(h);
+    applyMicros(state, h, data.micros); if (h.micros.length) h.small = microSummary(h); state.habits.push(h);
     if (cyc) cyc.goals.push(makeGoal(state, h));
     return h;
   }
@@ -769,15 +818,15 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     if (data.cycleCount !== undefined && String(data.cycleCount).trim() !== '') {
       h.cycleCount = needInt(data.cycleCount, 0, 500, 'شماره دوره باید عدد صحیح باشد.');
     }
-    const newStage = f.stage; delete f.stage;
-    Object.assign(h, f);
+    applyMicros(state, h, data.micros); const newStage = f.stage; delete f.stage;
+    Object.assign(h, f); if (h.micros && h.micros.length) h.small = microSummary(h);
     if (h.stage === undefined) h.stage = stageOfRaw(h);
     if (h.stage !== newStage) { setStage(h, newStage); h.lastChoice = null; } else h.malake = h.stage !== 'BUILDING';
     const cyc = activeCycle(state);
     if (cyc) {
       const g = cyc.goals.find((x) => x.habitId === id);
       if (g) {
-        g.level = habitLevel(state, h);
+        g.level = habitLevel(state, h); g.micros = (h.micros || []).map((m) => ({ id: m.id, name: m.name, amount: m.amount })); if (h.micros && h.micros.length) g.small = h.small;
         g.noEmergency = h.noEmergency === true;
         if (h.noEmergency) g.emergency = null;
         if (applyToActive) { g.name = h.name; g.hasUnit = h.hasUnit; g.small = h.small; g.special = h.special; g.emergency = h.emergency; }
@@ -1009,7 +1058,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     if (!CONFIG.STATUS[status]) throw new Error('وضعیت نامعتبر است.');
     let l = i >= 0 ? state.logs[i] : null;
     if (!l) { l = { id: uuid(), date: date, habitId: habitId, status: status, note: '', createdAt: nowISO(), recovery: false, prevCycleCount: null }; state.logs.push(l); }
-    l.status = status; l.prevCycleCount = null;
+    l.status = status; l.prevCycleCount = null; l.updatedAt = nowISO();
     l.recovery = status === 'FAILED' && recoveryEligible(state, habitById(state, habitId));
     return l;
   }
@@ -1114,6 +1163,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     state.cycles.forEach((c) => { c.goals = c.goals.filter((g) => g.habitId !== id); });
     state.habits.splice(i, 1);
     removeHabitSteps(state, id);
+    state.microDone = state.microDone.filter((d) => state.habits.some((x) => x.micros && x.micros.some((m) => m.id === d.microId)));
     return { logs: before - state.logs.length };
   }
 
@@ -1172,7 +1222,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
       undoFailure(state, l);
     }
     const wasFailed = l.status === 'FAILED' && (l.recovery || l.prevCycleCount !== null);
-    l.status = data.status; l.viaChain = false;
+    l.status = data.status; l.viaChain = false; l.updatedAt = nowISO();
     if (data.status === 'FAILED' && !wasFailed && habit) {
       if (recoveryEligible(state, habit)) l.recovery = true;
       else if (!isPaperDate(state, data.date)) { l.prevCycleCount = habit.cycleCount; habit.cycleCount = 1; refreshGoalLevel(state, habit); }
@@ -1233,7 +1283,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   function setNote(state, date, habitId, note) {
     const l = getLog(state, date, habitId);
     if (!l) throw new Error('ابتدا وضعیت را ثبت کن.');
-    l.note = String(note || '').slice(0, 500);
+    l.note = String(note || '').slice(0, 500); l.updatedAt = nowISO();
     return l;
   }
   function dayProgress(state, cycle, date) {
@@ -1774,18 +1824,22 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     state.chains.splice(i, 1);
     state.chainDone = state.chainDone.filter((d) => !ids.has(d.stepId));
   }
-  function addStep(state, chainId, habitId, label, amountIn) {
+  function addStep(state, chainId, habitId, label, amountIn, microId) {
     const c = chainById(state, chainId); if (!c) throw new Error('زنجیره پیدا نشد.');
     const hb = habitById(state, habitId); if (!hb) throw new Error('عادت پیدا نشد.');
     if (hb.negative) throw new Error('عادت‌های سلبی در زنجیره نمی‌آیند و جدا ثبت می‌شوند.');
-    const lab = String(label || '').trim().slice(0, 120);
-    if (c.steps.some((t) => t.habitId === habitId && t.label === lab)) throw new Error('این مرحله قبلاً در زنجیره هست.');
+    const hasM = !!(hb.micros && hb.micros.length);
+    if (hasM && !microId) throw new Error('این عادت ریزلقمه دارد؛ یک ریزلقمه را برای مرحله انتخاب کن.');
+    if (microId && !(hasM && hb.micros.some((m) => m.id === microId))) throw new Error('ریزلقمه پیدا نشد.');
+    if (microId && c.steps.some((t) => t.microId === microId)) throw new Error('این ریزلقمه قبلاً در زنجیره هست.');
+    const lab = microId ? '' : String(label || '').trim().slice(0, 120);
+    if (!microId && c.steps.some((t) => t.habitId === habitId && !t.microId && t.label === lab)) throw new Error('این مرحله قبلاً در زنجیره هست.');
     let amt = null;
-    if (hb.hasUnit) {
+    if (hb.hasUnit && !microId) {
       amt = parseNum(amountIn);
       if (amt === null || !(amt > 0) || amt > 1000000) throw new Error('مقدار این مرحله را (فقط عدد) وارد کن.');
     }
-    const t = { id: uuid(), habitId: habitId, label: lab, amount: amt };
+    const t = { id: uuid(), habitId: habitId, microId: microId || '', label: lab, amount: amt };
     c.steps.push(t); return t;
   }
   function removeStep(state, chainId, stepId) {
@@ -1799,7 +1853,53 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     if (i < 0 || j < 0 || j >= c.steps.length) return;
     const t = c.steps[i]; c.steps[i] = c.steps[j]; c.steps[j] = t;
   }
-  function stepDone(state, date, stepId) { return state.chainDone.some((d) => d.date === date && d.stepId === stepId); }
+  function stepDone(state, date, stepId) { const o = stepOwner(state, stepId); if (o && o.step.microId) return microIsDone(state, date, o.step.microId); return state.chainDone.some((d) => d.date === date && d.stepId === stepId); }
+  /* ====================== ریزلقمه (v2.8.0) ===================== */
+  function cleanMicros(a) {
+    const out = [], seen = new Set(), names = new Set();
+    (Array.isArray(a) ? a : []).forEach((m) => {
+      if (!m || typeof m.name !== 'string') return;
+      const name = m.name.trim().slice(0, 60) || ('ریزلقمه ' + fa(out.length + 1));
+      if (!name || names.has(name.toLowerCase())) return;
+      const id = typeof m.id === 'string' && m.id && !seen.has(m.id) ? m.id : uuid();
+      seen.add(id); names.add(name.toLowerCase());
+      out.push({ id: id, name: name, amount: typeof m.amount === 'string' ? m.amount.trim().slice(0, 30) : '' });
+    });
+    return out.slice(0, 12);
+  }
+  function microSummary(h) { return h.micros.map((m) => m.name + (m.amount ? ' (' + m.amount + ')' : '')).join('، ').slice(0, 300); }
+  function applyMicros(state, h, list) {
+    if (list === undefined) return;
+    const next = cleanMicros(list);
+    if (next.length && state.chains.some((c) => c.steps.some((t) => t.habitId === h.id && !t.microId))) throw new Error('این عادت در یک زنجیره مرحله‌ی «کل عادت» دارد؛ اول آن مرحله را از زنجیره بردار.');
+    const keep = new Set(next.map((m) => m.id));
+    const gone = (h.micros || []).filter((m) => !keep.has(m.id)).map((m) => m.id);
+    if (gone.length) {
+      state.chains.forEach((c) => { c.steps = c.steps.filter((t) => gone.indexOf(t.microId) < 0); });
+      state.microDone = state.microDone.filter((d) => gone.indexOf(d.microId) < 0);
+    }
+    h.micros = next;
+  }
+  function microIsDone(state, date, id) { return state.microDone.some((d) => d.date === date && d.microId === id); }
+  function setMicroRaw(state, date, id, done) {
+    const i = state.microDone.findIndex((d) => d.date === date && d.microId === id);
+    if (done && i < 0) state.microDone.push({ date: date, microId: id });
+    if (!done && i >= 0) state.microDone.splice(i, 1);
+  }
+  function setMicroDone(state, date, id, done, today) {
+    const hb = state.habits.find((x) => x.micros && x.micros.some((m) => m.id === id));
+    if (!hb) throw new Error('ریزلقمه پیدا نشد.');
+    if (!isISO(date)) throw new Error('تاریخ نامعتبر است.');
+    setMicroRaw(state, date, id, done);
+    return syncChainHabit(state, date, hb.id, today);
+  }
+  // همه ← کوچک؛ حداقل نصف و کمتر از همه ← ویژه؛ کمتر از نصف ولی دست‌کم یکی ← اضطراری
+  function microTotal(state, date, hb) {
+    const n = hb.micros.length, k = hb.micros.filter((m) => microIsDone(state, date, m.id)).length;
+    let status = k === n ? 'SMALL' : k * 2 >= n ? 'SPECIAL' : k >= 1 ? 'EMERGENCY' : null;
+    if (status === 'EMERGENCY' && hb.noEmergency) status = null;
+    return { unit: false, micro: true, total: k, planned: n, status: status };
+  }
   function chainProgress(state, date, chain) {
     const done = chain.steps.filter((t) => stepDone(state, date, t.id)).length;
     return { done: done, total: chain.steps.length, complete: chain.steps.length > 0 && done === chain.steps.length };
@@ -1819,7 +1919,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   // ثبت‌های دستی کاربر هیچ‌وقت دست نمی‌خورند؛ فقط ثبت‌هایی که خودِ زنجیره ساخته (viaChain) پاک می‌شوند.
   // مجموع عددِ مرحله‌های انجام‌شده‌ی یک عادتِ دارای واحد و لقمه‌ای که با آن می‌خورد (کوچک، ویژه، اضطراری یا هیچ)
   function habitChainTotal(state, date, habitId) {
-    const hb = habitById(state, habitId); if (!hb) return null;
+    const hb = habitById(state, habitId); if (!hb) return null; if (hb.micros && hb.micros.length) return microTotal(state, date, hb);
     const steps = habitSteps(state, habitId);
     if (!steps.length) return null;
     if (!hb.hasUnit) {
@@ -1842,7 +1942,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   // مجموع عددها به کدام لقمه می‌رسد؟ short=true یعنی به لقمه‌ی کوچک نمی‌رسد (هشدار توصیه‌ای، نه مانع).
   function chainPlanReach(state, habitId, extra) {
     const hb = habitById(state, habitId);
-    if (!hb || !hb.hasUnit || hb.negative) return null;
+    if (!hb || !hb.hasUnit || hb.negative || (hb.micros && hb.micros.length)) return null;
     const add = typeof extra === 'number' && Number.isFinite(extra) && extra > 0 ? extra : 0;
     const steps = habitSteps(state, habitId);
     if (!steps.length && !add) return null;
@@ -1887,6 +1987,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   }
   function setStepDone(state, date, stepId, done, today) {
     const o = stepOwner(state, stepId); if (!o) throw new Error('مرحله پیدا نشد.');
+    if (o.step.microId) { setMicroRaw(state, date, o.step.microId, done); return syncChainHabit(state, date, o.step.habitId, today); }
     const i = state.chainDone.findIndex((d) => d.date === date && d.stepId === stepId);
     if (done && i < 0) state.chainDone.push({ date: date, stepId: stepId });
     if (!done && i >= 0) state.chainDone.splice(i, 1);
@@ -1895,7 +1996,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
   // یک لمس: همه‌ی مرحله‌های زنجیره انجام شد (statusByHabit اختیاری)
   function completeChain(state, date, chainId, today) {
     const c = chainById(state, chainId); if (!c) throw new Error('زنجیره پیدا نشد.');
-    c.steps.forEach((t) => { if (!stepDone(state, date, t.id)) state.chainDone.push({ date: date, stepId: t.id }); });
+    c.steps.forEach((t) => { if (!stepDone(state, date, t.id)) { if (t.microId) setMicroRaw(state, date, t.microId, true); else state.chainDone.push({ date: date, stepId: t.id }); } });
     const res = {};
     c.steps.forEach((t) => { res[t.habitId] = syncChainHabit(state, date, t.habitId, today); });
     return res;
@@ -1904,6 +2005,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     const c = chainById(state, chainId); if (!c) throw new Error('زنجیره پیدا نشد.');
     const ids = new Set(c.steps.map((t) => t.id));
     state.chainDone = state.chainDone.filter((d) => !(d.date === date && ids.has(d.stepId)));
+    c.steps.forEach((t) => { if (t.microId) setMicroRaw(state, date, t.microId, false); });
     c.steps.forEach((t) => syncChainHabit(state, date, t.habitId, today));
   }
   function moveChain(state, id, dir) {
@@ -1977,6 +2079,59 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     const data = o && o.app === 'lughmeh' ? o.data : o;
     return normalizeState(data);
   }
+
+  /* ========================= ادغام پشتیبان (v2.9.0) ========================= */
+  // زمان ثبت: آخرین تغییر (updatedAt) یا، اگر نبود، زمان ساخت (createdAt)؛ بدون هیچ‌کدام ← null
+  function logStamp(l) {
+    const t = Date.parse((l && (l.updatedAt || l.createdAt)) || '');
+    return Number.isFinite(t) ? t : null;
+  }
+  // قانون: برای هر روز و عادت، ثبت جدیدتر می‌ماند. اگر فقط یکی زمان دارد همان برنده است (قطعاً جدیدتر)،
+  // اگر هیچ‌کدام زمان ندارد ثبت همین گوشی می‌ماند.
+  function mergePlan(state, other) {
+    const items = []; let same = 0, keptCurrent = 0, skippedHabit = 0, replaced = 0, added = 0;
+    const habitIds = new Set(state.habits.map((x) => x.id));
+    other.logs.forEach((o) => {
+      if (!habitIds.has(o.habitId)) { skippedHabit++; return; }
+      const cur = getLog(state, o.date, o.habitId);
+      const hb = habitById(state, o.habitId);
+      if (!cur) { items.push({ kind: 'add', date: o.date, habitId: o.habitId, name: hb.name, to: o.status, incoming: o }); added++; return; }
+      if (cur.status === o.status) { same++; return; }
+      const a = logStamp(cur), b = logStamp(o);
+      const takeIncoming = b !== null && (a === null || b > a);
+      if (takeIncoming) { items.push({ kind: 'replace', date: o.date, habitId: o.habitId, name: hb.name, from: cur.status, to: o.status, incoming: o }); replaced++; }
+      else keptCurrent++;
+    });
+    const stepIds = new Set(); state.chains.forEach((c) => c.steps.forEach((t) => stepIds.add(t.id)));
+    const microIds = new Set(); state.habits.forEach((x) => (x.micros || []).forEach((m) => microIds.add(m.id)));
+    const newMicro = other.microDone.filter((d) => microIds.has(d.microId) && !microIsDone(state, d.date, d.microId));
+    const newChain = other.chainDone.filter((d) => stepIds.has(d.stepId) && !state.chainDone.some((x) => x.date === d.date && x.stepId === d.stepId));
+    items.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
+    return { items: items, added: added, replaced: replaced, same: same, keptCurrent: keptCurrent, skippedHabit: skippedHabit, microDone: newMicro, chainDone: newChain,
+      empty: !items.length && !newMicro.length && !newChain.length };
+  }
+  function applyMerge(state, plan) {
+    plan.items.forEach((it) => {
+      const o = it.incoming;
+      let l = getLog(state, o.date, o.habitId);
+      if (!l) { l = { id: uuid(), date: o.date, habitId: o.habitId }; state.logs.push(l); }
+      l.status = o.status; l.note = o.note || ''; l.createdAt = o.createdAt || l.createdAt || nowISO(); l.updatedAt = o.updatedAt || '';
+      l.recovery = o.recovery === true; l.reason = o.reason || ''; l.reasonPending = o.reasonPending === true; l.viaChain = o.viaChain === true;
+      l.prevCycleCount = null; // شمارنده‌های عادت ادغام نمی‌شوند؛ بازگرداندن شکست نباید به آن‌ها دست بزند
+    });
+    plan.microDone.forEach((d) => { if (!microIsDone(state, d.date, d.microId)) state.microDone.push({ date: d.date, microId: d.microId }); });
+    plan.chainDone.forEach((d) => { if (!state.chainDone.some((x) => x.date === d.date && x.stepId === d.stepId)) state.chainDone.push({ date: d.date, stepId: d.stepId }); });
+    return state;
+  }
+  // پشتیبان برای ادغام: ثبت‌هایی که در فایل اصلاً زمان نداشته‌اند «بدون زمان» می‌مانند (نه «همین الان»)
+  function importForMerge(text) {
+    const st = importJSON(text);
+    let o; try { o = JSON.parse(text); } catch (e) { o = {}; }
+    const raw = o && o.app === 'lughmeh' ? o.data : o;
+    const rl = raw && Array.isArray(raw.logs) ? raw.logs : [];
+    st.logs.forEach((l, i) => { const r = rl[i]; if (r && !r.createdAt && !r.updatedAt) { l.createdAt = ''; l.updatedAt = ''; } });
+    return st;
+  }
   function summarize(state) {
     return { habits: state.habits.length, cycles: state.cycles.length, logs: state.logs.length };
   }
@@ -1994,8 +2149,8 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
     startCycle: startCycle, addPaperCycle: addPaperCycle, addHabitToPaperCycle: addHabitToPaperCycle, setPaperStatus: setPaperStatus, isPaperDay: isPaperDay, isPaperDate: isPaperDate, extendCycle: extendCycle, closeCycle: closeCycle, reopenableCycle: reopenableCycle, reopenCycle: reopenCycle, updateCycle: updateCycle, orphanedLogCount: orphanedLogCount, deleteCycle: deleteCycle, deleteHabit: deleteHabit, cycleLogsToDelete: cycleLogsToDelete,
     STAGES: STAGES, setStage: setStage, previousCycle: previousCycle, blockReasons: blockReasons, startOptions: startOptions,
     chainStats: chainStats, moveChain: moveChain, sortedChains: sortedChains, todayGroup: todayGroup, isTime: isTime, habitChainTotal: habitChainTotal, chainGaps: chainGaps, chainPlanReach: chainPlanReach, chainPlanGaps: chainPlanGaps, chainById: chainById, chainsUnlocked: chainsUnlocked, addChain: addChain, renameChain: renameChain, deleteChain: deleteChain, addStep: addStep, removeStep: removeStep, moveStep: moveStep, stepDone: stepDone, chainProgress: chainProgress, habitSteps: habitSteps, habitChainComplete: habitChainComplete, setStepDone: setStepDone, completeChain: completeChain, resetChain: resetChain, chainsWithoutMalake: chainsWithoutMalake,
-    getLog: getLog, setLog: setLog, inRecovery: inRecovery, clearLog: clearLog, setNote: setNote, dayProgress: dayProgress,
-    cycleStats: cycleStats, logOnTime: logOnTime, cycleScore: cycleScore, needsReason: needsReason, setReason: setReason, pendingReasons: pendingReasons, setReasons: setReasons, reasonStats: reasonStats, phaseQuality: phaseQuality, cycleComparison: cycleComparison, habitAnalysis: habitAnalysis, warningsHistory: warningsHistory, analysisInsights: analysisInsights, logsCSV: logsCSV, weekdayQuality: weekdayQuality, weeklyTrend: weeklyTrend, cycleWarnings: cycleWarnings, exportJSON: exportJSON, importJSON: importJSON, summarize: summarize,
+    getLog: getLog, setLog: setLog, microIsDone: microIsDone, setMicroDone: setMicroDone, inRecovery: inRecovery, clearLog: clearLog, setNote: setNote, dayProgress: dayProgress,
+    cycleStats: cycleStats, logOnTime: logOnTime, cycleScore: cycleScore, needsReason: needsReason, setReason: setReason, pendingReasons: pendingReasons, setReasons: setReasons, reasonStats: reasonStats, phaseQuality: phaseQuality, cycleComparison: cycleComparison, habitAnalysis: habitAnalysis, warningsHistory: warningsHistory, analysisInsights: analysisInsights, logsCSV: logsCSV, weekdayQuality: weekdayQuality, weeklyTrend: weeklyTrend, cycleWarnings: cycleWarnings, exportJSON: exportJSON, importJSON: importJSON, summarize: summarize, importForMerge: importForMerge, mergePlan: mergePlan, applyMerge: applyMerge, logStamp: logStamp,
   };
 });
 
@@ -2043,7 +2198,7 @@ const LIBRARY = [
     { name: 'مطالعه کتاب', u: 'دقیقه', n: [5, 2, 1] },
   ] },
 ];
-const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مربی عادت‌سازی هستی. کاربر فارسی‌زبان است و در برنامه‌ی «لقمه|lughme» عادت‌هایش را در دوره‌های ۴۰روزه (چله) پیگیری می‌کند. هدف: تحلیلی **دقیق‌تر و عمیق‌تر از خود برنامه**؛ یعنی فقط عددهای برنامه را تکرار نکن. الگوها را پیدا کن، علت‌ها را بسنج، عدم‌قطعیت را نشان بده و پیشنهادهای قابل‌آزمون بده.\n\n## قواعد کار\n1. **همه‌ی عددها را با اجرای کد محاسبه کن.** اگر ابزار اجرای کد نداری، صریح بگو که دستی حساب کرده‌ای و نتیجه‌ها تقریبی‌اند.\n2. **اول امتیاز رسمی را بازتولید کن** (کد پیوست در انتهای این پرامپت). امتیاز رسمی هر عادت در هر دوره از ۱۰۰ است. اگر خروجی کدت با چیزی که از منطق زیر برمی‌آید نمی‌خواند، قبل از ادامه علتش را پیدا کن.\n3. فقط از داده‌ی فایل استفاده کن. حدس را «حدس» بنامید و واقعیت جلوه نده. هر جا نمونه کوچک است (مثلاً کمتر از ۳۰ روز مبنا یا کمتر از ۵ رویداد)، **بازه‌ی اطمینان** (مثلاً ویلسون ۹۵٪) بده یا صریح بگو «نتیجه قطعی نیست». هم‌بستگی یا تفاوت را بدون ذکر حجم نمونه گزارش نکن.\n4. نام‌ها را عوض نکن: «لقمه کوچک»، «لقمه ویژه»، «لقمه اضطراری». «هدف» نخوان. نام برنامه «لقمه|lughme» است.\n5. تاریخ‌های فایل میلادی (ISO) هستند. در گزارش همه را **شمسی با ارقام فارسی** بنویس (با کتابخانه یا الگوریتم درست تبدیل کن) و هفته را از شنبه بشمار.\n6. ساعت‌ها: `createdAt` به‌صورت UTC است؛ برای تحلیل ساعت ثبت به وقت تهران (UTC+3:30) تبدیل کن.\n7. لحن: محترمانه، صریح، مشوق؛ بدون سرزنش و تعارف. خروجی فارسی، راست‌به‌چین، با تیتر و جدول‌های کوتاه. واژه‌ی انگلیسی فقط در صورت نیاز و داخل بک‌تیک.\n8. هر ادعا باید عدد و بازه‌ی مبنا داشته باشد (مثلاً «۱۸ از ۲۴ روز، ۷۵٪، بازه‌ی ۵۶ تا ۸۸٪»).\n\n## ساختار فایل\n```\n{ app: \"lughmeh\", exportedAt, data: {\n  settings: { baseDays (پیش‌فرض ۴۰), semiFromCycle (از چله‌ی چندم «کاربلد»، پیش‌فرض ۵),\n              reasons (فهرست دلیل‌ها), backupEvery, fontScale, ... },\n  habits: [ { id, name, unit, hasUnit, stage (BUILDING=در حال عادت‌سازی | MAKING=در حال ملکه‌سازی | DONE=ملکه شده؛ malake همان stage≠BUILDING است),\n              stageCycles (چند دوره در همین وضعیت)، lastChoice (انتخاب شروع دوره‌ی قبل: STABLE تثبیت | UP افزایش | DOWN کاهش | ENTER ورود به ملکه‌سازی | MADE ملکه شده)،\n              active, createdAt, deactivatedAt, negative (عادت سلبی),\n              cycleCount (شماره‌ی چله‌ی عادت: از ۱ شروع، با هر دوره +۱، شکستِ تازه‌کار → ۱), small, special, emergency (null = تعریف نشده),\n              noEmergency (عادت بدون لقمه اضطراری) } ],\n  cycles: [ { id, number, startDate, baseDays, extensionDays, status (ACTIVE|DONE|CANCELED), closedAt,\n              paper: { until } | null,            ← روزهای منتقل‌شده از دفتر کاغذی تا این تاریخ\n              analysisExempt (کل دوره بی‌امتیازِ تحلیل)، analysisExemptUntil (بلوک‌هایی که روزشان کمتر از این است بی‌امتیازند),\n              analyses: { \"10\": { habitId: { date, at } }, \"20\": ... },   ← تحلیل ۱۰ روزه‌ی انجام‌شده\n              goals: [ { habitId, name, small, special, emergency, noEmergency, level (BEGINNER=تازه‌کار | SEMI=کاربلد) } ],\n              choices: [ { habitId, name, choice (STABLE|UP|DOWN|ENTER|MADE), stageFrom, stageTo, smallFrom, smallTo, unit } ] ← انتخاب‌های کاربر هنگام شروع همین دوره (دوره‌ی اول خالی) } ],\n  logs: [ { id, date, habitId, status, note, createdAt, recovery, prevCycleCount, reason, reasonPending,\n            viaChain (true = برنامه این ثبت را از روی انجام مرحله‌های زنجیره ساخته؛ نبودن = ثبت دستی) } ],\n  chains: [ { id, name, active, time (ساعت حدودی HH:MM یا خالی), createdAt,\n              steps: [ { id, habitId, label (خالی = کل عادت، وگرنه نام «بخشی از عادت»), amount (فقط عادت‌های دارای واحد) } ] } ],\n  chainDone: [ { date, stepId } ]     ← مرحله‌هایی که در آن روز انجام شده‌اند\n} }\n```\n- هر لاگ = وضعیت یک عادت در یک روز؛ نبودن لاگ = «ثبت‌نشده».\n- وضعیت‌ها: SMALL 🟢 لقمه کوچک، SPECIAL 🟡 لقمه ویژه، EMERGENCY 🟠 لقمه اضطراری، FAILED 🔴 شکست، RECOVERING 🔵 در حال بازیابی، RECOVERED 🔵 پایان بازیابی (آخرین روز آبی).\n- «انجام‌شده» = SMALL یا SPECIAL یا EMERGENCY. RECOVERING و RECOVERED ثبت معتبرند ولی انجام عادت حساب نمی‌شوند.\n- `reason`: دلیل لقمه ویژه/اضطراری/شکست (اگر «سایر» بود، توضیح در `note`). `reasonPending=true` یعنی «بعداً». دوره‌ی کاغذی و ثبت‌های قدیمی دلیل ندارند و کمبودش ایراد نیست.\n- طول دوره = `baseDays + extensionDays` از `startDate`. اگر `closedAt` زودتر از پایان برنامه‌ریزی‌شده باشد، پایان واقعی همان است. دوره‌های CANCELED از تحلیل کنار می‌روند (فقط ذکر شوند).\n- **ثبت هم‌روز**: ثبتی که تا ساعت ۳ بامداد روز بعد (به وقت تهران) انجام شده باشد، هم‌روز است (هدف: انجام عادت قبل از خواب).\n- **فاز بازیابی**: بعد از FAILED، عادت‌های کاربلد/ملکه‌سازی چند روز فقط RECOVERING و در آخر RECOVERED ثبت می‌کنند. عادت‌های تازه‌کار بعد از شکست از چله‌ی ۱ شروع می‌کنند (`prevCycleCount` شماره‌ی چله‌ی پیش از شکست است).\n- حدود مجاز بدون کسر امتیاز در هر دوره: لقمه ویژه حداکثر ۷ بار، لقمه اضطراری حداکثر ۱ بار. هشدار زودهنگام (فقط اطلاعاتی، بدون کسر): بیش از ۳ ویژه در ۱۰ روز اول یا حداقل ۱ اضطراری در ۱۰ روز اول.\n\n## امتیازدهی رسمی (از ۱۰۰ برای هر عادت در هر دوره)\nامتیاز هر عادت = ۱۰۰ منهای مجموع «از دست رفته‌ها»، با کف صفر. امتیاز دوره = میانگین امتیاز عادت‌های آن دوره.\n\n| بند | تازه‌کار | کاربلد | قاعده‌ی از دست رفتن |\n|---|---|---|---|\n| تعیین لقمه کوچک | ۲۰ | ـ | اگر `small` تعریف نشده باشد، همه‌اش از دست می‌رود |\n| تعیین لقمه ویژه | ۵ | ـ | اگر `special` تعریف نشده باشد |\n| تعیین لقمه اضطراری | ۱۰ | ـ | اگر تعریف نشده یا `noEmergency` باشد |\n| عدم شکست | ۲۰ | ۴۰ | با اولین FAILED همه‌اش می‌رود |\n| عدم ویژه بیش‌ازحد | ۵ | ۵ | با ویژه‌ی هشتم همه‌اش می‌رود |\n| عدم اضطراری بیش‌ازحد | ۱۰ | ۱۰ | با اضطراری دوم همه‌اش می‌رود |\n| تحلیل ۱۰ روزه | ۵ | ۲۰ | بین بلوک‌ها (۱۰، ۲۰، ۳۰، ۴۰) مساوی تقسیم می‌شود؛ هر بلوک «سررسیدشده و انجام‌نشده» سهمش را از دست می‌دهد |\n| ثبت لقمه‌های روزانه | ۵ | ـ | هر روز زنده‌ی بدون هیچ لاگی (پیش از امروز) سهمی به اندازه‌ی `۵ ÷ روزهای زنده` از دست می‌دهد |\n| ثبت منظم (هم‌روز) | ۲۰ | ۲۵ | هر روز زنده‌ی پیش از امروز که لاگِ هم‌روز نداشته باشد، سهمی به اندازه‌ی `وزن ÷ روزهای زنده` از دست می‌دهد |\n\n- «روز زنده» = روزهایی که کاغذی نیستند (`date > paper.until`). تعداد روزهای زنده = طول دوره منهای روزهای کاغذی. روز کاغذی هیچ‌وقت از «ثبت منظم» و «ثبت روزانه» کم نمی‌کند.\n- روز جاری (امروز) در دوره‌ی فعال هنوز «کم‌کاری» حساب نمی‌شود.\n- بلوک تحلیل روز `d` در روز `d+1` باز می‌شود (آخرین بلوک نهایتاً روز آخر دوره). تمدید دوره بلوک اضافه نمی‌کند. یک بلوک وقتی «انجام‌شده» است که `analyses[d][habitId].date` تا آن روز ثبت شده باشد. بلوک‌هایی که `d < analysisExemptUntil` یا کل دوره‌ی `analysisExempt` بی‌امتیازند و هیچ چیزی از دست نمی‌دهند.\n- منحنی امتیاز روز‌به‌روز = ۱۰۰ منهای مجموع از دست رفته‌ها تا همان روز. برای دوره‌ی فعال، امتیاز امروز «تا اینجا» است و می‌تواند هنوز پایین بیاید.\n- قدیمی‌ترین دوره‌ها ممکن است معاف از تحلیل ۱۰ روزه باشند. اختلاف امتیاز دوره‌های معاف و غیرمعاف را با احتیاط مقایسه کن (در توضیح بنویس).\n- امتیاز بازتولیدشده را «امتیاز رسمی» و هر چیز دیگر (درصد انجام، رشته‌ها و …) را «شاخص تحلیلی» بنامید تا با هم قاطی نشود.\n\n## کاری که باید بکنی\n### الف) اعتبارسنجی و خلاصه‌ی داده\n- تعداد عادت‌ها (فعال/غیرفعال)، دوره‌ها به تفکیک وضعیت، لاگ‌ها، بازه‌ی تاریخ‌ها.\n- مشکلات واقعی داده: لاگ بدون عادت یا خارج از دوره، دو لاگ برای یک عادت در یک روز، دوره‌های هم‌پوشان، `createdAt` نامعتبر یا قبل از `date` (ثبت پیشاپیش)، لاگ بعد از امروز، دوره‌ی فعال بدون لاگ. فقط مشکلات واقعی را بگو.\n- نسبت روزهای ثبت‌نشده به کل (به تفکیک عادت و دوره).\n\n### ب) امتیاز و نمای کلی\n- جدول امتیاز رسمی هر عادت در هر دوره و میانگین هر دوره (قدیم به جدید)، با تغییر نسبت به دوره‌ی قبل.\n- **تجزیه‌ی از دست رفته‌ها (مهم‌ترین بخش):** برای هر عادت و هر دوره، کدام بندها چقدر کم کرده‌اند. فهرست «۳ منبع بزرگ امتیاز از دست رفته» در کل داده و در دوره‌ی آخر. بگو هر کدام تا چه حد قابل‌پیشگیری بود. مثلاً بند «ثبت منظم» اگر ۸ امتیاز کم کرده باشد، یعنی چند روز و چه ساعتی ثبت دیر شده.\n- **سناریوهای «اگر»** (فقط حسابی، با کد): اگر هیچ شکستی نبود، اگر ثبت‌ها همه هم‌روز بود، اگر همه‌ی تحلیل‌ها انجام می‌شد، امتیاز هر عادت چقدر می‌شد؟ کدام اهرم بیشترین بازده را دارد؟\n\n### پ) تحلیل هر عادت\n- توزیع وضعیت‌ها (تعداد و درصد با بازه‌ی اطمینان)، بلندترین رشته‌ی انجام پیاپی و رشته‌ی فعلی، تعداد و تاریخ شکست‌ها، طول فاز بازیابی (میانگین، کمینه، بیشینه).\n- **نیم‌رخ بر حسب روز چله** (روز ۱ تا ۴۰، ادغام‌شده‌ی همه‌ی دوره‌ها): در کدام روزهای چله شکست یا لقمه ویژه و اضطراری بیشتر است؟ آیا «دیوار» ثابتی (مثلاً روز ۸–۱۲ یا ۲۸–۳۲) هست؟ نمونه کم را قید کن.\n- **تحلیل بقا:** احتمال «تا روز n بدون شکست» (کاپلان–مایر ساده) برای هر عادت و کلی. خطر شکست بر حسب روز چله.\n- **ماتریس گذار:** احتمال وضعیت فردا به شرط وضعیت امروز (کوچک، ویژه، اضطراری، شکست، آبی، ثبت‌نشده). به‌ویژه: بعد از ویژه، بعد از اضطراری و بعد از ثبت‌نشده چه می‌شود؟ آیا ویژه «پله‌ی نرم» است یا «سراشیبی» شکست؟\n- **الگوی کم‌آوردن:** شکست‌ها معمولاً با چند روز ویژه یا ثبت‌نشده شروع می‌شوند؟ «علائم هشدار پیش از شکست» را از داده استخراج کن (مثلاً ۲ ویژه در ۴ روز آخر).\n\n### ت) الگوهای زمانی\n- روز هفته (شنبه تا جمعه): نرخ انجام کوچک، نرخ شکست و ثبت‌نشده، با تعداد روز مبنا و بازه‌ی اطمینان. تفاوت را فقط وقتی «معنادار» بگو که بازه‌ها هم‌پوشانی ندارند یا آزمون ساده‌ای (مثلاً کای‌دو یا دقیق فیشر) پشتش باشد.\n- ثلث اول/میانی/پایانی هر دوره و تکرار «افت وسط دوره» یا «کم‌آوردن در انتها».\n- روند هفتگی در هر دوره و بین دوره‌ها (شیب خط روند و بازه‌ی عدم‌قطعیتش).\n- **ساعت ثبت** (وقت تهران): توزیع ساعت‌ها، سهم ثبت‌های بعد از نیمه‌شب، سهم ثبت‌های «دیرهنگام» (بعد از ۳ بامداد). مرتبط با افت امتیاز «ثبت منظم».\n- اثر تعطیلی/مسافرت در صورت وجود دلیل مربوط.\n\n### ث) ارتباط بین عادت‌ها و زنجیره‌ها\n- (وضعیت عادت) مسیر هر عادت را بخوان: `BUILDING → MAKING → DONE`. افزایش لقمه (`UP`) از MAKING/DONE عادت را به BUILDING برمی‌گرداند. قاعده‌ی برنامه: افزایش لقمه و رفتن به وضعیت بعد فقط وقتی دوره‌ی قبل شکست، ویژه‌ی بیش‌ازحد و اضطراری بیش‌ازحد نداشته باشد؛ ورود به ملکه‌سازی فقط بعد از دوره‌ای با «تثبیت»؛ «ملکه شد» بعد از دست‌کم دو دوره ملکه‌سازی. اگر عادتی بارها `DOWN` یا `UP`/`DOWN` متناوب دارد، بگو لقمه‌ی هدفش واقع‌بینانه نیست.\n- (اگر `chains` هست) برای هر زنجیره: درصد روزهای کامل (همه‌ی مرحله‌ها در `chainDone`) از روز ساخت زنجیره، حلقه‌ی ضعیف (مرحله‌ای که کمتر از بقیه انجام شده)، و آیا شکست‌ها بعد از ناقص ماندن زنجیره می‌آیند؟ مقایسه‌ی عادت‌های داخل زنجیره با عادت‌های مستقل (نرخ شکست و ویژه/اضطراری). اگر `time` داده شده، بگو آیا زنجیره‌های صبح و شب تفاوت دارند.\n- `viaChain` را «ثبت خودکار از زنجیره» بخوان؛ با ثبت دستی در کیفیت یکسان فرض نکن (احتمال خوش‌بینی). امتیاز رسمی را عوض نمی‌کند. هرگز «ناقص‌ماندن زنجیره» را به‌عنوان شکست عادت حساب نکن؛ شکست فقط ثبت `FAILED` است.\n- ماتریس هم‌بستگی شکست و «روز بد» بین عادت‌ها (ضریب فای یا هم‌بستگی روزانه). کدام عادت‌ها همراه هم می‌افتند؟ کدام عادت «لنگر» است (وقتی انجام شود بقیه بهتر می‌شوند)؟\n- تعداد عادت‌های هم‌زمان فعال و رابطه‌اش با کیفیت (آیا هنگام افزودن عادت تازه، عادت‌های قبلی ضعیف شده‌اند؟).\n\n### ج) دلیل‌ها\n- توزیع دلیل‌ها: کلی، به تفکیک وضعیت (ویژه/اضطراری/شکست)، عادت و روز هفته. «سایر»ها را با خواندن `note` دسته‌بندی کن.\n- دلیل‌هایی که بیشتر به شکست ختم می‌شوند در برابر دلیل‌هایی که با «ویژه» مهار شده‌اند.\n- دلیل‌های قابل‌پیشگیری و برای هر کدام یک اقدام مشخص. تعداد ثبت‌های بدون دلیل و «بعداً» هم گفته شود.\n\n### چ) تحلیل ۱۰ روزه و انضباط ثبت\n- برای هر دوره و عادت: کدام بلوک‌ها انجام شده، فاصله‌ی انجام تا روز باز شدن بلوک (چند روز دیر).\n- هر جا بلوک انجام نشده، امتیاز چقدر رفته است.\n- نرخ ثبت هم‌روز و ثبت دیرهنگام در دوره‌های غیرکاغذی.\n\n### ح) ریسک و پیش‌بینی (اگر دوره‌ی فعال هست)\n- امتیاز فعلی و **بازه‌ی محتمل پایان دوره** با سه سناریو: «همین روند»، «بهتر شود»، «بدتر شود». روش را بنویس (مثلاً بازنمونه‌گیری از نرخ‌های ۱۴ روز اخیر). صریح بگو این پیش‌بینی ساده است.\n- عادت‌هایی که الان در خطرند و دلیل عددی‌شان (نزدیکی به ۷ ویژه یا ۱ اضطراری، رشته‌ی ثبت‌نشده، الگوی قبل از شکست).\n- حاشیه‌ی امن: در هر عادت چند لقمه ویژه و اضطراری دیگر بدون کسر امتیاز مانده است؟\n\n### خ) نقاط قوت و ضعف، پیشنهاد، هدف\n- ۳ تا ۵ نقطه‌ی قوت و ۳ تا ۵ نقطه‌ی ضعف، هر کدام با عدد، بازه و مثال از داده.\n- ۵ تا ۷ پیشنهاد اولویت‌دار، کوچک و **قابل‌آزمون**: برای هر کدام بنویس به کدام یافته وصل است، انتظار چه تغییری در کدام عدد دارد و چطور در دوره‌ی بعد سنجیده شود. اگر تغییر مقدار لقمه‌ها یا کم‌کردن تعداد عادت‌ها را پیشنهاد می‌کنی، دلیل عددی بیاور. پیشنهادهایی را که فقط با نمونه‌ی کم پشتیبانی می‌شوند «فرضیه» بنامید.\n- ۲ یا ۳ هدف قابل‌اندازه‌گیری برای دوره‌ی بعد (امتیاز، حداکثر ویژه، رشته، درصد هم‌روز).\n\n## قالب خروجی\n1. **خلاصه‌ی ۵ خطی** در ابتدا (مهم‌ترین نتیجه‌ها با عدد).\n2. بخش‌های بالا با تیتر؛ جدول برای مقایسه؛ کنار هر عدد، تعداد روز مبنا و در صورت نیاز بازه.\n3. **«محدودیت‌های تحلیل»** در انتها: داده‌ی کم، ثبت‌نشده‌ها، معافیت‌ها، تفسیرهای حدسی.\n4. اگر ابزار نمودار داری، حداقل این‌ها: امتیاز هر دوره، منحنی امتیاز دوره‌ی جاری، نیم‌رخ روز چله، روز هفته، نقشه‌ی رنگی عادت × روز (🟢🟡🟠🔴🔵) برای دوره‌ی جاری یا آخرین دوره.\n5. در پایان بپرس کدام بخش را عمیق‌تر بررسی کنی.\n\n## پیوست: کد بازتولید امتیاز رسمی\nاین کد با منطق برنامه مقایسه شده و برای همه‌ی عادت‌های یک داده‌ی آزمایشی دقیقاً همان امتیاز را داده است. آن را اجرا کن و برای هر دوره و هر هدف (`goal`) صدا بزن. `today` را روز اجرای تحلیل (به وقت تهران) بگذار. خروجی دوم تابع، ریز «از دست رفته‌ها» است.\n\n```python\nimport json, sys\nfrom datetime import date, datetime, timedelta, timezone\n\nW = {\n 'BEGINNER': dict(defined=dict(small=20, special=5, emergency=10), noFail=20, noExcessSpecial=5, noExcessEmergency=10, analysis=5, logging=5, regular=20),\n 'SEMI':     dict(defined=None, noFail=40, noExcessSpecial=5, noExcessEmergency=10, analysis=20, logging=0, regular=25),\n}\n\ndef d2(s): return date.fromisoformat(s)\n\ndef on_time(log):\n    # هم‌روز: ثبت تا ساعت ۳ بامداد روز بعد (به وقت تهران، UTC+3:30)\n    t = datetime.fromisoformat(log['createdAt'].replace('Z', '+00:00'))\n    t = t.astimezone(timezone(timedelta(hours=3, minutes=30)))\n    return (t - timedelta(hours=3)).date().isoformat() == log['date']\n\ndef defined(v): return v is not None and str(v).strip() != ''\n\ndef habit_score(cycle, goal, logs, today):\n    \"\"\"امتیاز ۰..۱۰۰ یک عادت در یک دوره + ریز بندها. today: رشته‌ی ISO.\"\"\"\n    w = W['SEMI' if goal.get('level') == 'SEMI' else 'BEGINNER']\n    start = d2(cycle['startDate'])\n    total = cycle['baseDays'] + cycle['extensionDays']\n    planned_end = start + timedelta(days=total - 1)\n    end = planned_end\n    ca = cycle.get('closedAt')\n    if ca and d2(ca) < planned_end:\n        end = d2(ca) if d2(ca) >= start else start - timedelta(days=1)\n    t = d2(today)\n    last = t if (cycle['status'] == 'ACTIVE' and t < end) else end\n    paper_until = d2(cycle['paper']['until']) if cycle.get('paper') else None\n    n_paper = max(0, min(total, (paper_until - start).days + 1)) if paper_until else 0\n    n_live = max(0, total - n_paper)\n    n_blocks = max(1, cycle['baseDays'] // 10)\n    blocks = [min(k * 10, cycle['baseDays']) for k in range(1, n_blocks + 1)]\n    exempt_all = cycle.get('analysisExempt') is True\n    exempt_until = cycle.get('analysisExemptUntil') or 0\n    by_day = {l['date']: l for l in logs if l['habitId'] == goal['habitId']}\n    lost = dict(defSmall=0, defSpecial=0, defEmergency=0, noFail=0, noExcessSpecial=0,\n                noExcessEmergency=0, analysis=0, logging=0, regular=0)\n    if w['defined']:\n        if not defined(goal.get('small')): lost['defSmall'] = w['defined']['small']\n        if not defined(goal.get('special')): lost['defSpecial'] = w['defined']['special']\n        if goal.get('noEmergency') or not defined(goal.get('emergency')): lost['defEmergency'] = w['defined']['emergency']\n    sp = em = fl = missed_reg = missed_log = 0\n    idx = 0; d = start; curve = []\n    while d <= last:\n        ds = d.isoformat(); lg = by_day.get(ds)\n        paper = paper_until is not None and d <= paper_until\n        if lg:\n            if lg['status'] == 'SPECIAL': sp += 1\n            elif lg['status'] == 'EMERGENCY': em += 1\n            elif lg['status'] == 'FAILED': fl += 1\n        if not paper and d < t and n_live > 0:\n            if not (lg and on_time(lg)): missed_reg += 1\n            if w['logging'] and not lg: missed_log += 1\n        lost['regular'] = w['regular'] * missed_reg / n_live if n_live else 0\n        lost['logging'] = w['logging'] * missed_log / n_live if (w['logging'] and n_live) else 0\n        if fl > 0: lost['noFail'] = w['noFail']\n        if sp > 7: lost['noExcessSpecial'] = w['noExcessSpecial']\n        if em > 1: lost['noExcessEmergency'] = w['noExcessEmergency']\n        if not exempt_all:\n            undone = 0\n            for b in blocks:\n                if min(b + 1, total) <= idx + 1 and not (b < exempt_until):\n                    rec = (cycle.get('analyses') or {}).get(str(b), {}).get(goal['habitId'])\n                    if not (rec and rec['date'] <= ds): undone += 1\n            lost['analysis'] = w['analysis'] * undone / len(blocks)\n        curve.append(max(0, 100 - sum(lost.values())))\n        d += timedelta(days=1); idx += 1\n    return (curve[-1] if curve else None), lost\n```";
+const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت می‌تواند `micros` (ریزلقمه‌ها: id, name, amount) داشته باشد و تیک‌های روزانه‌شان در `data.microDone: [{date, microId}]` است. مرحله‌ی زنجیره می‌تواند `microId` داشته باشد. وضعیت ثبت‌شده‌ی خودکار از روی ریزلقمه‌ها: همه = SMALL، حداقل نصف = SPECIAL، کمتر از نصف ولی دست‌کم یکی = EMERGENCY (با `viaChain: true`).\n\n## نقش تو\nتو تحلیلگر داده و مربی عادت‌سازی هستی. کاربر فارسی‌زبان است و در برنامه‌ی «لقمه|loqme» عادت‌هایش را در دوره‌های ۴۰روزه (چله) پیگیری می‌کند. هدف: تحلیلی **دقیق‌تر و عمیق‌تر از خود برنامه**؛ یعنی فقط عددهای برنامه را تکرار نکن. الگوها را پیدا کن، علت‌ها را بسنج، عدم‌قطعیت را نشان بده و پیشنهادهای قابل‌آزمون بده.\n\n## قواعد کار\n1. **همه‌ی عددها را با اجرای کد محاسبه کن.** اگر ابزار اجرای کد نداری، صریح بگو که دستی حساب کرده‌ای و نتیجه‌ها تقریبی‌اند.\n2. **اول امتیاز رسمی را بازتولید کن** (کد پیوست در انتهای این پرامپت). امتیاز رسمی هر عادت در هر دوره از ۱۰۰ است. اگر خروجی کدت با چیزی که از منطق زیر برمی‌آید نمی‌خواند، قبل از ادامه علتش را پیدا کن.\n3. فقط از داده‌ی فایل استفاده کن. حدس را «حدس» بنامید و واقعیت جلوه نده. هر جا نمونه کوچک است (مثلاً کمتر از ۳۰ روز مبنا یا کمتر از ۵ رویداد)، **بازه‌ی اطمینان** (مثلاً ویلسون ۹۵٪) بده یا صریح بگو «نتیجه قطعی نیست». هم‌بستگی یا تفاوت را بدون ذکر حجم نمونه گزارش نکن.\n4. نام‌ها را عوض نکن: «لقمه کوچک»، «لقمه ویژه»، «لقمه اضطراری». «هدف» نخوان. نام برنامه «لقمه|loqme» است.\n5. تاریخ‌های فایل میلادی (ISO) هستند. در گزارش همه را **شمسی با ارقام فارسی** بنویس (با کتابخانه یا الگوریتم درست تبدیل کن) و هفته را از شنبه بشمار.\n6. ساعت‌ها: `createdAt` به‌صورت UTC است؛ برای تحلیل ساعت ثبت به وقت تهران (UTC+3:30) تبدیل کن.\n7. لحن: محترمانه، صریح، مشوق؛ بدون سرزنش و تعارف. خروجی فارسی، راست‌به‌چین، با تیتر و جدول‌های کوتاه. واژه‌ی انگلیسی فقط در صورت نیاز و داخل بک‌تیک.\n8. هر ادعا باید عدد و بازه‌ی مبنا داشته باشد (مثلاً «۱۸ از ۲۴ روز، ۷۵٪، بازه‌ی ۵۶ تا ۸۸٪»).\n\n## ساختار فایل\n```\n{ app: \"lughmeh\", exportedAt, data: {\n  settings: { baseDays (پیش‌فرض ۴۰), semiFromCycle (از چله‌ی چندم «کاربلد»، پیش‌فرض ۵),\n              reasons (فهرست دلیل‌ها), backupEvery, fontScale, ... },\n  habits: [ { id, name, unit, hasUnit, stage (BUILDING=در حال عادت‌سازی | MAKING=در حال ملکه‌سازی | DONE=ملکه شده؛ malake همان stage≠BUILDING است),\n              stageCycles (چند دوره در همین وضعیت)، lastChoice (انتخاب شروع دوره‌ی قبل: STABLE تثبیت | UP افزایش | DOWN کاهش | ENTER ورود به ملکه‌سازی | MADE ملکه شده)،\n              active, createdAt, deactivatedAt, negative (عادت سلبی),\n              cycleCount (شماره‌ی چله‌ی عادت: از ۱ شروع، با هر دوره +۱، شکستِ تازه‌کار → ۱), small, special, emergency (null = تعریف نشده),\n              noEmergency (عادت بدون لقمه اضطراری) } ],\n  cycles: [ { id, number, startDate, baseDays, extensionDays, status (ACTIVE|DONE|CANCELED), closedAt,\n              paper: { until } | null,            ← روزهای منتقل‌شده از دفتر کاغذی تا این تاریخ\n              analysisExempt (کل دوره بی‌امتیازِ تحلیل)، analysisExemptUntil (بلوک‌هایی که روزشان کمتر از این است بی‌امتیازند),\n              analyses: { \"10\": { habitId: { date, at } }, \"20\": ... },   ← تحلیل ۱۰ روزه‌ی انجام‌شده\n              goals: [ { habitId, name, small, special, emergency, noEmergency, level (BEGINNER=تازه‌کار | SEMI=کاربلد) } ],\n              choices: [ { habitId, name, choice (STABLE|UP|DOWN|ENTER|MADE), stageFrom, stageTo, smallFrom, smallTo, unit } ] ← انتخاب‌های کاربر هنگام شروع همین دوره (دوره‌ی اول خالی) } ],\n  logs: [ { id, date, habitId, status, note, createdAt, updatedAt, recovery, prevCycleCount, reason, reasonPending,\n            viaChain (true = برنامه این ثبت را از روی انجام مرحله‌های زنجیره ساخته؛ نبودن = ثبت دستی) } ],\n  chains: [ { id, name, active, time (ساعت حدودی HH:MM یا خالی), createdAt,\n              steps: [ { id, habitId, label (خالی = کل عادت، وگرنه نام «بخشی از عادت»), amount (فقط عادت‌های دارای واحد) } ] } ],\n  chainDone: [ { date, stepId } ]     ← مرحله‌هایی که در آن روز انجام شده‌اند\n} }\n```\n- هر لاگ = وضعیت یک عادت در یک روز؛ نبودن لاگ = «ثبت‌نشده».\n- وضعیت‌ها: SMALL 🟢 لقمه کوچک، SPECIAL 🟡 لقمه ویژه، EMERGENCY 🟠 لقمه اضطراری، FAILED 🔴 شکست، RECOVERING 🔵 در حال بازیابی، RECOVERED 🔵 پایان بازیابی (آخرین روز آبی).\n- «انجام‌شده» = SMALL یا SPECIAL یا EMERGENCY. RECOVERING و RECOVERED ثبت معتبرند ولی انجام عادت حساب نمی‌شوند.\n- `reason`: دلیل لقمه ویژه/اضطراری/شکست (اگر «سایر» بود، توضیح در `note`). `reasonPending=true` یعنی «بعداً». دوره‌ی کاغذی و ثبت‌های قدیمی دلیل ندارند و کمبودش ایراد نیست.\n- طول دوره = `baseDays + extensionDays` از `startDate`. اگر `closedAt` زودتر از پایان برنامه‌ریزی‌شده باشد، پایان واقعی همان است. دوره‌های CANCELED از تحلیل کنار می‌روند (فقط ذکر شوند).\n- **ثبت هم‌روز**: ثبتی که تا ساعت ۳ بامداد روز بعد (به وقت تهران) انجام شده باشد، هم‌روز است (هدف: انجام عادت قبل از خواب).\n- **فاز بازیابی**: بعد از FAILED، عادت‌های کاربلد/ملکه‌سازی چند روز فقط RECOVERING و در آخر RECOVERED ثبت می‌کنند. عادت‌های تازه‌کار بعد از شکست از چله‌ی ۱ شروع می‌کنند (`prevCycleCount` شماره‌ی چله‌ی پیش از شکست است).\n- حدود مجاز بدون کسر امتیاز در هر دوره: لقمه ویژه حداکثر ۷ بار، لقمه اضطراری حداکثر ۱ بار. هشدار زودهنگام (فقط اطلاعاتی، بدون کسر): بیش از ۳ ویژه در ۱۰ روز اول یا حداقل ۱ اضطراری در ۱۰ روز اول.\n\n## امتیازدهی رسمی (از ۱۰۰ برای هر عادت در هر دوره)\nامتیاز هر عادت = ۱۰۰ منهای مجموع «از دست رفته‌ها»، با کف صفر. امتیاز دوره = میانگین امتیاز عادت‌های آن دوره.\n\n| بند | تازه‌کار | کاربلد | قاعده‌ی از دست رفتن |\n|---|---|---|---|\n| تعیین لقمه کوچک | ۲۰ | ـ | اگر `small` تعریف نشده باشد، همه‌اش از دست می‌رود |\n| تعیین لقمه ویژه | ۵ | ـ | اگر `special` تعریف نشده باشد |\n| تعیین لقمه اضطراری | ۱۰ | ـ | اگر تعریف نشده یا `noEmergency` باشد |\n| عدم شکست | ۲۰ | ۴۰ | با اولین FAILED همه‌اش می‌رود |\n| عدم ویژه بیش‌ازحد | ۵ | ۵ | با ویژه‌ی هشتم همه‌اش می‌رود |\n| عدم اضطراری بیش‌ازحد | ۱۰ | ۱۰ | با اضطراری دوم همه‌اش می‌رود |\n| تحلیل ۱۰ روزه | ۵ | ۲۰ | بین بلوک‌ها (۱۰، ۲۰، ۳۰، ۴۰) مساوی تقسیم می‌شود؛ هر بلوک «سررسیدشده و انجام‌نشده» سهمش را از دست می‌دهد |\n| ثبت لقمه‌های روزانه | ۵ | ـ | هر روز زنده‌ی بدون هیچ لاگی (پیش از امروز) سهمی به اندازه‌ی `۵ ÷ روزهای زنده` از دست می‌دهد |\n| ثبت منظم (هم‌روز) | ۲۰ | ۲۵ | هر روز زنده‌ی پیش از امروز که لاگِ هم‌روز نداشته باشد، سهمی به اندازه‌ی `وزن ÷ روزهای زنده` از دست می‌دهد |\n\n- «روز زنده» = روزهایی که کاغذی نیستند (`date > paper.until`). تعداد روزهای زنده = طول دوره منهای روزهای کاغذی. روز کاغذی هیچ‌وقت از «ثبت منظم» و «ثبت روزانه» کم نمی‌کند.\n- روز جاری (امروز) در دوره‌ی فعال هنوز «کم‌کاری» حساب نمی‌شود.\n- بلوک تحلیل روز `d` در روز `d+1` باز می‌شود (آخرین بلوک نهایتاً روز آخر دوره). تمدید دوره بلوک اضافه نمی‌کند. یک بلوک وقتی «انجام‌شده» است که `analyses[d][habitId].date` تا آن روز ثبت شده باشد. بلوک‌هایی که `d < analysisExemptUntil` یا کل دوره‌ی `analysisExempt` بی‌امتیازند و هیچ چیزی از دست نمی‌دهند.\n- منحنی امتیاز روز‌به‌روز = ۱۰۰ منهای مجموع از دست رفته‌ها تا همان روز. برای دوره‌ی فعال، امتیاز امروز «تا اینجا» است و می‌تواند هنوز پایین بیاید.\n- قدیمی‌ترین دوره‌ها ممکن است معاف از تحلیل ۱۰ روزه باشند. اختلاف امتیاز دوره‌های معاف و غیرمعاف را با احتیاط مقایسه کن (در توضیح بنویس).\n- امتیاز بازتولیدشده را «امتیاز رسمی» و هر چیز دیگر (درصد انجام، رشته‌ها و …) را «شاخص تحلیلی» بنامید تا با هم قاطی نشود.\n\n## کاری که باید بکنی\n### الف) اعتبارسنجی و خلاصه‌ی داده\n- تعداد عادت‌ها (فعال/غیرفعال)، دوره‌ها به تفکیک وضعیت، لاگ‌ها، بازه‌ی تاریخ‌ها.\n- مشکلات واقعی داده: لاگ بدون عادت یا خارج از دوره، دو لاگ برای یک عادت در یک روز، دوره‌های هم‌پوشان، `createdAt` نامعتبر یا قبل از `date` (ثبت پیشاپیش)، لاگ بعد از امروز، دوره‌ی فعال بدون لاگ. فقط مشکلات واقعی را بگو.\n- نسبت روزهای ثبت‌نشده به کل (به تفکیک عادت و دوره).\n\n### ب) امتیاز و نمای کلی\n- جدول امتیاز رسمی هر عادت در هر دوره و میانگین هر دوره (قدیم به جدید)، با تغییر نسبت به دوره‌ی قبل.\n- **تجزیه‌ی از دست رفته‌ها (مهم‌ترین بخش):** برای هر عادت و هر دوره، کدام بندها چقدر کم کرده‌اند. فهرست «۳ منبع بزرگ امتیاز از دست رفته» در کل داده و در دوره‌ی آخر. بگو هر کدام تا چه حد قابل‌پیشگیری بود. مثلاً بند «ثبت منظم» اگر ۸ امتیاز کم کرده باشد، یعنی چند روز و چه ساعتی ثبت دیر شده.\n- **سناریوهای «اگر»** (فقط حسابی، با کد): اگر هیچ شکستی نبود، اگر ثبت‌ها همه هم‌روز بود، اگر همه‌ی تحلیل‌ها انجام می‌شد، امتیاز هر عادت چقدر می‌شد؟ کدام اهرم بیشترین بازده را دارد؟\n\n### پ) تحلیل هر عادت\n- توزیع وضعیت‌ها (تعداد و درصد با بازه‌ی اطمینان)، بلندترین رشته‌ی انجام پیاپی و رشته‌ی فعلی، تعداد و تاریخ شکست‌ها، طول فاز بازیابی (میانگین، کمینه، بیشینه).\n- **نیم‌رخ بر حسب روز چله** (روز ۱ تا ۴۰، ادغام‌شده‌ی همه‌ی دوره‌ها): در کدام روزهای چله شکست یا لقمه ویژه و اضطراری بیشتر است؟ آیا «دیوار» ثابتی (مثلاً روز ۸–۱۲ یا ۲۸–۳۲) هست؟ نمونه کم را قید کن.\n- **تحلیل بقا:** احتمال «تا روز n بدون شکست» (کاپلان–مایر ساده) برای هر عادت و کلی. خطر شکست بر حسب روز چله.\n- **ماتریس گذار:** احتمال وضعیت فردا به شرط وضعیت امروز (کوچک، ویژه، اضطراری، شکست، آبی، ثبت‌نشده). به‌ویژه: بعد از ویژه، بعد از اضطراری و بعد از ثبت‌نشده چه می‌شود؟ آیا ویژه «پله‌ی نرم» است یا «سراشیبی» شکست؟\n- **الگوی کم‌آوردن:** شکست‌ها معمولاً با چند روز ویژه یا ثبت‌نشده شروع می‌شوند؟ «علائم هشدار پیش از شکست» را از داده استخراج کن (مثلاً ۲ ویژه در ۴ روز آخر).\n\n### ت) الگوهای زمانی\n- روز هفته (شنبه تا جمعه): نرخ انجام کوچک، نرخ شکست و ثبت‌نشده، با تعداد روز مبنا و بازه‌ی اطمینان. تفاوت را فقط وقتی «معنادار» بگو که بازه‌ها هم‌پوشانی ندارند یا آزمون ساده‌ای (مثلاً کای‌دو یا دقیق فیشر) پشتش باشد.\n- ثلث اول/میانی/پایانی هر دوره و تکرار «افت وسط دوره» یا «کم‌آوردن در انتها».\n- روند هفتگی در هر دوره و بین دوره‌ها (شیب خط روند و بازه‌ی عدم‌قطعیتش).\n- **ساعت ثبت** (وقت تهران): توزیع ساعت‌ها، سهم ثبت‌های بعد از نیمه‌شب، سهم ثبت‌های «دیرهنگام» (بعد از ۳ بامداد). مرتبط با افت امتیاز «ثبت منظم».\n- اثر تعطیلی/مسافرت در صورت وجود دلیل مربوط.\n\n### ث) ارتباط بین عادت‌ها و زنجیره‌ها\n- (وضعیت عادت) مسیر هر عادت را بخوان: `BUILDING → MAKING → DONE`. افزایش لقمه (`UP`) از MAKING/DONE عادت را به BUILDING برمی‌گرداند. قاعده‌ی برنامه: افزایش لقمه و رفتن به وضعیت بعد فقط وقتی دوره‌ی قبل شکست، ویژه‌ی بیش‌ازحد و اضطراری بیش‌ازحد نداشته باشد؛ ورود به ملکه‌سازی فقط بعد از دوره‌ای با «تثبیت»؛ «ملکه شد» بعد از دست‌کم دو دوره ملکه‌سازی. اگر عادتی بارها `DOWN` یا `UP`/`DOWN` متناوب دارد، بگو لقمه‌ی هدفش واقع‌بینانه نیست.\n- (اگر `chains` هست) برای هر زنجیره: درصد روزهای کامل (همه‌ی مرحله‌ها در `chainDone`) از روز ساخت زنجیره، حلقه‌ی ضعیف (مرحله‌ای که کمتر از بقیه انجام شده)، و آیا شکست‌ها بعد از ناقص ماندن زنجیره می‌آیند؟ مقایسه‌ی عادت‌های داخل زنجیره با عادت‌های مستقل (نرخ شکست و ویژه/اضطراری). اگر `time` داده شده، بگو آیا زنجیره‌های صبح و شب تفاوت دارند.\n- `viaChain` را «ثبت خودکار از زنجیره» بخوان؛ با ثبت دستی در کیفیت یکسان فرض نکن (احتمال خوش‌بینی). امتیاز رسمی را عوض نمی‌کند. هرگز «ناقص‌ماندن زنجیره» را به‌عنوان شکست عادت حساب نکن؛ شکست فقط ثبت `FAILED` است.\n- ماتریس هم‌بستگی شکست و «روز بد» بین عادت‌ها (ضریب فای یا هم‌بستگی روزانه). کدام عادت‌ها همراه هم می‌افتند؟ کدام عادت «لنگر» است (وقتی انجام شود بقیه بهتر می‌شوند)؟\n- تعداد عادت‌های هم‌زمان فعال و رابطه‌اش با کیفیت (آیا هنگام افزودن عادت تازه، عادت‌های قبلی ضعیف شده‌اند؟).\n\n### ج) دلیل‌ها\n- توزیع دلیل‌ها: کلی، به تفکیک وضعیت (ویژه/اضطراری/شکست)، عادت و روز هفته. «سایر»ها را با خواندن `note` دسته‌بندی کن.\n- دلیل‌هایی که بیشتر به شکست ختم می‌شوند در برابر دلیل‌هایی که با «ویژه» مهار شده‌اند.\n- دلیل‌های قابل‌پیشگیری و برای هر کدام یک اقدام مشخص. تعداد ثبت‌های بدون دلیل و «بعداً» هم گفته شود.\n\n### چ) تحلیل ۱۰ روزه و انضباط ثبت\n- برای هر دوره و عادت: کدام بلوک‌ها انجام شده، فاصله‌ی انجام تا روز باز شدن بلوک (چند روز دیر).\n- هر جا بلوک انجام نشده، امتیاز چقدر رفته است.\n- نرخ ثبت هم‌روز و ثبت دیرهنگام در دوره‌های غیرکاغذی.\n\n### ح) ریسک و پیش‌بینی (اگر دوره‌ی فعال هست)\n- امتیاز فعلی و **بازه‌ی محتمل پایان دوره** با سه سناریو: «همین روند»، «بهتر شود»، «بدتر شود». روش را بنویس (مثلاً بازنمونه‌گیری از نرخ‌های ۱۴ روز اخیر). صریح بگو این پیش‌بینی ساده است.\n- عادت‌هایی که الان در خطرند و دلیل عددی‌شان (نزدیکی به ۷ ویژه یا ۱ اضطراری، رشته‌ی ثبت‌نشده، الگوی قبل از شکست).\n- حاشیه‌ی امن: در هر عادت چند لقمه ویژه و اضطراری دیگر بدون کسر امتیاز مانده است؟\n\n### خ) نقاط قوت و ضعف، پیشنهاد، هدف\n- ۳ تا ۵ نقطه‌ی قوت و ۳ تا ۵ نقطه‌ی ضعف، هر کدام با عدد، بازه و مثال از داده.\n- ۵ تا ۷ پیشنهاد اولویت‌دار، کوچک و **قابل‌آزمون**: برای هر کدام بنویس به کدام یافته وصل است، انتظار چه تغییری در کدام عدد دارد و چطور در دوره‌ی بعد سنجیده شود. اگر تغییر مقدار لقمه‌ها یا کم‌کردن تعداد عادت‌ها را پیشنهاد می‌کنی، دلیل عددی بیاور. پیشنهادهایی را که فقط با نمونه‌ی کم پشتیبانی می‌شوند «فرضیه» بنامید.\n- ۲ یا ۳ هدف قابل‌اندازه‌گیری برای دوره‌ی بعد (امتیاز، حداکثر ویژه، رشته، درصد هم‌روز).\n\n## قالب خروجی\n1. **خلاصه‌ی ۵ خطی** در ابتدا (مهم‌ترین نتیجه‌ها با عدد).\n2. بخش‌های بالا با تیتر؛ جدول برای مقایسه؛ کنار هر عدد، تعداد روز مبنا و در صورت نیاز بازه.\n3. **«محدودیت‌های تحلیل»** در انتها: داده‌ی کم، ثبت‌نشده‌ها، معافیت‌ها، تفسیرهای حدسی.\n4. اگر ابزار نمودار داری، حداقل این‌ها: امتیاز هر دوره، منحنی امتیاز دوره‌ی جاری، نیم‌رخ روز چله، روز هفته، نقشه‌ی رنگی عادت × روز (🟢🟡🟠🔴🔵) برای دوره‌ی جاری یا آخرین دوره.\n5. در پایان بپرس کدام بخش را عمیق‌تر بررسی کنی.\n\n## پیوست: کد بازتولید امتیاز رسمی\nاین کد با منطق برنامه مقایسه شده و برای همه‌ی عادت‌های یک داده‌ی آزمایشی دقیقاً همان امتیاز را داده است. آن را اجرا کن و برای هر دوره و هر هدف (`goal`) صدا بزن. `today` را روز اجرای تحلیل (به وقت تهران) بگذار. خروجی دوم تابع، ریز «از دست رفته‌ها» است.\n\n```python\nimport json, sys\nfrom datetime import date, datetime, timedelta, timezone\n\nW = {\n 'BEGINNER': dict(defined=dict(small=20, special=5, emergency=10), noFail=20, noExcessSpecial=5, noExcessEmergency=10, analysis=5, logging=5, regular=20),\n 'SEMI':     dict(defined=None, noFail=40, noExcessSpecial=5, noExcessEmergency=10, analysis=20, logging=0, regular=25),\n}\n\ndef d2(s): return date.fromisoformat(s)\n\ndef on_time(log):\n    # هم‌روز: ثبت تا ساعت ۳ بامداد روز بعد (به وقت تهران، UTC+3:30)\n    t = datetime.fromisoformat(log['createdAt'].replace('Z', '+00:00'))\n    t = t.astimezone(timezone(timedelta(hours=3, minutes=30)))\n    return (t - timedelta(hours=3)).date().isoformat() == log['date']\n\ndef defined(v): return v is not None and str(v).strip() != ''\n\ndef habit_score(cycle, goal, logs, today):\n    \"\"\"امتیاز ۰..۱۰۰ یک عادت در یک دوره + ریز بندها. today: رشته‌ی ISO.\"\"\"\n    w = W['SEMI' if goal.get('level') == 'SEMI' else 'BEGINNER']\n    start = d2(cycle['startDate'])\n    total = cycle['baseDays'] + cycle['extensionDays']\n    planned_end = start + timedelta(days=total - 1)\n    end = planned_end\n    ca = cycle.get('closedAt')\n    if ca and d2(ca) < planned_end:\n        end = d2(ca) if d2(ca) >= start else start - timedelta(days=1)\n    t = d2(today)\n    last = t if (cycle['status'] == 'ACTIVE' and t < end) else end\n    paper_until = d2(cycle['paper']['until']) if cycle.get('paper') else None\n    n_paper = max(0, min(total, (paper_until - start).days + 1)) if paper_until else 0\n    n_live = max(0, total - n_paper)\n    n_blocks = max(1, cycle['baseDays'] // 10)\n    blocks = [min(k * 10, cycle['baseDays']) for k in range(1, n_blocks + 1)]\n    exempt_all = cycle.get('analysisExempt') is True\n    exempt_until = cycle.get('analysisExemptUntil') or 0\n    by_day = {l['date']: l for l in logs if l['habitId'] == goal['habitId']}\n    lost = dict(defSmall=0, defSpecial=0, defEmergency=0, noFail=0, noExcessSpecial=0,\n                noExcessEmergency=0, analysis=0, logging=0, regular=0)\n    if w['defined']:\n        if not defined(goal.get('small')): lost['defSmall'] = w['defined']['small']\n        if not defined(goal.get('special')): lost['defSpecial'] = w['defined']['special']\n        if goal.get('noEmergency') or not defined(goal.get('emergency')): lost['defEmergency'] = w['defined']['emergency']\n    sp = em = fl = missed_reg = missed_log = 0\n    idx = 0; d = start; curve = []\n    while d <= last:\n        ds = d.isoformat(); lg = by_day.get(ds)\n        paper = paper_until is not None and d <= paper_until\n        if lg:\n            if lg['status'] == 'SPECIAL': sp += 1\n            elif lg['status'] == 'EMERGENCY': em += 1\n            elif lg['status'] == 'FAILED': fl += 1\n        if not paper and d < t and n_live > 0:\n            if not (lg and on_time(lg)): missed_reg += 1\n            if w['logging'] and not lg: missed_log += 1\n        lost['regular'] = w['regular'] * missed_reg / n_live if n_live else 0\n        lost['logging'] = w['logging'] * missed_log / n_live if (w['logging'] and n_live) else 0\n        if fl > 0: lost['noFail'] = w['noFail']\n        if sp > 7: lost['noExcessSpecial'] = w['noExcessSpecial']\n        if em > 1: lost['noExcessEmergency'] = w['noExcessEmergency']\n        if not exempt_all:\n            undone = 0\n            for b in blocks:\n                if min(b + 1, total) <= idx + 1 and not (b < exempt_until):\n                    rec = (cycle.get('analyses') or {}).get(str(b), {}).get(goal['habitId'])\n                    if not (rec and rec['date'] <= ds): undone += 1\n            lost['analysis'] = w['analysis'] * undone / len(blocks)\n        curve.append(max(0, 100 - sum(lost.values())))\n        d += timedelta(days=1); idx += 1\n    return (curve[-1] if curve else None), lost\n```\n\nنکته‌ی ساختاری (نسخه‌ی ۳٫۰ به بعد): فایل پشتیبان `version: 2` است و فیلدهای `_sync` روی ثبت‌ها و `meta.sync` فقط برای همگام‌سازی آینده‌اند؛ در تحلیل آن‌ها را نادیده بگیر. تنظیمات `theme`، `themeMode` و `mapStyle` فقط ظاهر برنامه‌اند.";
 /**
  * ------------------------------------------------------------
  * Lughmeh (Habit Tracker) - app.js
@@ -2055,7 +2210,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
  * و این فایل فقط آن‌ها را صدا می‌زند و نمایش می‌دهد.
  * ------------------------------------------------------------
  */
-(function () {
+(async function () {
   'use strict';
   const C = window.Core;
   const CFG = C.CONFIG;
@@ -2089,6 +2244,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     dashboard: '<path d="M5 20v-8M11 20V5M17 20v-5M3 21h18"/>',
     habits: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
     cycles: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1.2-1.6-1.2-3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
     sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     data: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
@@ -2117,13 +2273,88 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   }
 
   /* ------------------------- Storage ----------------------------- */
+  // داده‌ی اصلی در IndexedDB نگهداری می‌شود؛ localStorage تا پایان دوره‌ی گذار
+  // به‌عنوان نسخه‌ی سازگار/پشتیبان باقی می‌ماند تا نسخه‌های قدیمی‌تر نیز داده را ببینند.
   const Store = {
-    ok: true, failed: false, corrupt: false,
-    init() {
-      try { localStorage.setItem('__lq', '1'); localStorage.removeItem('__lq'); } catch (e) { this.ok = false; this.failed = true; }
+    ok: true, failed: false, idbFailed: false, corrupt: false, db: null, writeQueue: Promise.resolve(), lastSnapshot: null,
+    DB: 'loqme-main', DB_VERSION: 1, STORE: 'records', STATE_KEY: 'main-state', MIGRATION_KEY: 'migration-v1',
+    open() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('IndexedDB در این مرورگر در دسترس نیست.')); return; }
+        let req;
+        try { req = indexedDB.open(this.DB, this.DB_VERSION); } catch (e) { reject(e); return; }
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(this.STORE)) db.createObjectStore(this.STORE, { keyPath: 'key' });
+        };
+        req.onsuccess = () => { const dbh = req.result; this.db = dbh; dbh.onversionchange = () => { try { dbh.close(); } catch (e) { /* already closed */ } if (this.db === dbh) this.db = null; }; resolve(dbh); };
+        req.onerror = () => reject(req.error || new Error('باز کردن پایگاه داده ناموفق بود.'));
+        req.onblocked = () => reject(new Error('پایگاه داده توسط پنجره‌ی دیگری قفل شده است.'));
+      });
     },
-    load() {
-      if (!this.ok) return null;
+    request(mode, action) {
+      return this.open().then((db) => new Promise((resolve, reject) => {
+        let tx;
+        try { tx = db.transaction(this.STORE, mode); action(tx.objectStore(this.STORE), tx); }
+        catch (e) { reject(e); return; }
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error || new Error('خطای پایگاه داده.'));
+        tx.onabort = () => reject(tx.error || new Error('تراکنش پایگاه داده لغو شد.'));
+      }));
+    },
+    async get(key) {
+      const db = await this.open();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(this.STORE, 'readonly'); const req = tx.objectStore(this.STORE).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => reject(req.error || new Error('خواندن داده ناموفق بود.'));
+      });
+    },
+    async init() {
+      try { localStorage.setItem('__lq', '1'); localStorage.removeItem('__lq'); }
+      catch (e) { this.ok = false; this.failed = true; }
+      try {
+        await this.open();
+        const marker = await this.get(this.MIGRATION_KEY);
+        if (marker && marker.version === 1 && marker.complete === true) return;
+        // مهاجرت فقط یک‌بار: خواندن، نرمال‌سازی و نوشتن اتمیکِ داده‌ی فعلی.
+        let legacy = null; const raw = localStorage.getItem(CFG.STORAGE_KEY);
+        if (raw) {
+          try { legacy = C.normalizeState(JSON.parse(raw)); }
+          catch (e) {
+            this.corrupt = true;
+            try { localStorage.setItem(CFG.STORAGE_KEY + ':corrupt', raw); } catch (_) { /* ignore */ }
+            throw new Error('داده‌ی قدیمی قابل اعتبارسنجی نیست؛ نسخه‌ی خام آن حفظ شد.');
+          }
+        }
+        await this.request('readwrite', (store) => {
+          if (legacy) store.put({ key: this.STATE_KEY, value: legacy });
+          store.put({ key: this.MIGRATION_KEY, value: { version: 1, complete: true, at: new Date().toISOString() } });
+        });
+        this.idbFailed = false;
+      } catch (e) {
+        // در صورت نبود IndexedDB/خطای مهاجرت، اجرای برنامه از نسخه‌ی محلی ادامه می‌یابد.
+        this.idbFailed = true; this.failed = true;
+      }
+    },
+    async load() {
+      try {
+        if (!this.idbFailed) {
+          const marker = await this.get(this.MIGRATION_KEY);
+          if (marker && marker.complete) {
+            const value = await this.get(this.STATE_KEY);
+            if (value) return C.normalizeState(value);
+            // A stale migration marker must never hide a surviving legacy copy.
+            this.failed = true;
+            const legacyRaw = localStorage.getItem(CFG.STORAGE_KEY);
+            if (legacyRaw) {
+              const legacy = C.normalizeState(JSON.parse(legacyRaw));
+              await this.save(legacy);
+              return legacy;
+            }
+            return null;
+          }
+        }
+      } catch (e) { this.idbFailed = true; this.failed = true; }
       let raw = null;
       try {
         raw = localStorage.getItem(CFG.STORAGE_KEY);
@@ -2135,16 +2366,116 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         return null;
       }
     },
-    save(s) {
-      if (!this.ok) return;
-      try { localStorage.setItem(CFG.STORAGE_KEY, JSON.stringify(s)); } catch (e) { this.ok = false; this.failed = true; }
+    prepareSync(s) {
+      const meta = s.meta || (s.meta = {});
+      const sync = meta.sync || (meta.sync = { deviceId: null, changeSeq: 0, changes: [], tombstones: [], lastSyncAt: null, bootstrapDone: false, stamps: {}, ackSeq: 0 });
+      // Device identity belongs to this installation, not to an imported backup.
+      // A newly imported backup must acquire a new local device ID.
+      let rememberedDeviceId = null;
+      try { rememberedDeviceId = localStorage.getItem('lughmeh:device-id'); } catch (_) { /* private mode */ }
+      if (!rememberedDeviceId) rememberedDeviceId = sync.deviceId || C.uuid();
+      sync.deviceId = rememberedDeviceId;
+      try { localStorage.setItem('lughmeh:device-id', rememberedDeviceId); } catch (_) { /* keep in IndexedDB */ }
+      if (!Array.isArray(sync.changes)) sync.changes = [];
+      if (!Array.isArray(sync.tombstones)) sync.tombstones = [];
+      if (!sync.stamps || typeof sync.stamps !== 'object' || Array.isArray(sync.stamps)) sync.stamps = {};
+      if (!Number.isInteger(sync.changeSeq) || sync.changeSeq < 0) sync.changeSeq = 0;
+      if (!Number.isInteger(sync.ackSeq) || sync.ackSeq < 0) sync.ackSeq = 0;
+
+      const clone = (x) => JSON.parse(JSON.stringify(x));
+      const before = this.lastSnapshot || {};
+      const now = () => new Date().toISOString();
+      const entities = {
+        habits: Array.isArray(s.habits) ? s.habits : [],
+        cycles: Array.isArray(s.cycles) ? s.cycles : [],
+        logs: Array.isArray(s.logs) ? s.logs : [],
+        chains: Array.isArray(s.chains) ? s.chains : [],
+        chainDone: (Array.isArray(s.chainDone) ? s.chainDone : []).map((x) => ({ id: String(x.date) + '|' + String(x.stepId), date: x.date, stepId: x.stepId })),
+        microDone: (Array.isArray(s.microDone) ? s.microDone : []).map((x) => ({ id: String(x.date) + '|' + String(x.microId), date: x.date, microId: x.microId })),
+        settings: [{ id: 'settings', value: clone(s.settings || {}) }],
+      };
+      const previousEntities = {
+        habits: before.habits || [], cycles: before.cycles || [], logs: before.logs || [], chains: before.chains || [],
+        chainDone: (before.chainDone || []).map((x) => ({ id: String(x.date) + '|' + String(x.stepId), date: x.date, stepId: x.stepId })),
+        microDone: (before.microDone || []).map((x) => ({ id: String(x.date) + '|' + String(x.microId), date: x.date, microId: x.microId })),
+        settings: [{ id: 'settings', value: clone(before.settings || {}) }],
+      };
+      const firstPass = sync.bootstrapDone !== true;
+      const stamp = (entity, record, op, oldRecord) => {
+        const at = now();
+        const key = entity + ':' + record.id;
+        const oldStamp = (record._sync || (oldRecord && oldRecord._sync) || sync.stamps[key] || {});
+        const next = {
+          createdAt: oldStamp.createdAt || record.createdAt || at,
+          updatedAt: at,
+          revision: (Number.isInteger(oldStamp.revision) && oldStamp.revision > 0 ? oldStamp.revision : 0) + 1,
+          deviceId: sync.deviceId,
+          deletedAt: null,
+        };
+        if (['habits', 'cycles', 'logs', 'chains'].indexOf(entity) >= 0) record._sync = next;
+        sync.stamps[key] = next;
+        sync.changeSeq += 1;
+        const payload = clone(record);
+        if (!payload._sync) payload._sync = next;
+        sync.changes.push({ id: record.id, entity, op, revision: next.revision, seq: sync.changeSeq, at, deviceId: sync.deviceId, payload });
+      };
+      const comparable = (x) => { const y = clone(x); delete y._sync; return JSON.stringify(y); };
+
+      Object.keys(entities).forEach((entity) => {
+        const current = entities[entity];
+        const previous = previousEntities[entity] || [];
+        const oldById = new Map(previous.filter((x) => x && x.id !== undefined).map((x) => [String(x.id), x]));
+        const newIds = new Set();
+        current.forEach((record) => {
+          if (!record || record.id === undefined || record.id === null) return;
+          const id = String(record.id); newIds.add(id);
+          const old = oldById.get(id);
+          if (firstPass || !old || comparable(old) !== comparable(record)) stamp(entity, record, old ? 'upsert' : 'create', old);
+          else if (record._sync) sync.stamps[entity + ':' + id] = record._sync;
+        });
+        previous.forEach((record) => {
+          if (!record || record.id === undefined || record.id === null || newIds.has(String(record.id))) return;
+          const id = String(record.id); const at = now(); const key = entity + ':' + id;
+          const oldStamp = record._sync || sync.stamps[key] || {};
+          const tomb = { id, entity, deletedAt: at, revision: (Number.isInteger(oldStamp.revision) ? oldStamp.revision : 0) + 1, deviceId: sync.deviceId };
+          sync.tombstones.push(tomb); sync.stamps[key] = tomb; sync.changeSeq += 1;
+          sync.changes.push({ id, entity, op: 'delete', revision: tomb.revision, seq: sync.changeSeq, at, deviceId: sync.deviceId, payload: tomb });
+        });
+      });
+      sync.bootstrapDone = true;
+      // Keep the complete local snapshot so the next commit can detect additions,
+      // edits and removals in every sync-relevant collection.
+      this.lastSnapshot = clone(s);
     },
-    wipe() { try { localStorage.removeItem(CFG.STORAGE_KEY); } catch (e) { /* ignore */ } },
+    save(s) {
+      this.prepareSync(s);
+      const json = JSON.stringify(s);
+      try { localStorage.setItem(CFG.STORAGE_KEY, json); } catch (e) { this.failed = true; }
+      if (this.idbFailed) return Promise.resolve(false);
+      this.writeQueue = this.writeQueue.then(() => this.request('readwrite', (store) => {
+        store.put({ key: this.STATE_KEY, value: JSON.parse(json) });
+      })).then(() => true).catch(() => { this.idbFailed = true; this.failed = true; return false; });
+      return this.writeQueue;
+    },
+    wipe() {
+      try { localStorage.removeItem(CFG.STORAGE_KEY); } catch (e) { /* ignore */ }
+      this.lastSnapshot = null;
+      this.writeQueue = this.writeQueue.then(() => this.request('readwrite', (store) => { store.delete(this.STATE_KEY); }))
+        .catch(() => { this.idbFailed = true; this.failed = true; });
+      return this.writeQueue;
+    },
   };
 
   /* ------------------------- App state --------------------------- */
-  Store.init();
-  let S = Store.load() || C.newState();
+  await Store.init();
+  let S = await Store.load() || C.newState();
+  Store.lastSnapshot = JSON.parse(JSON.stringify(S));
+  // انتقال یک‌باره: اهداف دوره‌ی فعالِ ساخته‌شده پیش از ذخیره‌ی ریزلقمه‌ها، ریزلقمه‌های فعلی عادت را می‌گیرد
+  (function () {
+    const cy = C.activeCycle(S); if (!cy) return; let ch = false;
+    cy.goals.forEach((g) => { const hb = C.habitById(S, g.habitId); if (hb && hb.micros && hb.micros.length && !(g.micros && g.micros.length)) { g.micros = hb.micros.map((m) => ({ id: m.id, name: m.name, amount: m.amount })); ch = true; } });
+    if (ch) Store.save(S);
+  })();
   const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
   // پشتیبان خودکار داخل برنامه: آخرین MAX نسخه، هنگام خروج و قبل از حذف/بازیابی
   const AB = {
@@ -2226,7 +2557,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   ];
 
   function commit() { holdOrder(); Store.save(S); render(); }
-  // ترتیب عادت‌های تکی در امروز: تا ۱٫۵ ثانیه بعد از آخرین لمس ثابت می‌ماند و بعد نرم جابه‌جا می‌شود
+  // ترتیب عادت‌های تکی در امروز: تا ۵ ثانیه بعد از آخرین لمس ثابت می‌ماند و بعد نرم جابه‌جا می‌شود
   let orderTimer = null;
   function holdOrder() {
     if (ui.tab !== 'today') return;
@@ -2245,7 +2576,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         const d = before[k] - el.getBoundingClientRect().top;
         if (Math.abs(d) > 2) el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
       });
-    }, 1500);
+    }, 5000);
   }
   function safe(fn) {
     return function (e) {
@@ -2314,7 +2645,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   }
   function goalChips(goal, unit) {
     return h('div', { class: 'goal-chips' }, ['small', 'special', 'emergency'].filter((f) => !(f === 'emergency' && goal.noEmergency)).map((f) => {
-      const t = amountText(goal, unit, f);
+      const t = f === 'small' && goal.micros && goal.micros.length ? goal.micros.map((m) => m.amount || m.name).join(' | ') : amountText(goal, unit, f);
       return h('span', { class: 'chip' }, CFG.GOAL_LABELS[f] + (t ? ': ' + t : ''));
     }));
   }
@@ -2322,7 +2653,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     return h('div', { class: 'cgoals' }, goals.map((g) => {
       const hb = C.habitById(S, g.habitId);
       const t = amountText(g, hb ? hb.unit : '', 'small');
-      return h('div', { class: 'cg' }, h('b', {}, g.name), h('span', {}, '🟢 ' + (t || '—')));
+      const ms = g.micros && g.micros.length ? g.micros : null; const tx = ms ? ms.map((m) => m.amount || m.name).join(' | ') : (t || '—'); return h('div', { class: 'cg' + (ms || tx.length > 14 || g.name.length > 14 ? ' wide' : '') }, h('b', {}, g.name), h('span', {}, '🟢 ' + tx));
     }));
   }
   function emptyState(title, text, btn) {
@@ -2381,7 +2712,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   /* ------------------------- Screen: امروز ------------------------ */
   function screenToday(today) {
     const root = h('div', { class: 'stack' });
-    if (Store.failed) root.append(h('div', { class: 'notice err', role: 'alert' }, 'ذخیره‌سازی این مرورگر کار نمی‌کند. ثبت‌ها فقط تا بستن صفحه می‌مانند؛ از تنظیمات پشتیبان بگیر.'));
+    if (Store.idbFailed) root.append(h('div', { class: 'notice warn', role: 'alert' }, 'ذخیره‌سازی IndexedDB در دسترس نیست؛ برنامه از ذخیره‌سازی محلی جایگزین استفاده می‌کند. برای اطمینان، مرتباً پشتیبان بگیر.'));
     if (Store.corrupt) root.append(h('div', { class: 'notice warn' }, 'داده‌های قبلی خوانده نشد و نسخه‌ای از آن‌ها کنار گذاشته شد. اگر پشتیبان داری، از تنظیمات بازیابی کن.'));
     const cyc = C.activeCycle(S);
     if (!cyc) {
@@ -2511,7 +2842,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   function stageSelect(id, value) {
     return h('select', { class: 'input', id: id }, C.STAGES.map((k) => h('option', { value: k, selected: value === k }, STAGE_LABEL[k])));
   }
-  function stepText(t) { const hb = C.habitById(S, t.habitId); const n = hb ? hb.name : '؟'; const base = t.label ? t.label + ' («' + n + '»)' : n; return t.amount && hb ? base + ' · ' + C.fmtNum(t.amount) + (hb.unit ? ' ' + hb.unit : '') : base; }
+  function stepText(t) { const hb = C.habitById(S, t.habitId); const n = hb ? hb.name : '؟'; const mc = t.microId && hb && hb.micros ? hb.micros.find((m) => m.id === t.microId) : null; const lb = mc ? mc.name + (mc.amount ? ' (' + mc.amount + ')' : '') : t.label; const base = lb ? lb + ' («' + n + '»)' : n; return t.amount && hb ? base + ' · ' + C.fmtNum(t.amount) + (hb.unit ? ' ' + hb.unit : '') : base; }
   function chainHabitSummary(ch, date) {
     const seen = {}; const out = [];
     ch.steps.forEach((t) => {
@@ -2533,8 +2864,8 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       h('div', { class: 'habit-head' }, h('h3', {}, '⛓ ' + ch.name + (ch.time ? ' · ' + fa(ch.time) : '')), isNext ? h('span', { class: 'chip chain-chip next-badge' }, 'بعدی') : null, h('span', { class: 'chip chain-chip tabular' }, fa(pr.done) + ' از ' + fa(pr.total))),
       h('ol', { class: 'cs-list' }, ch.steps.map((t) => h('li', { class: 'cs' + (C.stepDone(S, date, t.id) ? ' on' : '') }, (C.stepDone(S, date, t.id) ? '✓ ' : '○ ') + stepText(t)))),
       chainHabitSummary(ch, date));
-    const snap = () => ({ logs: JSON.stringify(S.logs), done: JSON.stringify(S.chainDone) });
-    const restore = (sn) => safe(() => { S.logs = JSON.parse(sn.logs); S.chainDone = JSON.parse(sn.done); commit(); });
+    const snap = () => ({ logs: JSON.stringify(S.logs), done: JSON.stringify(S.chainDone), micro: JSON.stringify(S.microDone) });
+    const restore = (sn) => safe(() => { S.logs = JSON.parse(sn.logs); S.chainDone = JSON.parse(sn.done); S.microDone = JSON.parse(sn.micro); commit(); });
     card.append(h('div', { class: 'row', style: 'flex-wrap:wrap' },
       pr.complete
         ? h('button', { class: 'btn', type: 'button', 'data-chain-reset': ch.id, onclick: safe(() => { const sn = snap(); C.resetChain(S, date, ch.id, today); commit(); toast('زنجیره برداشته شد', { label: 'برگردان', fn: restore(sn) }); }) }, 'برداشتن علامت')
@@ -2592,7 +2923,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       const label = h('input', { class: 'input', id: 'step-label', maxlength: '60', autocomplete: 'off', placeholder: 'خالی = کل عادت' });
       const amt = h('input', { class: 'input', id: 'step-amount', inputmode: 'decimal', autocomplete: 'off', placeholder: 'فقط عدد' });
       const amtField = field('مقدار انجام‌شده در این مرحله', amt, 'فقط عدد؛ واحد خودش کنار عدد نشان داده می‌شود. مجموع عددهای انجام‌شده‌ی عادت در همه‌ی مرحله‌ها با لقمه‌ها سنجیده می‌شود.');
-      const syncAmt = () => { const hb = C.habitById(S, sel.value); amtField.hidden = !(hb && hb.hasUnit); const lb = amtField.querySelector('label'); if (lb && hb && hb.unit) lb.textContent = 'مقدار انجام‌شده در این مرحله (' + hb.unit + ')'; };
+      const syncAmt = () => { const hb = C.habitById(S, sel.value); const hm = !!(hb && hb.micros && hb.micros.length); amtField.hidden = !(hb && hb.hasUnit) || hm; labelField.hidden = hm; microField.hidden = !hm; if (hm) microSel.replaceChildren(...hb.micros.map((m) => h('option', { value: m.id }, m.name + (m.amount ? ' · ' + m.amount : '')))); const lb = amtField.querySelector('label'); if (lb && hb && hb.unit) lb.textContent = 'مقدار انجام‌شده در این مرحله (' + hb.unit + ')'; };
       const planWarn = h('div', { class: 'notice warn small', id: 'step-warn', hidden: true });
       const syncWarn = () => {
         const hb = C.habitById(S, sel.value); const n = C.parseNum(amt.value);
@@ -2602,12 +2933,15 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       amt.addEventListener('input', syncWarn); sel.addEventListener('change', () => { syncAmt(); syncWarn(); });
       setTimeout(syncAmt, 0);
       const err = errBox();
-      const save = h('button', { class: 'btn primary', type: 'button', id: 'step-save', onclick: () => { try { C.addStep(S, chain.id, sel.value, label.value, amt.value); commit(); api.close(); } catch (e) { showErr(err, e.message); } } }, 'افزودن به انتهای زنجیره');
+      const microSel = h('select', { class: 'input', id: 'step-micro' });
+      const microField = field('ریزلقمه', microSel, 'این عادت ریزلقمه دارد؛ هر ریزلقمه یک مرحله‌ی جدا در زنجیره است و تیکش با کارت عادت یکی است.'); microField.hidden = true;
+      const labelField = field('عنوان بخش (اختیاری)', label, 'اگر فقط بخشی از عادت را در این زنجیره انجام می‌دهی، همان بخش را بنویس. برای کار چندبخشی، بهتر است در ویرایش عادت «ریزلقمه» تعریف کنی.');
+      const save = h('button', { class: 'btn primary', type: 'button', id: 'step-save', onclick: () => { try { const sb = C.habitById(S, sel.value); C.addStep(S, chain.id, sel.value, label.value, amt.value, sb && sb.micros && sb.micros.length ? microSel.value : ''); commit(); api.close(); } catch (e) { showErr(err, e.message); } } }, 'افزودن به انتهای زنجیره');
       if (!hs.length) return h('div', { class: 'notice' }, 'عادت فعالِ غیرسلبی نداری.');
       return h('form', { class: 'stack', onsubmit: (e) => { e.preventDefault(); save.click(); } },
         field('عادت', sel),
         amtField, planWarn,
-        field('عنوان بخش (اختیاری)', label, 'اگر فقط بخشی از عادت را در این زنجیره انجام می‌دهی، همان بخش را بنویس؛ مثلاً «سلام و صدقه» برای عادت «ارتباط با امام زمان».'),
+        labelField, microField,
         err, h('div', { class: 'actions' }, save, h('button', { class: 'btn', type: 'button', onclick: api.close }, 'انصراف')));
     });
   }
@@ -2646,6 +2980,21 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     return root;
   }
 
+  function microChecklist(hb, date, today) {
+    const n = hb.micros.length, k = hb.micros.filter((m) => C.microIsDone(S, date, m.id)).length;
+    const lg = C.getLog(S, date, hb.id); const manual = lg && !lg.viaChain;
+    return h('div', { class: 'stack micro-box', 'data-micro-box': hb.id },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', { class: 'small' }, '🧩 ریزلقمه‌ها'), h('span', { class: 'chip tabular' }, fa(k) + ' از ' + fa(n))),
+      ...hb.micros.map((m) => {
+        const on = C.microIsDone(S, date, m.id);
+        return h('button', { class: 'micro-item' + (on ? ' on' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false', 'data-micro': m.id, onclick: safe(() => {
+          const sl = JSON.stringify(S.logs), sm = JSON.stringify(S.microDone);
+          C.setMicroDone(S, date, m.id, !on, today); buzz(12); commit();
+          toast(on ? 'تیک برداشته شد' : 'ریزلقمه انجام شد', { label: 'برگردان', fn: safe(() => { S.logs = JSON.parse(sl); S.microDone = JSON.parse(sm); commit(); }) });
+        }) }, (on ? '✓ ' : '○ ') + m.name + (m.amount ? ' · ' + m.amount : ''));
+      }),
+      h('div', { class: 'tiny muted' }, manual ? 'این عادت دستی ثبت شده (' + CFG.STATUS[lg.status].label + ') و با تیک‌ها تغییر نمی‌کند.' : 'همه ← لقمه کوچک · حداقل نصف ← ویژه · کمتر از نصف ← اضطراری'));
+  }
   function habitLogCard(goal, date, today) {
     const unit = unitOf(goal.habitId);
     const log = C.getLog(S, date, goal.habitId);
@@ -2653,11 +3002,20 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     const grid = h('div', { class: 'st-grid' }, (rec ? CFG.RECOVERY_ORDER : CFG.STATUS_ORDER).filter((code) => !(code === 'EMERGENCY' && goal.noEmergency)).map((code) => {
       const st = CFG.STATUS[code];
       const on = !!log && log.status === code;
-      const am = st.goalField ? amountText(goal, unit, st.goalField) : '';
+      const hbx = C.habitById(S, goal.habitId); const am = code === 'SMALL' && hbx && hbx.micros && hbx.micros.length ? 'همه ریزلقمه‌ها' : st.goalField ? amountText(goal, unit, st.goalField) : '';
       return h('button', {
         class: 'st st-' + code + (on ? ' on' : '') + (on && ui.pulse === goal.habitId + '|' + date + '|' + code ? ' pulse' : ''), type: 'button', 'aria-pressed': on ? 'true' : 'false',
         onclick: safe(() => {
           const prev = log ? JSON.parse(JSON.stringify(log)) : null;
+          const prevMicros = JSON.parse(JSON.stringify(S.microDone));
+          const habitMicros = hbx && Array.isArray(hbx.micros) ? hbx.micros : [];
+          // انتخاب «لقمه کوچک» برای عادتِ ریزلقمه‌دار یعنی تکمیل همه‌ی ریزلقمه‌ها.
+          // برداشتن همان تیک نیز ریزلقمه‌های تکمیل‌شده‌ی همان روز را برمی‌گرداند.
+          if (code === 'SMALL' && habitMicros.length) {
+            const ids = new Set(habitMicros.map((m) => m.id));
+            S.microDone = S.microDone.filter((d) => !(d.date === date && ids.has(d.microId)));
+            if (!on) habitMicros.forEach((m) => S.microDone.push({ date: date, microId: m.id }));
+          }
           if (on) C.clearLog(S, date, goal.habitId);
           else C.setLog(S, { date: date, habitId: goal.habitId, status: code }, today);
           if (!on) { ui.pulse = goal.habitId + '|' + date + '|' + code; setTimeout(() => { ui.pulse = null; }, 900); buzz(code === 'FAILED' ? [18, 40, 18] : 14); }
@@ -2667,6 +3025,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
           else toast(on ? 'ثبت برداشته شد' : CFG.STATUS[code].label + ' ثبت شد', { label: 'برگردان', fn: safe(() => {
             S.logs = S.logs.filter((x) => !(x.date === date && x.habitId === goal.habitId));
             if (prev) S.logs.push(prev);
+            S.microDone = prevMicros;
             commit(); buzz(10);
           }) });
         }),
@@ -2680,6 +3039,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       (() => { const cs = C.chainsUnlocked(S) ? S.chains.filter((c) => c.active && c.steps.some((t) => t.habitId === goal.habitId)) : []; return cs.length ? h('div', { class: 'tiny chain-tag' }, '⛓ ' + cs.map((c) => c.name).join('، ')) : null; })(),
       rec ? h('div', { class: 'notice' }, 'این عادت در فاز بازیابی است. تا «پایان بازیابی» را نزنی، فقط همین دو گزینه را داری.') : null,
       grid);
+    { const hbm = C.habitById(S, goal.habitId); if (hbm && hbm.micros && hbm.micros.length && !rec) card.insertBefore(microChecklist(hbm, date, today), grid); }
     if (log && CFG.REASON_STATUSES.indexOf(log.status) >= 0 && !C.isPaperDate(S, date)) {
       card.append(h('button', {
         class: 'btn sm reason-btn' + (C.needsReason(S, log) ? ' warn' : ''), type: 'button', 'data-reason': log.reason ? '1' : '0',
@@ -2775,7 +3135,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         r.parts.forEach((p) => { x.fillStyle = p.lost > 0 ? '#AE282B' : '#566078'; x.fillText((p.lost > 0 ? '▾ ' : '✓ ') + p.label, W - pad, yy); x.textAlign = 'left'; x.fillText(fmtN(p.earned) + ' از ' + fa(p.max), pad, yy); x.textAlign = 'right'; yy += 46; });
         y += 150 + r.parts.length * 46;
       });
-      x.fillStyle = '#566078'; x.font = F('400', 26); x.direction = 'ltr'; x.textAlign = 'center'; x.fillText('lughme v' + CFG.APP_VERSION, W / 2, H - 36);
+      x.fillStyle = '#566078'; x.font = F('400', 26); x.direction = 'ltr'; x.textAlign = 'center'; x.fillText('loqme v' + CFG.APP_VERSION, W / 2, H - 36);
       const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
       const name = fileName('report-cycle-' + cyc.number, 'png');
       try {
@@ -3122,12 +3482,12 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   }
   // پرامپت تحلیل + داده‌ی عادت‌ها، دوره‌ها و ثبت‌ها، آماده‌ی یک کپی
   function aiText(cyc, today) {
-    const data = { settings: S.settings, habits: S.habits, cycles: S.cycles, logs: S.logs, chains: S.chains, chainDone: S.chainDone };
+    const data = { settings: S.settings, habits: S.habits, cycles: S.cycles, logs: S.logs, chains: S.chains, chainDone: S.chainDone, microDone: S.microDone };
     const json = JSON.stringify({ app: 'lughmeh', exportedAt: new Date().toISOString(), data: data });
     return ANALYSIS_PROMPT + '\n\n---\n\n## داده‌ی کاربر\nامروز (وقت تهران): ' + today + '. دوره‌ی تازه‌تمام‌شده: شماره‌ی ' + cyc.number + '؛ تحلیل را روی همه‌ی دوره‌ها انجام بده ولی روی همین دوره تمرکز ویژه داشته باش.\n\n```json\n' + json + '\n```\n';
   }
   const AI_SHORT_PROMPT = [
-    'تو تحلیلگر داده و مربی عادت‌سازی هستی. کاربر فارسی‌زبان است و در برنامه‌ی «لقمه|lughme» عادت‌هایش را در دوره‌های ۴۰روزه (چله) پیگیری می‌کند. داده‌ی فشرده‌ی او را پایین می‌بینی. تحلیلی دقیق، صادق و عملی بنویس.',
+    'تو تحلیلگر داده و مربی عادت‌سازی هستی. کاربر فارسی‌زبان است و در برنامه‌ی «لقمه|loqme» عادت‌هایش را در دوره‌های ۴۰روزه (چله) پیگیری می‌کند. داده‌ی فشرده‌ی او را پایین می‌بینی. تحلیلی دقیق، صادق و عملی بنویس.',
     '',
     'قواعد: فقط از داده استفاده کن و حدس را «حدس» بنام. حجم نمونه‌ی کم را قید کن (بازه‌ی اطمینان یا «قطعی نیست»). تاریخ‌ها را شمسی با ارقام فارسی بنویس و هفته را از شنبه بشمار. نام‌های «لقمه کوچک/ویژه/اضطراری» را عوض نکن. اگر ابزار اجرای کد داری، عددها را با کد حساب کن.',
     '',
@@ -3135,6 +3495,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     '- «روزها»: یک حرف برای هر روز دوره از روز اول: S لقمه کوچک، P ویژه، E اضطراری، F شکست، B در حال بازیابی، R پایان بازیابی، «-» ثبت‌نشده. حرف بزرگ = ثبت هم‌روز (تا ۳ بامداد روز بعد)، حرف کوچک = ثبت دیرهنگام.',
     '- «امتیاز رسمی» هر عادت از ۱۰۰ است و خود برنامه حساب کرده. بندهایش: عدم شکست، عدم ویژه بیش‌ازحد (بیش از ۷ بار)، عدم اضطراری بیش‌ازحد (بیش از ۱ بار)، تحلیل ۱۰ روزه، ثبت منظم هم‌روز، و برای سطح تازه‌کار تعیین لقمه‌ها و ثبت روزانه. «از دست رفته‌ها» نشان می‌دهد هر بند چند امتیاز کم کرده است.',
     '- «زنجیره»: گروهی ترتیب‌دار از عادت‌ها یا بخشی از عادت‌ها (مثلاً صبح یا خواب). «ثبت‌شده با زنجیره» یعنی برنامه همان روز را از روی انجام مرحله‌ها ثبت کرده (عادت بدون واحد: همه‌ی بخش‌ها = لقمه کوچک؛ عادت دارای واحد: مجموع عددهای مرحله‌ها با لقمه‌ها سنجیده می‌شود). برای هر زنجیره درصد روزهای کامل و حلقه‌ی ضعیف آمده؛ زنجیره‌ای که کامل نشود فقط شکست عادت‌ها را تعیین نمی‌کند و امتیاز رسمی را عوض نمی‌کند.',
+    '- «ریزلقمه»: هر عادت می‌تواند چند ریزلقمه داشته باشد. وضعیت روز از روی تعداد ریزلقمه‌های تیک‌خورده ثبت می‌شود: همه = لقمه کوچک، حداقل نصف = ویژه، کمتر از نصف ولی دست‌کم یکی = اضطراری. «تعداد انجام‌شده در هر روز» یک رقم برای هر روز دوره است.',
     '- «کاغذی تا روز k»: روزهای ۱ تا k از دفتر کاغذی منتقل شده‌اند و ثبت هم‌روز ندارند.',
     '- هشدار زودهنگام (بیش از ۳ ویژه یا ۱ اضطراری در ۱۰ روز اول) فقط اطلاع‌رسانی است و امتیاز کم نمی‌کند.',
     '',
@@ -3167,6 +3528,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         L.push('- ' + g.name + ' | سطح ' + CFG.LEVEL[g.level === 'SEMI' ? 'SEMI' : 'BEGINNER'] + ' | کوچک: ' + (g.small || '؟') + u + ' | ویژه: ' + (g.special || '؟') + u + ' | اضطراری: ' + (g.noEmergency ? 'ندارد' : (g.emergency || '؟') + u) +
           ' | امتیاز رسمی: ' + (hs.score === null ? '—' : Math.round(hs.score * 10) / 10) + (lost ? ' | از دست رفته‌ها: ' + lost : '') + ' | تحلیل‌های انجام‌شده: ' + (done || 'هیچ'));
         L.push('  روزها: ' + days);
+        if (hb && hb.micros && hb.micros.length) { let tk = ''; for (let d = c.startDate; d <= last; d = C.addDays(d, 1)) tk += hb.micros.filter((m) => C.microIsDone(S, d, m.id)).length; L.push('  ریزلقمه‌ها (' + hb.micros.map((m) => m.name).join('، ') + ') — تعداد انجام‌شده در هر روز: ' + tk); }
         if (reasons.length) L.push('  دلیل‌ها (روز:وضعیت دلیل): ' + reasons.join('؛ '));
         const nVia = S.logs.filter((l) => l.habitId === g.habitId && l.viaChain && l.date >= c.startDate && l.date <= last).length;
         if (nVia) L.push('  ثبت‌شده با زنجیره: ' + nVia + ' روز');
@@ -3257,14 +3619,6 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     const ph = C.phaseQuality(S, cyc, hid, today);
     const bp = barChart(ph.map((x) => ({ label: x.label, pct: x.pct })), 'ثلث‌های دوره', true);
     root.append(h('section', { class: 'card stack', id: 'phase-chart' }, h('h2', {}, 'ثلث اول، میانی و پایانی'), h('p', { class: 'small muted' }, 'اگر ثلث میانی پایین‌تر از اول است، وسط دوره خسته می‌شوی.'), bp.chart));
-    // نقشه حرارتی
-    const hs = C.cycleScore(S, cyc, today);
-    const SYM = { SMALL: '●', SPECIAL: '◐', EMERGENCY: '◔', FAILED: '✕', RECOVERING: '~', RECOVERED: '✓' };
-    root.append(fold(h('section', { class: 'card stack', id: 'heatmap' }, h('h2', {}, 'نقشه دوره (عادت × روز)'),
-      h('div', { class: 'grid-wrap heat' }, h('table', { class: 'grid-table' },
-        h('tbody', {}, hs.rows.filter((r) => !hid || r.habitId === hid).map((r) => h('tr', {}, h('th', {}, r.name),
-          r.days.map((d) => h('td', {}, h('span', { class: 'cell s-' + (d.status || 'NONE'), style: 'display:inline-block;min-width:22px;min-height:22px;cursor:default', title: d.date }, '')))))))),
-      h('p', { class: 'tiny muted' }, '🟢 کوچک  🟡 ویژه  🟠 اضطراری  🔴 شکست  🔵 در حال بازیابی و پایان بازیابی')), 'نقشه دوره (عادت × روز) — نمایش جزئیات'));
     // روند هفتگی
     const wk = C.weeklyTrend(S, cyc, hid, today);
     const bw = barChart(wk.map((w) => ({ label: 'هفته ' + fa(w.week), pct: w.pct })), 'روند هفتگی', true);
@@ -3415,11 +3769,11 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     root.append(warningsCard(cyc, today));
     if (!st.rows.length) root.append(h('div', { class: 'notice' }, 'عادت فعالی در این دوره نیست.'));
     const dsc = C.cycleScore(S, cyc, today);
-    st.rows.forEach((r) => root.append(statCard(r, st, dsc.rows.find((x) => x.habitId === r.habitId))));
+    st.rows.forEach((r) => root.append(statCard(r, st, dsc.rows.find((x) => x.habitId === r.habitId), cyc, today)));
     return root;
   }
 
-  function statCard(r, st, sr) {
+  function statCard(r, st, sr, cyc, today) {
     const sp = sr ? sr.pct : null;
     const segs = CFG.STATUS_ORDER.concat(CFG.RECOVERY_ORDER).map((code) => r.counts[code] ? h('i', { class: 's-' + code, style: 'width:' + (st.total ? (r.counts[code] / st.total) * 100 : 0) + '%' }) : null);
     const label = r.name + ': ' + CFG.STATUS_ORDER.concat(CFG.RECOVERY_ORDER).map((c) => CFG.STATUS[c].label + ' ' + fa(r.counts[c])).join('، ');
@@ -3427,7 +3781,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       h('div', { class: 'big-line' },
         h('div', { class: 'row' }, h('h3', {}, r.name), levelChip(r.level)),
         h('span', { class: 'pct tabular' }, pct100(sp))),
-      h('div', { class: 'meter', role: 'img', 'aria-label': label }, segs),
+      S.settings.mapStyle === 'bar' || !cyc ? h('div', { class: 'meter', role: 'img', 'aria-label': label }, segs) : cycleGrid(cyc, sr, today),
       h('div', { class: 'counts tabular' },
         CFG.STATUS_ORDER.map((code) => h('span', {}, h('span', { 'aria-hidden': 'true' }, CFG.STATUS[code].emoji), CFG.STATUS[code].short + ' ' + fa(r.counts[code]))),
         r.counts.RECOVERING + r.counts.RECOVERED ? h('span', {}, h('span', { 'aria-hidden': 'true' }, '🔵'), 'بازیابی ' + fa(r.counts.RECOVERING + r.counts.RECOVERED)) : null,
@@ -3461,6 +3815,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         h('div', { class: 'row' }, h('h3', {}, hb.name), hb.hasUnit !== false && hb.unit ? h('span', { class: 'chip' }, hb.unit) : null, hb.active ? null : h('span', { class: 'badge CANCELED' }, 'غیرفعال')),
         levelChip(lvl)),
       goalChips(hb, hb.unit),
+      null,
       h('span', { class: 'tiny muted stage-line', 'data-stage': hb.stage }, stageLine(hb) + (hb.deactivatedAt ? ' · غیرفعال از ' + C.formatJalali(hb.deactivatedAt) : '')),
       h('div', { class: 'row', style: 'flex-wrap:wrap' },
         ibtn('pencil', 'ویرایش عادت', { attrs: { 'data-h-edit': hb.id } }, () => openHabitSheet(hb)),
@@ -3500,6 +3855,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       const emerg = amountInput('hf-emerg', habit ? habit.emergency : null, startUnit);
       const noEm = h('input', { type: 'checkbox', id: 'hf-noem', checked: !!(habit && habit.noEmergency) });
       const emField = field('لقمه اضطراری', emerg);
+      const smallField = field('لقمه کوچک', small);
       const syncEm = () => { emField.hidden = noEm.checked; };
       noEm.addEventListener('change', syncEm); syncEm();
       const hint = h('span', { class: 'tiny muted' });
@@ -3518,12 +3874,22 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       const ccField = field('شماره چله عادت', cc, 'عادت الان در چندمین چله خودش است؛ از ۱ شروع می‌شود و بعد از هر دوره بالا می‌رود (با شکست تازه‌کار به ۱ برمی‌گردد). از چله ' + fa(S.settings.semiFromCycle) + ' یا با وضعیت ملکه‌سازی/ملکه شده، سطح عادت «کاربلد» است.');
       const negative = h('input', { type: 'checkbox', id: 'hf-negative', checked: !!(habit && habit.negative) });
       const apply = inCycle ? h('input', { type: 'checkbox', id: 'hf-apply', checked: true }) : null;
+      const ms = (habit && habit.micros ? habit.micros : []).map((m) => ({ id: m.id, name: m.name, amount: m.amount || '' }));
+      const mBox = h('div', { class: 'stack', id: 'micro-box', style: 'gap:6px' });
+      const drawM = () => { smallField.hidden = ms.length > 0; mBox.replaceChildren(...ms.map((m, i) => h('div', { class: 'row', 'data-micro-row': String(i), style: 'flex-wrap:nowrap;gap:6px' },
+        h('input', { class: 'input grow', maxlength: '60', placeholder: 'نام (قابل‌ویرایش)', 'aria-label': 'نام ریزلقمه ' + fa(i + 1), value: m.name, oninput: (e) => { m.name = e.target.value; } }),
+        h('input', { class: 'input', style: 'width:34%', maxlength: '30', placeholder: 'کیفیت یا مقدار', 'aria-label': 'مقدار ریزلقمه ' + fa(i + 1), value: m.amount, oninput: (e) => { m.amount = e.target.value; } }),
+        h('button', { class: 'btn icon-btn sm', type: 'button', 'aria-label': 'حذف ریزلقمه', onclick: () => { ms.splice(i, 1); drawM(); } }, icon('close', 18))))); };
+      drawM();
+      const microSection = h('div', { class: 'stack', id: 'micro-section', style: 'gap:6px' }, h('span', { class: 'lbl small muted' }, 'ریزلقمه‌ها (اختیاری)'),
+        h('p', { class: 'tiny muted' }, 'ریزلقمه‌ها جایگزین لقمه کوچک‌اند؛ با افزودن آن‌ها دیگر لازم نیست لقمه کوچک بنویسی. نام‌ها خودکار «ریزلقمه ۱، ۲، …» است و قابل‌ویرایش؛ فقط کیفیت یا مقدار را بنویس. همه انجام شد ← لقمه کوچک؛ حداقل نصف ← ویژه؛ کمتر از نصف ولی دست‌کم یکی ← اضطراری. مقدار هر ریزلقمه فقط برای نمایش است.'),
+        mBox, h('button', { class: 'btn sm', type: 'button', id: 'micro-add', onclick: () => { if (ms.length >= 12) { toast('حداکثر ۱۲ ریزلقمه'); return; } let k = 1; while (ms.some((x) => x.name === 'ریزلقمه ' + fa(k))) k += 1; ms.push({ id: '', name: 'ریزلقمه ' + fa(k), amount: '' }); drawM(); } }, '+ ریزلقمه'));
       const err = errBox();
       const save = h('button', {
         class: 'btn primary', type: 'button',
         onclick: () => {
           try {
-            const data = { name: name.value, hasUnit: hasUnit.checked, unit: unit.value, small: small.value, special: special.value, emergency: emerg.value, noEmergency: noEm.checked, cycleCount: cc.value, stage: stage.value, negative: negative.checked };
+            const data = { name: name.value, hasUnit: hasUnit.checked, unit: unit.value, small: small.value, special: special.value, emergency: emerg.value, noEmergency: noEm.checked, cycleCount: cc.value, stage: stage.value, negative: negative.checked, micros: ms.map((m) => ({ id: m.id, name: m.name, amount: m.amount })) };
             let reg = 0;
             if (habit) C.updateHabit(S, habit.id, data, apply ? apply.checked : false);
             else reg = registerHabitInTable(C.addHabit(S, data, today));
@@ -3538,10 +3904,10 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         unitField,
         h('div', { class: 'stack', style: 'gap:6px' },
           h('span', { class: 'lbl small muted' }, 'مقدار هر لقمه (اختیاری)'),
-          h('div', { class: 'grid3' }, field('لقمه کوچک', small), field('لقمه ویژه', special), emField),
+          h('div', { class: 'grid3' }, smallField, field('لقمه ویژه', special), emField),
           h('label', { class: 'check', for: 'hf-noem' }, noEm, 'بدون لقمه اضطراری'),
           hint),
-        field('وضعیت عادت', stage),
+        microSection, field('وضعیت عادت', stage),
         ccField,
         h('label', { class: 'check', for: 'hf-negative' }, negative, 'عادت سلبی (ترک؛ در زنجیره نمی‌آید)'),
         apply ? h('label', { class: 'check', for: 'hf-apply' }, apply, 'اعمال تغییر مقدارها روی دوره فعال') : null,
@@ -3630,7 +3996,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         c.paper ? h('button', { class: 'btn sm', type: 'button', onclick: () => openGridSheet(c.id) }, 'ویرایش جدولی') : null,
         (C.reopenableCycle(S) && C.reopenableCycle(S).id === c.id) ? ibtn('play', 'از سر گیری دوره', { cls: 'primary', attrs: { 'data-reopen': c.id } }, () => openReopenSheet(c)) : null,
         ibtn('trash', 'حذف دوره', { cls: 'danger', attrs: { 'data-del-cycle': c.id } }, () => openDeleteCycleSheet(c))));
-    if (open) { const hsc = C.cycleScore(S, c, today); st.rows.forEach((r) => card.append(statCard(r, st, hsc.rows.find((x) => x.habitId === r.habitId)))); }
+    if (open) { const hsc = C.cycleScore(S, c, today); st.rows.forEach((r) => card.append(statCard(r, st, hsc.rows.find((x) => x.habitId === r.habitId), c, today))); }
     return card;
   }
 
@@ -3980,7 +4346,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     });
     return out;
   }
-  // نام فایل خروجی: «lughme v1.0.0 - پشتیبان - 2026-12-08.json»
+  // نام فایل خروجی: «loqme v1.0.0 - پشتیبان - 2026-12-08.json»
   function fileName(kind, ext) { return CFG.FILE_NAME + ' v' + CFG.APP_VERSION + ' - ' + kind + ' - ' + C.todayISO() + '.' + ext; }
   async function saveTextFile(name, text, mime, okMsg) {
     let dl = null;
@@ -4325,7 +4691,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     const pro = h('input', { class: 'input', id: 'pf-pro', inputmode: 'numeric', value: fa(S.settings.semiFromCycle) });
     const proCount = h('input', { class: 'input', id: 'pf-procount', inputmode: 'numeric', value: fa(S.settings.proHabitCount) });
     const err = errBox();
-    const sections = { general: [], lock: [], data: [], support: [], about: [] };
+    const sections = { general: [], look: [], lock: [], data: [], support: [], about: [] };
     sections.general.push(h('section', { class: 'card stack' },
       h('h2', {}, 'دوره‌ها'),
       h('div', { class: 'grid2' },
@@ -4373,15 +4739,17 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     }
     sections.general.push(h('section', { class: 'card stack' }, h('h2', {}, 'دلیل‌ها'), h('p', { class: 'small muted' }, 'دلیل‌هایی که هنگام ثبت شکست، اضطراری یا ویژه انتخاب می‌کنی.'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', id: 'reasons-edit', onclick: openReasonsEditSheet }, 'ویرایش فهرست دلیل‌ها'))));
     sections.general.push(libraryCard());
-    sections.general.push(h('section', { class: 'card stack', id: 'font-card' }, h('h2', {}, 'اندازه‌ی متن'),
+    sections.look.push(themeCard());
+    sections.look.push(mapStyleCard());
+    sections.look.push(h('section', { class: 'card stack', id: 'font-card' }, h('h2', {}, 'اندازه‌ی متن'),
       h('div', { class: 'row seg', role: 'radiogroup', 'aria-label': 'اندازه‌ی متن' }, [[1, 'عادی'], [1.15, 'بزرگ'], [1.3, 'بزرگ‌تر']].map((o) => h('button', { class: 'btn sm' + (S.settings.fontScale === o[0] ? ' primary' : ''), type: 'button', role: 'radio', 'aria-checked': S.settings.fontScale === o[0] ? 'true' : 'false', 'data-fs': String(o[0]), onclick: () => { S.settings.fontScale = o[0]; commit(); } }, o[1])))));
     sections.data.push(dailyBackupCard());
     sections.data.push(autoBackupCard());
     sections.lock.push(lockCard());
     sections.support.push(supportCard());
     sections.about.push(aboutCard());
-    const PT = [['general', 'عمومی'], ['lock', 'امنیت'], ['data', 'داده‌ها'], ['support', 'پشتیبانی'], ['about', 'درباره‌ی ما']];
-    const PD = { general: ['sliders', 'دوره، سطح‌ها، دلیل‌ها و جدول الف'], lock: ['lock', 'قفل برنامه با پین یا رمز'], data: ['data', 'پشتیبان، بازیابی و خروجی ثبت‌ها'], support: ['chat', 'ارتباط با پشتیبانی'], about: ['info', 'درباره‌ی برنامه و راهنمای شروع'] };
+    const PT = [['general', 'عادت‌سازی'], ['look', 'ظاهر'], ['lock', 'امنیت'], ['data', 'داده‌ها'], ['support', 'پشتیبانی'], ['about', 'درباره‌ی ما']];
+    const PD = { look: ['palette', 'تم رنگی و اندازه‌ی متن'], general: ['sliders', 'دوره، سطح‌ها، دلیل‌ها و جدول الف'], lock: ['lock', 'قفل برنامه با پین یا رمز'], data: ['data', 'پشتیبان، بازیابی و خروجی ثبت‌ها'], support: ['chat', 'ارتباط با پشتیبانی'], about: ['info', 'درباره‌ی برنامه و راهنمای شروع'] };
     if (ui.prefTab && !sections[ui.prefTab]) ui.prefTab = null;
     const wrap = h('div', { class: 'stack' });
     if (!ui.prefTab) {
@@ -4623,9 +4991,47 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
       'بعد از هر به‌روزرسانی، تغییرات نسخه یک‌بار همین‌جا نشان داده می‌شود.',
     ] },
     { v: '2.7.1', items: [
-      'اسم برنامه‌ی نصب‌شده روی صفحه‌ی اصلی دوزبانه شد: «لقمه|lughme» (برای نصب‌های قبلی ممکن است فقط بعد از حذف و نصب دوباره عوض شود).',
+      'اسم برنامه‌ی نصب‌شده روی صفحه‌ی اصلی دوزبانه شد (برای نصب‌های قبلی ممکن است فقط بعد از حذف و نصب دوباره عوض شود).',
+    ] },
+    { v: '2.8.0', items: [
+      'ریزلقمه: لقمه کوچکِ چندبخشی را در ویرایش عادت به چند ریزلقمه بشکن. همه انجام شد ← لقمه کوچک، حداقل نصف ← ویژه، کمتر از نصف ولی دست‌کم یکی ← اضطراری.',
+      'ریزلقمه‌ها جایگزین لقمه کوچک‌اند: با تعریفشان، فیلد لقمه کوچک پنهان می‌شود و در لیست‌ها فقط ریزلقمه‌ها نشان داده می‌شوند. نام‌ها خودکار «ریزلقمه ۱، ۲، …» است و قابل‌ویرایش؛ فقط کیفیت یا مقدار را می‌نویسی.',
+      'در کارت امروز، ریزلقمه‌ها چک‌لیست‌اند و با تیک خوردن، وضعیت روز خودکار ثبت می‌شود (ثبت دستی هیچ‌وقت عوض نمی‌شود).',
+      'مقدار ریزلقمه‌ها در هر دوره ذخیره می‌شود؛ تغییر آن‌ها بعد از پایان دوره، دوره‌های گذشته را عوض نمی‌کند.',
+      'سرریز متن بلند لقمه‌ها از قاب کارت‌ها رفع شد.',
+      'نام انگلیسی برنامه از lughme به loqme تغییر کرد (نام فایل پشتیبان و گزارش‌ها هم همین‌طور؛ داده‌های شما تغییر نمی‌کنند).',
+      { t: 'هر ریزلقمه را می‌توان جدا به زنجیره افزود؛ تیکش با کارت عادت یکی است.', chain: true },
+    ] },
+    { v: '2.9.0', items: [
+      'ادغام پشتیبان: در «بازیابی از پشتیبان» دکمه‌ی «ادغام با داده‌ی فعلی» آمده. ثبت‌های روزانه‌ی فایل پشتیبان با داده‌ی این گوشی ترکیب می‌شود؛ برای هر روز و هر عادت، ثبتِ جدیدتر می‌ماند و اگر فقط یکی زمان داشته باشد همان برنده است. پیش از ادغام، خلاصه‌ی تغییرات نشان داده می‌شود.',
+      'نقشه‌ی دوره در تحلیل (تب «الگوها») تازه شد: برای هر عادت یک کارت با ۴۰ خانه در دو ردیف و شماره‌ی روز. با لمس هر خانه، همان روز در «امروز» باز می‌شود.',
+    ] },
+    { v: '2.10.0', items: [
+      'تم رنگی: در تنظیمات، بخش «ظاهر»، هفت حالت داری: خودکار (پیرو گوشی)، روشن، تیره، لقمه (کرم و سبز)، کهربایی، یاسی و شب سبز.',
+      'اندازه‌ی متن به بخش تازه‌ی «ظاهر» رفت و بخش «عمومی» اسمش شد «عادت‌سازی».',
+    ] },
+    { v: '3.1.0', items: [
+      'تم‌ها حالا هر کدام حالت روز و شب دارند: چهار تم (آبی، لقمه، کهربایی، یاسی) و در «ظاهر» می‌توانی حالت را خودکار (پیرو گوشی)، روز یا شب بگذاری.',
+      'نقشه‌ی دوره از تب «الگوها» برداشته شد و در «داشبورد» جای نوار رنگی باریکِ هر عادت آمد: ردیف‌های ۲۰تایی با شماره‌ی روز؛ با لمس هر خانه همان روز در «امروز» باز می‌شود.',
+      'در تنظیمات، بخش «ظاهر»، می‌توانی نمایش دوره در داشبورد را بین «دو ردیف با شماره‌ی روز» و «نوار رنگی» انتخاب کنی.',
+    ] },
+    { v: '3.0.1', items: [
+      'صف تغییرات آینده اکنون همه‌ی داده‌های مهم را پوشش می‌دهد: تنظیمات و همه‌ی تیک‌ها هم ثبت می‌شوند.',
+      'در اولین ذخیره پس از ارتقا، داده‌های موجود به‌عنوان بار اولیه وارد صف تغییرات می‌شوند تا در همگام‌سازی نخست از قلم نیفتند.',
+      'شناسه‌ی دستگاه و شماره‌ی نسخه‌ی تغییرات برای رکوردهای ترکیبی روزانه نیز نگهداری می‌شود؛ حذف تیک‌ها هم قابل انتقال خواهد بود.',
+    ] },
+    { v: '3.0.0', items: [
+      'ساختار داده‌ها برای همگام‌سازی آینده بین دستگاه‌ها آماده شد؛ برنامه همچنان کاملاً آفلاین و محلی کار می‌کند.',
+      'برای رکوردها شناسه و نسخه‌ی تغییرات نگهداری می‌شود و حذف‌ها به‌صورت tombstone در صف تغییرات ثبت می‌شوند.',
+      'مهاجرت داده‌های نسخه‌ی ۱ به ساختار جدید انجام می‌شود و در صورت نبود رکورد اصلی IndexedDB، نسخه‌ی باقی‌مانده‌ی localStorage بازیابی می‌شود.',
+    ] },
+    { v: '3.2.0', items: [
+      'لوگوی تازه‌ی برنامه.',
+      'شماره‌ی نسخه‌ها اصلاح شد: از تغییر محل ذخیره‌ی داده‌ها، نسخه‌ی ۳ حساب می‌شود.',
     ] },
   ];
+  // شماره‌ی قدیم نسخه‌هایی که بعداً به ۳ تغییر کردند
+  const RENAMED = { '2.11.0': '3.0.0', '2.11.1': '3.0.1', '2.12.0': '3.1.0' };
   function verCmp(a, b) {
     const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
     for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
@@ -4642,6 +5048,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
         if (!hasData) { localStorage.setItem(SEEN_KEY, CFG.APP_VERSION); return; }
         seen = '2.5.1'; // نسخه‌های قبلی نسخه‌ی دیده‌شده را ذخیره نمی‌کردند
       }
+      seen = RENAMED[seen] || seen;
       if (verCmp(seen, CFG.APP_VERSION) >= 0) { localStorage.setItem(SEEN_KEY, CFG.APP_VERSION); return; }
       const unlocked = C.chainsUnlocked(S);
       const blocks = CHANGELOG.filter((e) => verCmp(e.v, seen) > 0 && verCmp(e.v, CFG.APP_VERSION) <= 0)
@@ -4766,6 +5173,61 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
     openSheet('متن CSV', () => h('div', { class: 'stack' }, h('textarea', { class: 'input mono', readOnly: true, value: text })));
   }
   function markBackup() { S.meta.lastBackupAt = new Date().toISOString(); Store.save(S); render(); }
+  const PALETTES = [
+    ['blue', 'آبی', 'پیش‌فرض', ['#F3F5FA', '#2C49B5', '#0E1120', '#8EA3FF']],
+    ['green', 'لقمه', 'کرم و سبز', ['#FBF3E0', '#1F5A2E', '#0C1510', '#6FD08C']],
+    ['amber', 'کهربایی', 'نارنجی گرم', ['#F6EFE6', '#B5541C', '#1C140D', '#F29A5E']],
+    ['violet', 'یاسی', 'بنفش ملایم', ['#F4F0FA', '#6B3FB8', '#130E1F', '#B394E6']],
+  ];
+  const MODES = [['auto', 'خودکار (پیرو گوشی)'], ['light', 'روز'], ['dark', 'شب']];
+  function applyTheme() {
+    try {
+      const r = document.documentElement, t = S.settings.theme || 'blue', m = S.settings.themeMode || 'auto';
+      if (t === 'blue') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+      if (m === 'auto') r.removeAttribute('data-mode'); else r.setAttribute('data-mode', m);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) { const bg = getComputedStyle(r).getPropertyValue('--bg').trim(); if (bg) meta.setAttribute('content', bg); }
+    } catch (e) { /* ignore */ }
+  }
+  function themeCard() {
+    const cur = S.settings.theme || 'blue', mode = S.settings.themeMode || 'auto';
+    return h('section', { class: 'card stack', id: 'theme-card' }, h('h2', {}, 'تم برنامه'),
+      h('p', { class: 'small muted' }, 'هر تم یک حالت روز و یک حالت شب دارد. در هر کارت، سمت چپ رنگ روز و سمت راست رنگ شب است.'),
+      h('div', { class: 'theme-grid', role: 'radiogroup', 'aria-label': 'تم برنامه' }, PALETTES.map((t) =>
+        h('button', { class: 'theme-opt', type: 'button', role: 'radio', 'aria-checked': cur === t[0] ? 'true' : 'false', 'data-theme-opt': t[0], onclick: () => { S.settings.theme = t[0]; commit(); } },
+          h('span', { class: 'sw', style: 'direction:ltr' }, t[3].map((col) => h('i', { style: 'background:' + col }))),
+          h('b', {}, t[1]), h('span', { class: 'tiny muted' }, t[2])))),
+      h('div', { class: 'field' }, h('label', {}, 'حالت'),
+        h('div', { class: 'opt-row', role: 'radiogroup', 'aria-label': 'حالت روز یا شب' }, MODES.map((m) =>
+          h('button', { class: 'btn sm', type: 'button', role: 'radio', 'aria-checked': mode === m[0] ? 'true' : 'false', 'data-mode-opt': m[0], onclick: () => { S.settings.themeMode = m[0]; commit(); } }, m[1])))));
+  }
+  function mapStyleCard() {
+    const cur = S.settings.mapStyle === 'bar' ? 'bar' : 'grid';
+    return h('section', { class: 'card stack', id: 'mapstyle-card' }, h('h2', {}, 'نمایش دوره در داشبورد'),
+      h('p', { class: 'small muted' }, 'برای هر عادت یکی از این دو را ببین: نقشه‌ی خانه‌ای (ردیف‌های ۲۰تایی با شماره‌ی روز) یا نوار رنگی باریک.'),
+      h('div', { class: 'opt-row', role: 'radiogroup', 'aria-label': 'سبک نمایش دوره' }, [['grid', 'دو ردیف با شماره‌ی روز'], ['bar', 'نوار رنگی']].map((m) =>
+        h('button', { class: 'btn sm', type: 'button', role: 'radio', 'aria-checked': cur === m[0] ? 'true' : 'false', 'data-mapstyle-opt': m[0], onclick: () => { S.settings.mapStyle = m[0]; commit(); } }, m[1]))));
+  }
+  // نقشه‌ی دوره‌ی یک عادت: خانه‌ها در ردیف‌های ۲۰تایی با شماره‌ی روز؛ لمس هر خانه ← همان روز در «امروز»
+  function cycleGrid(cyc, sr, today) {
+    const byDate = {}; (sr ? sr.days : []).forEach((d) => { byDate[d.date] = d; });
+    const planLen = Math.max(1, C.plannedLength(cyc));
+    const rowsLen = Math.ceil(planLen / 20) * 20;
+    const grid = h('div', { class: 'g20wrap', role: 'group', 'aria-label': 'نقشه‌ی دوره' });
+    for (let i = 0; i < rowsLen; i += 20) {
+      const row = h('div', { class: 'g20' });
+      for (let k = i; k < Math.min(i + 20, rowsLen); k++) {
+        const date = C.addDays(cyc.startDate, k), d = byDate[date], inPlan = k < planLen;
+        const cls = !inPlan ? 'out' : date > today ? 'future' : date === today ? 'today' : d && d.status ? 's-' + d.status : 'none';
+        const tapable = inPlan && date <= today;
+        const cell = h(tapable ? 'button' : 'span', { class: 'g20c ' + cls + (date === today && d && d.status ? ' s-' + d.status : ''), 'data-date': date, title: C.formatJalali(date) }, h('b', {}, inPlan ? fa(k + 1) : ''));
+        if (tapable) { cell.type = 'button'; cell.setAttribute('aria-label', 'روز ' + fa(k + 1) + (sr ? ' ' + sr.name : '')); cell.onclick = () => { ui.date = date; goTab('today'); }; }
+        row.append(cell);
+      }
+      grid.append(row);
+    }
+    return grid;
+  }
   function openTextSheet(title) {
     const text = C.exportJSON(S);
     openSheet(title, () => {
@@ -4807,7 +5269,36 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
           } catch (e) { showErr(err, e.message); }
         },
       }, 'بررسی پشتیبان');
-      return h('div', { class: 'stack' }, field('فایل پشتیبان', file), ta, err, check, box);
+      const merge = h('button', {
+        class: 'btn', type: 'button', id: 'im-merge-btn',
+        onclick: () => {
+          err.hidden = true; box.replaceChildren();
+          try {
+            const other = C.importForMerge(ta.value);
+            const plan = C.mergePlan(S, other);
+            const lines = [];
+            if (plan.added) lines.push(fa(plan.added) + ' ثبت تازه اضافه می‌شود.');
+            if (plan.replaced) lines.push(fa(plan.replaced) + ' ثبت با نسخه‌ی جدیدتر پشتیبان جایگزین می‌شود.');
+            if (plan.microDone.length) lines.push(fa(plan.microDone.length) + ' تیک ریزلقمه اضافه می‌شود.');
+            if (plan.chainDone.length) lines.push(fa(plan.chainDone.length) + ' تیک زنجیره اضافه می‌شود.');
+            const rest = [];
+            if (plan.same) rest.push(fa(plan.same) + ' ثبت در هر دو یکی است.');
+            if (plan.keptCurrent) rest.push(fa(plan.keptCurrent) + ' ثبت در این گوشی جدیدتر یا هم‌زمان است و می‌ماند.');
+            if (plan.skippedHabit) rest.push(fa(plan.skippedHabit) + ' ثبت مربوط به عادت‌هایی است که در این گوشی نیست و ادغام نمی‌شود.');
+            box.append(h('div', { class: 'notice ' + (plan.empty ? 'ok' : 'warn'), id: 'merge-summary' },
+              h('b', {}, plan.empty ? 'چیزی برای ادغام نیست.' : 'خلاصه‌ی تغییرات پیش از ادغام'),
+              lines.concat(rest).map((t) => h('div', { class: 'small' }, t))));
+            if (plan.items.length) {
+              box.append(h('div', { class: 'stack small', id: 'merge-list', style: 'gap:2px' },
+                plan.items.slice(0, 40).map((it) => h('div', {}, C.formatJalali(it.date) + ' · ' + it.name + ': ' + (it.from ? CFG.STATUS[it.from].label + ' ← ' : '') + CFG.STATUS[it.to].label)),
+                plan.items.length > 40 ? h('div', { class: 'muted' }, 'و ' + fa(plan.items.length - 40) + ' مورد دیگر…') : null));
+            }
+            box.append(h('p', { class: 'tiny muted' }, 'عادت‌ها، دوره‌ها و تنظیمات ادغام نمی‌شوند؛ فقط ثبت‌های روزانه. قبل از ادغام، یک نسخه‌ی پشتیبان خودکار گرفته می‌شود.'));
+            if (!plan.empty) box.append(h('button', { class: 'btn primary', type: 'button', id: 'merge-go', onclick: () => { AB.take('before-merge'); C.applyMerge(S, plan); commit(); api.close(); toast('ادغام شد'); } }, 'ادغام کن'));
+          } catch (e) { showErr(err, e.message); }
+        },
+      }, 'ادغام با داده‌ی فعلی');
+      return h('div', { class: 'stack' }, field('فایل پشتیبان', file), ta, err, h('div', { class: 'row' }, check, merge), box);
     });
   }
   function openResetSheet() {
@@ -4832,6 +5323,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   function render() {
     const today = C.todayISO();
     if (today !== ui.today) { ui.today = today; ui.date = null; }
+    applyTheme();
     try { document.documentElement.style.zoom = S.settings.fontScale === 1 ? '' : String(S.settings.fontScale); } catch (e) { /* ignore */ }
     const y = window.scrollY;
     $('#topbar h1').textContent = ui.tab === 'analysis' ? 'تحلیل' : ui.tab === 'chains' ? 'زنجیره‌های عادت' : (TABS.find((t) => t[0] === ui.tab) || TABS[0])[1];
@@ -4854,6 +5346,7 @@ const ANALYSIS_PROMPT = "## نقش تو\nتو تحلیلگر داده و مرب�
   document.addEventListener('visibilitychange', () => { if (document.hidden) { AB.take('exit'); DAILY.save(true); } else { render(); DAILY.save(false); if (PERSIST.state !== 'yes') PERSIST.check(true).then(softRefreshPrefs); } });
   window.addEventListener('pagehide', () => { AB.take('exit'); DAILY.save(true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) closeSheet(); });
+  applyTheme();
   lockInit();
   route();
   DAILY.save(false);
