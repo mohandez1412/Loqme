@@ -375,7 +375,6 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 .g20c.today{box-shadow:0 0 0 2px var(--accent)}
 .hmap-habit+.hmap-habit{margin-top:8px}
 
-  --bar-small:#3CCB82; --bar-special:#E8BE3A; --bar-emerg:#F59A52; --bar-failed:#EE5A5E; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3); --chain:#B394E6; --chain-soft:#2B2140; color-scheme:dark; }
 .theme-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
 .theme-opt { display:flex; flex-direction:column; gap:6px; align-items:stretch; padding:8px; border:2px solid var(--line); border-radius:12px; background:var(--surface); color:var(--fg); font:inherit; cursor:pointer; text-align:center; }
 .theme-opt[aria-checked="true"] { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
@@ -385,6 +384,20 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 .opt-row { display:flex; gap:8px; flex-wrap:wrap; }
 .opt-row .btn[aria-checked="true"] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
 
+
+/* v3.3.1: فشرده‌سازی تب ظاهر و فرم عادت */
+.theme-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.theme-opt { padding:6px 4px; gap:4px; border-radius:10px; }
+.theme-opt .sw { height:22px; border-radius:6px; }
+.theme-opt b { font-size:.8rem; font-weight:600; }
+.seg-grid { display:grid; gap:6px; }
+.seg-grid.c3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.seg-grid.c2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.seg-grid .btn { width:100%; padding-inline:6px; white-space:nowrap; }
+.seg-grid .btn[aria-checked="true"] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+.info-btn { border:1px solid var(--line); background:transparent; color:var(--muted); width:28px; height:28px; border-radius:50%; font:inherit; font-size:.9rem; line-height:1; cursor:pointer; }
+.info-btn[aria-expanded="true"] { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+textarea.input.amt { resize:none; overflow:hidden; line-height:1.6; min-height:46px; display:block; }
 </style>
 <div id="app">
   <header id="topbar"><h1>امروز</h1><img id="top-logo" alt="" aria-hidden="true" width="32" height="32" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAoR0lEQVR42u1dd5hV5fGeme8759y+nd47KsWCvWA0tpiIRs3PFmM0MXaTaDSxxJIYS4w1lmDvKApijV1BEEQQlN6Xsn1vv6d93ze/P+4CQkCBmO559o999tm795z3zrwz887Mt8ilevjm2vpF30DwDUDfAPQ/AhAzfwPQ1i9EFOIbgLaKjgrDYj7PRPwNQJtdhpntyLz65X+c8CQ6MWP0NwBtCpAxSPZLs6be9f4kL58haf1bkdG/GCBmJttOt6599IPX27Ltz7z/Ojrxfysj+hcDpI0mO37b+MeXtqxLVlbd9Pq4bLoZbeffx4j+lQAprWSictqsKX968/nKioqo7Sxtbbz22QfJjmo2/+sAaa1lNN7YuObH99+oI1Kg0GxqUxUPTHl1wnsvy3iV0up/FyCllYjF05nMD266fHm2NWVHAUAKiQjxRPzcp++e/OmHMvFvgdE/GyBmLnvW2sZ1373+oqmrl1TEEiEYFhiokISQJEDg6Q/d+MHsD2WiWhvzr+WjfypA2mgklInqybOnHXLNeR81Lq9MpbTWiGhL+e0hIxUbIopKK2R12oM3PPPuBBFPopBa6/9ygIwxxhgRTymDNz15z5E3XbrKy1bHU5rZtu2C7x7QZ+jYs6/qnqr2jDLAFgm06Lxn7rj0wZtzbkkkUobZmH8Bc+M/WjDTRiMgxeLA8NaMyVePG/vRqiWVqQohgAFICI91kumdX98+uP+Il6e+fNLDN3VKpdgYZECiTLEwsFOPK4485eg9DwJBxi0ygyD6jweImbUxUgiIxsGYaXNn3jrxyYmzppiIVRNNMYIhjgjpEQeF0rPnXHXU/t8OCxkrXvGH5/5y4xvjOlfVaKWYmUgUPC8ouYcN2e2CI07Yb9juIAS7RaMNESHifx5AxhhmFrYDdozd/Jszp93/1qQXP/tIa5VIpCwiQEYi27YLoY9GP/jDS0445Lu6mBUkNICwnd+Nf+Dmt5+viSUFYqgUMSjgTD5vGThw6MhzDh1z+PC9IBIDv6jDEInoHwnT1wlQmSMoGgOymxvrx7//5mPvvTF9xQIQHE+mBAlGEES2LRmhrZjbpUvve378y/2G7VlGp2x3jEiR2GNvTbxy4sPFwK2IJVSoQq2QUWmdKeaBee/+O52x3xHf3+fgVHVnUJ72XESkf4zffT0AdUATTwDgZ/PnPvT6pHFT3m5obYBYPBZLoDAGWQghLcsglwIvbjtnHHDkb79/RmVljS7ly+hs8E7DTLHU58vmXzl+7JvzPrGFjNqO0UZpjYysdJtXBNcf2LnHSfsf8qNDvtu39wAwSrtFhK8fpr8XIGY2xohEAgA/nPHRnc89OeHjyWHgQiJlRRxiQEKyUQgKjfZCryKePHb3/S8+8sQRQ4aB72kVbIrORmoXkRho/dzUt297+4WPly2QgDE7ggZDpdgYQCz6nskXquIVJ+x38PlH/2DY0OGgQ+2Wvl5u+rsA0loLxwErOmPm9BsfuX/CjCnAClIp27IMMhIJgQYgCEqA2Ltrj+P2GX3m6KN2HjAU2Gi3SPjFJyl/w5vKIIjRpC4VJs6c/NDbL787b5YbBhEnZgsyoQqNQbQC3zfFfMSOnrz/wb866czBA3YGv6BVuEXc/3kArTecyubGtdfcfdtfXp6gjcKqCpLEzCQFChHqAIKiFU8eMGT4Dw866uh9Dqyp6wI6NJ4LAJv4AglVyoZeJlrTB1QIX/j8tdGCBETjEAbTPpv94LuvvDhzcmu6BWwnZkdDDYaNNBgoxYV0yolfeMzJl5/2k3hFhS7kxdeh4e4IQMYYEgIiiedefP6Xf7pxdcMaqqkU0lJs0BJCitB3Qase3XqesN/o0w777q6DdgJpQ+DqMEBEQtoMbLCiQctCv31Bcujx4Odh019gAGM0IWE0Bijq16545r2/PvTuq4tWLgXLkXYUlTbGCKIwDDmdGdZv4N2/uOrAvQ4ypQwC/J3utt0Aaa1FJOr7/qV/+N1d4x+HWNSKxYzWQCSECLwSGLPbTrv89HvHnzj68KraLmAC9koMiFu7UzZgJ736KW7DjKq9fwl+bjOAvgAkGaOEHQErWsq1jfvgjT9PGPfJogUQtS07YkIFzCRlWCzIkH93xs8uO+t8CH1WCv8O5t4+gLTWIp5obGj8v5+f+/4n00RtTTkwSynDwAfX233EiF+d9OPjDv62jCUhKOkgAEQhpZtL29GEkBL+tvJkA05FacF4t2FKzehbISxsCSAGFF6+OZKo7UhBpYRIQhVzz7z7xk3PPPL5ioUYS0oSSilJpI0xba2nHzHmL1f/wZbShMEOR7fteJnRWsQTq1au/Nbp//f+nI+t2k4cMhokxDDd3j1Zdf/l13009pkTv3OcRNCFDCslhBCIQBZ76ezy98GKAustPDyw77cYL82qBCi2gKAVc5vn+c3zwIohsBSCjdGFjBR46tHHT7/niT/8+KIkc5jLS7KUUszs1HZ69LUJx11yrh8qlBbvqAJH28E70djq1fWHnXnqgtUrrFRVGARIqI3WmezpRx8/84kXfnrKjyWwLmQYQAjR4VKIoPxoXb/SyvdU62KwYrD5vSIYZdy0Cl0TZgHFF2MZAAAS6zA96+FYVS9gU453iCiEYAZdyMRsefmZF0276/Fv7TIybGspO1QQBFZN3StT3jnl8osYySDtmGxC2xizQMpSofj98362ePUKO5nSQSCF0CUvZejh625+5Ka7utTWqHx7BzSbv1yjk3IqezdPvQlIrI/oX3h+5XMpg6Gv3QyQ2AQf1hCpyM55MgjSstNQCN0vxjgEEEKwMSrfttPgIW/++ZFLTz7DZDOkWQCqIHSqap9/+7Vf3XqDiCZ3TMbdJoAMMznR86+96uM5s5xkVRgEKIQqFrtXV7899vEfnXC6KqQ5DKUTgS3fBIL2Y332za36OD9/AjhJ3uhoDEgmLBqvDVQYFtqBaKMFsQEZ063zM7PHxvscgmQxmC39dZa2w56HWt18ybX3/eJqLhaBmRDDMLRqam996pHnX3pexit3QFeibSPmynHjn3v4hfF2bXWoQhSkC8XeNV3effDJPfbYM8y3SCm1CottDRhJMpvNfASRQHnRmkFWTb+m6Xeq7DIU0Q4oGYBk6KaDUlqFJiw0bsLQSGBU68d3GBSpHnuCDhHwbwhKg5MM3WzoZgEpLLSdffJPH73id6ZYAmYsJ5yx6AW33tiyrh4dx2yno9FXOhfadnvTul/efgvGHK0NInIYVMWTL98zduCgISqftqTFxohosrh6TvP0xzFWDYCbm5JRFKmIdB2lMm1NM/4CZBgQABgYSIT5Jt8t+aH2c/UbrYc12InM0gne6ll29WC7ohdofxP4mJk1xmtLaz9s/2y8iCQR2BIizLeceuxpt593ic5mUQhjjLDthqa119/7Z7Ki28vW9NXcbMdvf/ihtetWiZjNwAgIbvjEjbfsMmw3lc9IKcuUicrvtNt3svWzVk68mKUNMsJf6P+VnzradVdGO7PoreyCSRhJstEADCSC7CrfzykVeOnGjjDHBmXMb19Y/PxpAGHX7oyRCjBqk9BGAp3KzOzHmibfU7vz8cKOgDEAaEkZFlsvOPPcM48+TqXbhZA6DCmVfOD1CYsXzBGR+HYpk/Tl5iMcp3nNynsnjqdkkg0Iy1K5zC9+eOZRhx0T5tvK6GzM47Tqd/Tvsqs/WfbUyUFuLUZSzLoMDgKB9uNdhgZ2QhtcPeX+oG0FWhEwDABepkm5QeAHbmYtKxeQAJBBZ2aOhUJeEUS7DgPe6LdsNFgxbfyG965aN+XWrqOvEhWdIdjI3xLJ+KXbLr2yf69+2i0KJCFtt5C/d/w4EPZ2hTP6UrXUgBV/8tWXWlvWSNshJOW7/foOvPaCi4yfk5tVOoisAuFEBnz/Prdh0fLnTsktexudCgACNoAIKnCSPWX1gJJbzLWvXvnOn0A6gAhGFdIrA8/zA9/PNWu/BAAQqcgsfLG4aloAEq3aSOfhoD1EAmZgg5EKv2V+w6sXtc96pvPBV0W67cxeFr5QnSIih36yutMfz/0F+yEQsTaYSI17761M02rhbEfn9ssAEkIYr/D0X1/HqGOYWRD77hVn/SRe1ckEwd9WDkiC/UK865DOR1zvZ7JrXv5N4+RbmAxYUTaK2YAVSXTfUxU9cqrXzXlpzeT7MJI0Xt5LN4GICOkUskU31wp2rLR2VvO0sVrEfTdnVQ21EnWgQzYGhAQ7npn3TMNfLy/Wf1q5209rhhzDbhpJbv5gQuhSbszhRx24+76qWAJCcqyGxoa3Zs4AK6q32cvkl7FPLDZv7pxPlyyESIwBtOcN6Dv4pKO/x35OCAFCglZsNBJtSG2QJLuZTsPGuGvmpD9/tmXmo4V1n3U/5Kpop0FcbAcdVPbZY5XSXnqtqOxWzOVYM8rooGP+KKRAwCDQTqIayCm2riLLCfOtfr6tqseeQMJoRbFKVWxrmXpLduW7IhDUY1SXfX4GqoibFbdGIyJKC4IALPvi43/wwScfASEhGMLXp089/jvHbnv9Kr8s90H7vU9mhn7BilQxAnilkw47MpqqU4V2IYSbaYlW1mK0Erwc6xAQyzeKQByWeoy+KL92vp9eHKyclX/8tK6HXdFl+BjwC7GqPtV7nFA74Fu1gw6S0ujMHFYFB3wMQzYmysK0izBbWTPggJqdjyqsmd308RPJzkNAB5Ssyy2fuuat68NsvbTioYgNOPhKYdkQeh2hjQ0zIwmMVYEJ/XSTFU1A4H573/169uq1uq3ZdhyORj5aMFcVs1JKZsa/ByBEADAfL5gPQgCRZoOx+NEHjWYOEAFIuIXMyimPJLv27TrsKJGoAxVA6LLRiAQ6FJF4n6Oum/voqWRCFeQXP3V++5Kpgw+/zIpX7nLcraZtTmnJw8JtEdKAHQHhAKDRGv2S9tOBF/ghcbRLov+RA79/GyDqoLT6vXsaP7wXhG070VI2N/i4a6M1fdnNIImON7WiKB0Oi62fTcyumF855NDq3jvpIEjU1B2866jHXpuAsTg6kfrWlobm5p69erPvb4sSslUOIhLgu4vX1YPtkCBWqk+3niMGDMLAJyTUqrr3kL77/7B90Qcf/umwJZMuK6yeBYgYqwJpI6Jx84keg/secXUxVzRh6OmAMIJ2qrRmVsubF6cn/940zkJTAuGgiKGMgHCQHCZHY9SAgCDnrp6y+qUL5z91avPCt8hJaENe0dOa823N3fY5q3rYEabUDohAEqMVIJ1i66JV794+485DVn34eJeRR9UOGEmsGYCBDhq5GxAyIUlRDNy1rc0g5KY8zcDMzJuXgVuzIGZGKUr5QkMmDbYEIgjD4f0GOBWVplQsSwfsu5GqLsN/9NDqqU8sffGyxo8erRp4QN3g0VUDv21X9yEU4Oa67vbd1pWfrJ3ywPDTx3bb9di1714XrHgj4sStVB3JKBsCo9EEWhkCgFDpoGQCXwclHRrmhEZdXLe4ffl5zTuN2fm4Wyp6jpz94GnVOx3Ua/S5XMpSpAJIqNza7IKP2ha9k13ydqGY7f2ty/odfCEgs1dEIkRE0EP79KVoBIUQkoKsu6qxYW8gNrqcOSASCAnCQgRQIWw6viW3blsiXywWSiUQEggBTf/uPQEtw0wbCogw4MDrue8p1X1HLX7x6syit0trP1n38eOp7ntUDj2sovfekuSQQ8/pvuv3KrsPnv/ECdQ4z6npbqTDRmutiTWogAFYSMNsgsAEJRO62g+174deMQgCIyTJWPPUpzP1c/f86bjdz38+Gk2hXcG6Nbv8w7bFb3mrpgf5dW6xze48YveTr0/12xtKaQAu1/SICFp1rakFlH5bG9hW5+pOsUgEgGQkCZYDgKA8XUyXck2hH0YraqPJ6i+KVluxIABEdMPANwoFMQIwdKmp/VuiQhRcbIvX9Rp5xkMr3r2/cfqDJtPSkn593ZxJkco+FUOOGHDoxRVdInMeOtlklker6pQyMtAsQi0FKZ+RBDMZYwzrMNAqDH0Vhn7ge2HoKxUoz/MDpVPJ/JpPPrhjzAEXPu8kqla9c3fz5y+WmhfYAsmKsvbrdj+zzyGXyFiSi61IcmNUBQBjEra9X59Bo3bd4+h9D9xj5xHJaMRvW11qWZZrnJ9ZOTvbsEyDXdl3j047HRyv7rqNJM2AqI3WzB3vhRCLRrZM5yQ5cBGp3xEXJ3oNWzzxai+91InXtK2cE+u7Pwtn1qOnqzWfU3Vn3/PAMYDArCMcsjFoB5YtEYXRoFSo/VJQdL3AC4LAD8NQ6UAbbbRSGu0at2HelHtPP/jiCV6usXnxh/Ha7p7fRjI64Mgbuu/xfQhd9vKbJkSMwKBVTW3XDx54BmzDTUubZj2+bsXHmXWLso0LvUCneu3aY9Tx3XY5PFbXBxAg9LfRxRCYERAZmBmYYSsjA1yuGcvpf7610+CD4mc/u+Sl36+b8VSnoQfsfNxt6165lJe8k6zt6UgjIslINGU5ETsWdZyYsGxyIsK2AREYIfACyPhgSdae9MAEvpszpVIQKt8gMKCTbFk2ddbzV+xxyn2tqz5t/eyd6p32GX7CTRU9h3MpjUC4MZlmYAaywIpwWCq1zc8tfadt6RQ3vTp0c4GbFyJZN+KYbqNO6jzkILAiEBbZL3TwxjaG+fLIFyGCYQKUQCpUG3s+zAxAiCQEkgAhAAkQQIXxyk4jT7kDagbJugHz6z+dmxHBrueXKOYil5CKGj0Ar8hBVmmliAEBBJIFwjJOAisTFiVIVSSpMmnindxomE8GGSy1a6/dLbYHGKyc/EDf3Y8Z8p3fLK/sv+sJV0snwsX2LxgOAzMIG1Bqr8lbOau4akqpYY4uZYWxBGlM1FbufHzd8DF1A/cFsMFt4qCISLjlTsFWAEIAYHYsadtSuKGnQshkG5qblTHMjJYlpA2IEIZ+qdBYyNVnW5enW+ozbQ25dGO2vTnXnpfxwicLsqUMx1KBUaw1gEGjyECI6KoA3ACCEAIfVAihAj8EBWAQjAIWwAZIgoykoom6eLxLLNEj3rV/ldOjk1VXXLlo8oR9f3JbzYC9IcixV1iPDpfVJSCp3Qa/eWa4brLKrGMVRJykr1mHfmWvI6tHnFDZey8Aq37lnCkzPznhiCOsLbYSvtqCjInaDhuts+29u/Y57uwxZx13giQJttPQ1jJ77fLZa1fObaxfmW5pLZVyygu0KssICCBIgA4FSiks8gs2kQYIVOgHQaAUMqdYJK1YZSLWOZ7olEh1iiXrkhWJSDRlRyKWExECCdlorVTJ84uumyuVMq5b8MJPcqEthlW6zrLxTwwfMLB/r97xWAzYdDgUCe236vYZpnk2uzlhlInVUKGoTMbqOqJy6HEVffcDkIsWz77/1UkPvTKxX23Xk48Zw2HwJRmj/BKxQ9rWvv12GnP2hWeN+QE4lUtWfXbzCw++s3z+/Ka1zWFJIzsobceSQkRQOFKAMcYwAwOisUWodd4t+SUXAlUl7L7JqsGd+uzUvdegbj0Gdu7evaamKp50olGw7C0I1Zv0o3F9QmsAQgh9z/XbM1nPLfl+EI9GABBklP02lZmF2UUizBESOgntF7GUh0RlbPgPK/qOBpFYsmzu7ZOef+z9Nwtt7aDCwXv2AylN4IvtBQgRWWvbsl5+4AkAM+7tV+/54JWP65e6SlmRiBONJC1HCGIAVmy0csspKIKWGIZhMVuEoluNYnii896Ddt1n6M4j+w3s3aWrk0yBtAAAWIHSYDQbY7wS83oHAYAvqqq8eWKLiIQYse1u3boCIqgQ0Ablq8bJJj9LGh8xqmXCgGdUCdiy+h6V6vNtindval7yx4nP/eXdd3KZdpBWtKbWa2zqmqoAlF8ufcittcAoEpFIT7824fcTnpzXUA9xJxKNV0QjJAg0K+0pQkAsey9ZUgsqZLK6LduZncP773zk6L0OGDFiUJ8+mEgBAJgAgkD7RXa5I38qX4CizO7bOxrge0ASZUS1LQzXvCKDZoxVs4wwSAQflUfxPjTgEKtuF+Nl75z0yE0vjV/X0gTRmJVMas8r9876desBX/XecssqfSLZsG7tObf94cXpkyEZtRNJQsHK+BCSFkhY7ngzM9gSiQrrWp1s6Vs9Bpx4zAlH7H9gj759gGzgADxX5dNIJIQFwhFWbOMUBzMYA6zAGAADzIAI2wYVG41OXHv57LwnqWW6FYkGsZSlfYMSTQmEbbp82+k8CuzE1Lkf/uqFpz9cuBiksJOV2g90qICBjQFLDO7dC0B/eckq/4aatYgn58z7/NjLfr6itcmqqTTEyg9IEGnBWgAZEOXPHMmWpXTObsr+aOS+P7vgxL1GjQI7Bto1XsmYoiBCJyojAnwvcHNhsUm5GQ4DwZqEpEhCOjGK1pCdQOEAEIAGozrkx60hxQwAGK0srpmdmXmn9DN2okYbLfxAA8mgTScHYrdDnOpBpXzL1U89csd7byhAJ5FQoa8DZYxBw2BYhSoajQ3q0RN0uB0AGWPIia1Yseyo885eV8xYFSnteWzJcuajDYMxTISCEIBt6TW37CFrbr3qqgNHHwyguVTUgSeICIkkaKWaPp/cNO+dwupPgtwqaUoR23JiMSeWiERiVtSykrXRVCcr2dmq6IfJbuh0pUgdWFHQAZgQAGHTW2c2KCwQsnHGw/m5jztWBOMJDj0TxgBKIgx090OtXoeKWMXkOVPPf/qhuWtWy1jSZh2GARsGNmXDRWAI/L7de3Tv3AXC7QEIiLTWZ1595brmZqu6KvQCtIi1JmYWzGWnIGSFlm0HbZlDuvSfePNdieoaVcgQIhFtFKoZELGirld8rzH+iIPc9nq/cVGpZQmWGhAMO2RFkpbtCAgobMVsyZQWaJQAKYr1FXXDRKIbKI9VsCE5ZqPRjqrAW/HSVfllf41W1BEwel4YIauUgXglDz4t2msf4PCGcff/dtJziqQVjZnQVwBsDGnDmkEb0Jo0G9ffc+AQGU/pQu7Lx4jkptRTMWnSi+9OnSY7V+kgQClQmQ7VyDAYBkJGREHK+JUUffjX1ySqK8N8u1WOTZvLATJe1wOoD6AAEsBGl7Juy6L86o91wwxWaVQWYgJFxEhBHAVVUt7SsGFmcfFEqNkjMfhoK9UZvDwAMhuMxL1044LxvwwbP7Uq65RShCE5FhfbuG5oavgF0a47tbbW/+Tu2yfOmi4qqy0C7QcdKo9hDjUqzVpDqIENaDN6+K4AX70BKjfLOZ558w0koJAVGDDAQGgMEhiBwIDlvjuCLrlDh43s2buXKeQtaf+tztTBF2HAEHRQMoAQMtFjt0SvUdo92W2ao9dOY6+BdRF0heEShy4oDNHWxfZCw7i2z1+tGHFa3a7HQOCiEys0rpjz1NmQXe4k6kwQKJaExF5zdOBBVftd4lT0mDVv6il/+sPCpkYrWWECTwvREUYYWGvQipUCFQJrpVQ0ET9oxAjQ/leOxWwESJCAwF3auIYFsTHEbNCAZiJCAmRkwyDKOgsTyfp1a7O5bEWyQvme3JqVrp/wWB+7mIMiMAthJXodAN33CtJLdOtUyq0A1lprFZTYKwZKG4p6+Zb2165sW/bBwO9eW2xYNPuRs6C0VkSrdOiDJaUWpWx73cjjehx8qYhWvvD6s2fcfWsOlBVPaj9AQjQbuq8MSoHWqA0oQwZUobTX8BF9+vRl3//KGWu5iYpIZKEAzQbYgAFDgGwYwDAjASJo0AhsQEq5trHx4vvvePiya2U0ptxSeVL5K6M0lrMeZggKgGhXD4HKQSo9P1z1ikov1YzaD3UYqMAzDBhNNM+dkGldowqtJrdGRqs4UFoIAvbc1u77ntPnkItAylvH3n7JA/dCqkI6tnZ9QASDTBoYkAGNZtPBPkaHxACeN2b/0SCj2tv6R/u3mrQ2BmR05IBB4AeoGTSjNqQBlUFlUBvUjNqwNqiNCZSIRB95ddJRl1/0+aoVMlEhYnEsS0hm2zaYkAAQlAscyJpdnGEXcZ8jXL/oF7J+aMIwVGGogoCclLtmdpCuR5lQga+N0Vp7xXS3gy7pc9gvQcClN/z2kjtuEZGYUEZ7PgcKQg2h5kCB0qAUKgNKQ6jLNKT9IJ5KHnvggaC9bRk7E9dc8fMNyg5Zsi4ee/CFCWQJNrxRl8OO+r7MVOvdxchIdPGqlQ+/98ayxtUpx+lWXWPFU2Q7iIDGaGOMMbyJr22xeYJgQhTC6TzSqh1RaFpcaJqnWASB0mGolAYWhssSMhhjQrfY/7vX9j34Z2D8c674zZ1PP27X1LAx3NELZGDDRrMxYAwrBVqD0ag0am0B6lzue/uP/slJp2m3JLYLIELUgd+z74AVS5fPnvWJTCWM1lCuJsrQcHmoEZDLYhoaZBmxQ6U+XfDZY1PeHT992sL65W6pEBWiMhaneILsKFkSCZHZdHxtnD/ZCFr5G+XJROdE/9FhyW9bOo2NZk0qDIzWbAwzALNfzA0ac1W/g88BXTr70svuH/+0VVujlQFmBC6jA8agYWYDRpM2oDVoTdqg1gzMXnDHRb/o328gB9tkQZsMcTIzSyuTzu53/PEL65fLZNIYjYgGEQUBAEtCRCYCSUjEgkCSEIIsoQm1AlAhSIxXJAZ27T6iV//d+vTbpVfffnWdu1dWW7E4SAsAAQwoBVpxh4mV0UZEBDZIAuxE45xXlrz4Wy/fjFZUhz4zElGpmBk65neDDz8XTHDe5Zff89Tjdl2dAmYCRAJCEMTlChEBEBkAy58GA2gtDYal4l67DJv6yJNo9DbWf5tPuRqjKZpYtHjx4aecuqpprVVVaZQ2hEyIiEyIRCyp3FFhSSwIyvQsCaVAKRApAANGAxhABGlVJFI9qmp7VlcP6NptUNfuAzt17lvXtWtFVSqeBKdcZBhQClRY3rsD1jJRnVmzYN4TF6TXfEpOipmDYnbgEZfvcuzlgOaK66+74b67rE6dtNZIZAgR0RACAlBH/o2I5QSqbPVsjEDS7bkXbr312O99Xxcy2zhmvoUx4HKxunTJkhN/du7sz+fK2moENMYwghEoiIxAQEJCkIIFAiISYfnngoQQTIhSCCIQpAVqg4wGjAY2QACWjEVitanK3hW1Azp1Gtqlx9CuPQZ37dGjujYaT4CwABgCF4RTyqenjz07vehdYOi23w/3Pv02EHzPX8aed9010brqUGkDzIiEyABMCOWGXbmURkDEcpYIAAJJFfOjhg6b9uQ4ZL3tw71bnpPWWot4PJ/J/+Kaax947imI2HY8qbQ25XcVQEQsiMudOUSWREgsyRASESMwIREBIRKBILAESUFISGSADYACA9oAazAMUiaj8a6pyiF1XYd37zO8T59de/bvV1dHiWoAMfO+0zOZ1gMufFw6zuyPZ3zrtDPyXg60gUiU4rYgoctrVISwIc9ALGNAGpGBgYlApXOv3/fA4YcdoQvZbd9S2OoguTGaLAvs+MRJE39z6x8XLFwAybiIxZgZWCORQWREQQRERmAZMlNOKkWHS4JABARLskQkEkSMyAhl7AQJFFT2CMUm1Bp8DSoE5ngk3r9z7d59Bx640+579OvXv1NnmeoM7Bba21sy6XkLF0+eNeuNj6Z9unAeqACSCWFZxpgvjvN3qG9MzCAIVDY95tAjJ9z3gHYL27XR+WWT9hs2VoqZ9L2PPX7nk4+trl8GsbiIRYnIMBjmsn+BoLKvgRCEyFS28/UGJRGIkKgsJIEgRISy0k4dBA2SoFwaMbAxYRhy4IEKQJlEPDmiZ79Dh4/8zqh9R+20C9iVABogVMXc9DmfPTLx+WffeC3XnoGqChsgBFPuWW2odhCRjHJAzh0/sd/AAey59HUBtNHdLAlOKt2y7ukXJz08YcLMBZ+B70EsjpFIWXgFQC5PRwvCMiMgICELIiIjEIkAERBRkEEgEkASEBgQqcOmOl7IBjQzl0E2zKyCEEou+Aqk2L1//x+MPvT40Yf27dsPuKP5tWLpklseHDt2wnPKaBmPK6UAcEN5KKVQLa03XX7Fr86/RBfat3cFaJt2NTpMybbBToCXn/zxzHGvvfL6h1OWraoHFYAjIRIRtiNIMK3vIyICIgtExHKkY0Qk7JiyIGIkIuL1IXmDdzAzMq+XbwwzgDEESAZU6HHRB9errK468ZDDzz3uxBHDh0EYAjPY8WnTPrzw+qtnzpsrqqq00eWBaiFJ5wr7jxz13tPPgFHEsL27P9uxzNIBkxAQjQFIL9MyY87cd2ZMn/Lpp58tW9rc1g4qBDQgEGwHLJssiYKIqCNFQDTlNLyMHSERlnEshx7A9UWtYWaDvL5vqw0zkzZsWAAAoAoDKBZsJ3Lytw677KyfDRmysy5mRSzmFd0Lf3vl2GefFpVV5TN2kHUKo9Ofe3bQ4CHGK+3ASsuO7ItpY4BZWBY4UQAJ2ks3Ny9YueKzJYs/W7J0/oplq5oam9vTBbcEKgQ2QARCgBBgCZASBIEQ5QybiDpYDMEwY/mkN82aDRre0PhmZtK84UJgCyDUhrP5ZCL+85N+ePk550VjUeW5Ml5x6913XHLjzVQRISFUe/rxP95+6v+dpgttQsh/6kpmRwOamYjIssCyO7QB7fv5fGNb67qWljVNTWtbm9e1tDWl21sz6fZCLl0sFvygEHpuGAY6hFB1DAswAkGZ5sEiABLrMxw2xmgD5RJ4vQCGDAggkYIwhHR2t+E733ftDaP22MvPtTupurvG3n3h768Fzz/7tNPvu+V2VcjIHd0+/Hq2njeAVd61JFG2FAmwoSNogBUEQej7rh8UXbdQKmUKhUwx35bLteayjZn25vb2xtbWhvbWpmy2NZNxiwUIAtAGyn/NtgUiaTZKdyAFUJ6wsEj4+WxURO686sqzTjvdz2ecZN1l113x/ofTPpjwgiAko3d47/AfcvJCB09veIwO5sFygQJEG7+A1gsE2AGi7xcKxeZ0+7qW5kX1qxauWvn58uWLVq6ob27RhQKwAUui7QgkMB2lLzMLEpoNtGd+fc65N1x5pfI8VKrouqmqKg78f97G4deC3RdBhE3Plywr/x2EJWSHz3LgpjPL1qyetXDB5Fmzpsyas3DlCnAL4EQwGiFEYzQzCABCCltbzzv9jLv/cKP2XUHEWv+zd1b/OSB2jB2VfRaRpATbBrQBOMxnZs9f+NJ770x47+15CxaBDiGRklIYrdCAJOk3Nf36ogtvuPqaMJ+xpPw7bwb/I45LLoNlmBFASAmRCIAdFtLvT5/+8HMvTHz/zVImS6lKKTBUWhKFre2P3P6n00/98Q4Hr/8wgDbrlTAbwyylhEgMABctmHfXI489/MILpUJWVlagAW1UzND0Cc/vtMsw4xbpP4iDvk6kAIzWACBiMSBn3mdzrr/9jnGvvAQROxKLe+n0AaP2eve5Z8EoAthhHvoPPi65vLAqhDCuqwvpnXcZ+syDD7xw7/09a+u89tZoTc3kDz988IlHRbTC/B0nfOF/zZHtHecWJaoa160++7JfTXr9rxSLdetUN++1V5OpFCi1Y+Hsv+fAbSISQqh8e5dOtS8+8uivzznPhGpN/aqnxk9AO6GN+Z9zsS03QqU0vm9894brfv/na64G1zw8cSL7hR0+6OS/8Mj2coNXFdrO/ekFt9147YyPZ8yZOxcjsR0zIvyv/bcRzMoYmeh03sXnxJOJm6+/WRVadqBk/e899B9REBkvfdvvru3ZqS4otAgpv7GgLaWVQoa+C4CWbcP2H98h4b/7QmStLNvpAOsbkt4SRMjlUfxvotjWc+4dVzy++c8s3wD0DUD/0Ov/AQBjG1IZ4u8MAAAAAElFTkSuQmCC"><span class="sub"></span></header>
@@ -415,7 +428,7 @@ input[type="search"].input { -webkit-appearance: none; appearance: none; }
 
   /* ========================= Config ========================= */
   const CONFIG = {
-    APP_VERSION: '3.3.0',
+    APP_VERSION: '3.3.1',
     APP_NAME: 'لقمه|loqme',
     FILE_NAME: 'loqme',
     STORAGE_KEY: 'loqme:v1',
@@ -2662,8 +2675,14 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
   function fitLabel(f) { const l = f.querySelector('label'); if (l) l.classList.add('fit'); return f; }
   function amountValue(v) { return v === null || v === undefined ? '' : (typeof v === 'string' ? v : fa(v)); }
   function amountInput(id, value, hasUnit) {
-    return h('input', { class: 'input', id: id, inputmode: hasUnit ? 'decimal' : 'text', autocomplete: 'off', maxlength: hasUnit ? null : '300', value: amountValue(value) });
+    const t = h('textarea', { class: 'input amt', id: id, rows: '1', inputmode: hasUnit ? 'decimal' : 'text', autocomplete: 'off', maxlength: hasUnit ? null : '300' });
+    t.value = amountValue(value);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+    t.addEventListener('input', () => growBox(t));
+    setTimeout(() => growBox(t), 0);
+    return t;
   }
+  function growBox(t) { try { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = Math.max(46, t.scrollHeight + 2) + 'px'; } catch (e) { /* ignore */ } }
 
   /* ------------------------- Shared bits ------------------------- */
   function levelChip(level) {
@@ -2727,8 +2746,8 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
         } }, icon('share', 20), 'ارسال متن پشتیبان'));
       }
       row.append(h('button', { class: 'btn ' + (navigator.share ? '' : 'primary'), type: 'button', id: 'share-copy', onclick: async () => {
-        try { await navigator.clipboard.writeText(text); done('کپی شد؛ در «پیام‌های ذخیره‌شده» بله یا ایتا بچسبان.'); }
-        catch (e) { msg.textContent = 'کپی خودکار ممکن نشد. «ذخیره فایل» را بزن.'; }
+        if (await copyText(text)) done('کپی شد؛ در «پیام‌های ذخیره‌شده» بله یا ایتا بچسبان.');
+        else msg.textContent = 'کپی خودکار ممکن نشد. «ذخیره فایل» را بزن.';
       } }, 'کپی متن پشتیبان'));
       row.append(h('button', { class: 'btn', type: 'button', id: 'share-file', onclick: () => { close(); exportFile(); } }, 'ذخیره فایل'));
       return h('div', { class: 'stack' }, msg, row);
@@ -3891,13 +3910,16 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       const syncEm = () => { emField.hidden = noEm.checked; };
       noEm.addEventListener('change', syncEm); syncEm();
       const hint = h('span', { class: 'tiny muted' });
+      const amtBox = h('div', { class: startUnit ? 'grid3' : 'stack', id: 'amt-box', style: 'gap:8px' }, smallField, field('لقمه ویژه', special), emField);
       const sync = () => {
         const u = hasUnit.checked;
+        amtBox.className = u ? 'grid3' : 'stack';
         unitField.hidden = !u;
         [small, special, emerg].forEach((i) => {
           i.setAttribute('inputmode', u ? 'decimal' : 'text');
           if (u) i.removeAttribute('maxlength'); else i.setAttribute('maxlength', '300');
         });
+        setTimeout(() => [small, special, emerg].forEach(growBox), 0);
         hint.textContent = u ? 'فقط عدد وارد کن؛ واحد کنار عدد نشان داده می‌شود.' : 'هر متنی تا ۳۰۰ نویسه می‌توانی بنویسی؛ مثلاً «سلام و صدقه صبحگاهی، دعای عهد بعد از نماز صبح».';
       };
       hasUnit.addEventListener('change', sync); sync();
@@ -3909,8 +3931,8 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       const ms = (habit && habit.micros ? habit.micros : []).map((m) => ({ id: m.id, name: m.name, amount: m.amount || '' }));
       const mBox = h('div', { class: 'stack', id: 'micro-box', style: 'gap:6px' });
       const drawM = () => { smallField.hidden = ms.length > 0; mBox.replaceChildren(...ms.map((m, i) => h('div', { class: 'row', 'data-micro-row': String(i), style: 'flex-wrap:nowrap;gap:6px' },
-        h('input', { class: 'input grow', maxlength: '60', placeholder: 'نام (قابل‌ویرایش)', 'aria-label': 'نام ریزلقمه ' + fa(i + 1), value: m.name, oninput: (e) => { m.name = e.target.value; } }),
-        h('input', { class: 'input', style: 'width:34%', maxlength: '30', placeholder: 'کیفیت یا مقدار', 'aria-label': 'مقدار ریزلقمه ' + fa(i + 1), value: m.amount, oninput: (e) => { m.amount = e.target.value; } }),
+        h('input', { class: 'input', style: 'flex:0 0 34%;min-width:0', maxlength: '60', placeholder: 'نام (قابل‌ویرایش)', 'aria-label': 'نام ریزلقمه ' + fa(i + 1), value: m.name, oninput: (e) => { m.name = e.target.value; } }),
+        h('input', { class: 'input grow', maxlength: '30', placeholder: 'کیفیت یا مقدار', 'aria-label': 'مقدار ریزلقمه ' + fa(i + 1), value: m.amount, oninput: (e) => { m.amount = e.target.value; } }),
         h('button', { class: 'btn icon-btn sm', type: 'button', 'aria-label': 'حذف ریزلقمه', onclick: () => { ms.splice(i, 1); drawM(); } }, icon('close', 18))))); };
       drawM();
       const microSection = h('div', { class: 'stack', id: 'micro-section', style: 'gap:6px' }, h('span', { class: 'lbl small muted' }, 'ریزلقمه‌ها (اختیاری)'),
@@ -3936,7 +3958,7 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
         unitField,
         h('div', { class: 'stack', style: 'gap:6px' },
           h('span', { class: 'lbl small muted' }, 'مقدار هر لقمه (اختیاری)'),
-          h('div', { class: 'grid3' }, smallField, field('لقمه ویژه', special), emField),
+          amtBox,
           h('label', { class: 'check', for: 'hf-noem' }, noEm, 'بدون لقمه اضطراری'),
           hint),
         microSection, field('وضعیت عادت', stage),
@@ -4757,10 +4779,7 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       h('div', { class: 'field' }, h('label', { for: 'backup-every' }, 'یادآور پشتیبان'),
         h('select', { class: 'input', id: 'backup-every', onchange: (e) => { S.settings.backupEvery = Number(e.target.value); commit(); toast('ذخیره شد'); } },
           [[0, 'خاموش'], [1, 'هر روز'], [3, 'هر ۳ روز'], [7, 'هر ۷ روز'], [14, 'هر ۱۴ روز'], [30, 'هر ۳۰ روز']].map((o) => h('option', { value: String(o[0]), selected: S.settings.backupEvery === o[0] }, o[1])))),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn primary', type: 'button', id: 'share-backup', onclick: shareBackup }, icon('share', 20), 'ارسال پشتیبان'),
-        h('button', { class: 'btn', type: 'button', onclick: exportFile }, 'دریافت فایل پشتیبان'),
-        h('button', { class: 'btn', type: 'button', onclick: () => openTextSheet('متن پشتیبان') }, 'نمایش و کپی متن')),
+      h('button', { class: 'btn primary', type: 'button', id: 'share-backup', onclick: openBackupSheet }, icon('share', 20), 'پشتیبان‌گیری'),
       h('button', { class: 'btn', type: 'button', onclick: openImportSheet }, 'بازیابی از پشتیبان'),
       h('button', { class: 'btn danger', type: 'button', onclick: openResetSheet }, 'حذف همه داده‌ها')));
     if (S.settings.migrationDone) {
@@ -4771,12 +4790,8 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
     }
     sections.general.push(h('section', { class: 'card stack' }, h('h2', {}, 'دلیل‌ها'), h('p', { class: 'small muted' }, 'دلیل‌هایی که هنگام ثبت شکست، اضطراری یا ویژه انتخاب می‌کنی.'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', id: 'reasons-edit', onclick: openReasonsEditSheet }, 'ویرایش فهرست دلیل‌ها'))));
     sections.general.push(libraryCard());
-    sections.look.push(themeCard());
-    sections.look.push(mapStyleCard());
-    sections.look.push(h('section', { class: 'card stack', id: 'font-card' }, h('h2', {}, 'اندازه‌ی متن'),
-      h('div', { class: 'row seg', role: 'radiogroup', 'aria-label': 'اندازه‌ی متن' }, [[1, 'عادی'], [1.15, 'بزرگ'], [1.3, 'بزرگ‌تر']].map((o) => h('button', { class: 'btn sm' + (S.settings.fontScale === o[0] ? ' primary' : ''), type: 'button', role: 'radio', 'aria-checked': S.settings.fontScale === o[0] ? 'true' : 'false', 'data-fs': String(o[0]), onclick: () => { S.settings.fontScale = o[0]; commit(); } }, o[1])))));
-    sections.data.push(dailyBackupCard());
-    sections.data.push(autoBackupCard());
+    sections.look.push(lookCard());
+    sections.data.push(savedBackupsCard());
     sections.lock.push(lockCard());
     sections.support.push(supportCard());
     sections.about.push(aboutCard());
@@ -5131,6 +5146,12 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       'ورود با اثر انگشت یا چهره: در تنظیمات، بخش «امنیت»، بعد از تعیین پین یا رمز فعالش کن.',
       'رفع ایراد: «رمز را فراموش کردم» حالا همه‌ی داده‌ها را واقعاً پاک می‌کند.',
     ] },
+    { v: '3.3.1', items: [
+      'فرم عادت: جعبه‌ی نام ریزلقمه کوچک‌تر و جعبه‌ی مقدارش پهن‌تر شد.',
+      'برای عادت‌های بدون واحد، لقمه کوچک، ویژه و اضطراری هر کدام یک ردیف هم‌عرض گوشی‌اند و جعبه‌شان با نوشتن بلند می‌شود.',
+      'رفع ایراد: تم‌ها در «ظاهر» زیر هم و درهم نمایش داده می‌شدند؛ حالا در یک ردیف‌اند.',
+      'تنظیمات، بخش «ظاهر»، فشرده شد: تم‌ها در یک ردیف، حالت، اندازه‌ی متن و نمایش دوره هر کدام یک ردیف دکمه، و توضیح‌ها پشت دکمه‌ی «ⓘ».',
+    ] },
   ];
   // شماره‌ی قدیم نسخه‌هایی که بعداً به ۳ تغییر کردند
   const RENAMED = { '2.11.0': '3.0.0', '2.11.1': '3.0.1', '2.12.0': '3.1.0' };
@@ -5191,61 +5212,85 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       h('p', { class: 'tiny muted' }, 'آی‌دی پیام‌رسان‌ها: mohandez1412'));
   }
 
-  function dailyBackupCard() {
-    const rows = DAILY.items.slice().reverse().map((b) => {
-      const d = new Date(b.at);
-      let armed = false;
-      const btn = h('button', {
-        class: 'btn sm', type: 'button', 'data-daily-restore': b.day,
-        onclick: safe((e) => {
-          if (!armed) { armed = true; e.currentTarget.textContent = 'مطمئنم، جایگزین شود'; e.currentTarget.classList.add('danger'); return; }
-          const restored = C.normalizeState(JSON.parse(b.json));
-          AB.take('before-restore');
-          S = restored; ui.date = null; ui.dashCycle = null; ui.openCycle = null;
-          commit(); toast('بازیابی شد');
-        }),
-      }, 'بازیابی');
-      return h('div', { class: 'goal-row', 'data-daily': b.day },
-        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, C.formatJalali(b.day, { weekday: true })), h('span', { class: 'small muted' }, 'آخرین به‌روزرسانی ' + fa(pad2(d.getHours()) + ':' + pad2(d.getMinutes())))),
-        h('div', { class: 'small muted' }, fa(b.summary.habits) + ' عادت · ' + fa(b.summary.cycles) + ' دوره · ' + fa(b.summary.logs) + ' ثبت'),
-        h('div', { class: 'row' }, btn));
-    });
-    return h('section', { class: 'card stack', id: 'daily-backups' },
-      h('h2', {}, 'نسخه‌ی روزانه'),
-      h('p', { class: 'small muted' }, 'برنامه روزی یک نسخه از داده‌ها نگه می‌دارد (آخرین ' + fa(DAILY.MAX) + ' روز) و نسخه‌ی امروز هر بار که از برنامه خارج می‌شوی به‌روز می‌شود. اگر داده‌ای را اشتباهی حذف کردی، از همین‌جا برمی‌گردانی.'),
-      h('div', { class: 'notice' }, 'این نسخه‌ها در حافظه‌ی همین مرورگر هستند و جای فایل پشتیبان را نمی‌گیرند؛ با پاک شدن اطلاعات مرورگر از بین می‌روند. مرورگر اجازه‌ی نوشتن خودکار فایل را نمی‌دهد، پس فایل پشتیبان را گاهی دستی بگیر (یادآور بالا را روی «هر روز» هم می‌توان گذاشت).'),
-      DAILY.failed ? h('div', { class: 'notice warn' }, 'ذخیره‌ی نسخه‌ی روزانه در این مرورگر ممکن نشد.') : null,
-      rows.length ? h('div', {}, rows) : h('p', { class: 'small muted' }, DAILY.ready ? 'هنوز نسخه‌ای گرفته نشده.' : 'در حال بارگذاری…'));
-  }
-
-  function autoBackupCard() {
+  function savedBackupsCard() {
     const REASON = { exit: 'خروج از برنامه', 'before-delete': 'قبل از حذف', 'before-restore': 'قبل از بازیابی' };
-    const rows = AB.list().slice().reverse().map((b) => {
-      const d = new Date(b.at);
+    const items = [];
+    DAILY.items.forEach((b) => items.push({ at: b.at, kind: 'daily', day: b.day, b, label: 'روزانه' }));
+    AB.list().forEach((b) => items.push({ at: b.at, kind: 'auto', b, label: REASON[b.reason] || b.reason }));
+    items.sort((x, y) => String(y.at).localeCompare(String(x.at)));
+    const SHOW = 5;
+    const row = (it) => {
+      const b = it.b; const d = new Date(it.at);
       const when = C.formatJalali(C.todayISO(d), { weekday: true }) + ' · ' + fa(pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
       let armed = false;
-      const btn = h('button', {
-        class: 'btn sm', type: 'button',
-        onclick: safe((e) => {
-          if (!armed) { armed = true; e.currentTarget.textContent = 'مطمئنم، جایگزین شود'; e.currentTarget.classList.add('danger'); return; }
-          const restored = C.normalizeState(JSON.parse(b.json));
-          AB.take('before-restore');
-          S = restored; ui.date = null; ui.dashCycle = null; ui.openCycle = null;
-          commit(); toast('بازیابی شد');
-        }),
-      }, 'بازیابی');
-      return h('div', { class: 'goal-row' },
-        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, when), h('span', { class: 'chip' }, REASON[b.reason] || b.reason)),
+      const attrs = { class: 'btn sm', type: 'button' };
+      if (it.kind === 'daily') attrs['data-daily-restore'] = it.day;
+      attrs.onclick = safe((e) => {
+        if (!armed) { armed = true; e.currentTarget.textContent = 'مطمئنم، جایگزین شود'; e.currentTarget.classList.add('danger'); return; }
+        const restored = C.normalizeState(JSON.parse(b.json));
+        AB.take('before-restore');
+        S = restored; ui.date = null; ui.dashCycle = null; ui.openCycle = null;
+        commit(); toast('بازیابی شد');
+      });
+      return h('div', Object.assign({ class: 'goal-row' }, it.kind === 'daily' ? { 'data-daily': it.day } : {}),
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, when), h('span', { class: 'chip' }, it.label)),
         h('div', { class: 'small muted' }, fa(b.summary.habits) + ' عادت · ' + fa(b.summary.cycles) + ' دوره · ' + fa(b.summary.logs) + ' ثبت'),
-        h('div', { class: 'row' }, btn));
-    });
-    return h('section', { class: 'card stack' },
-      h('h2', {}, 'پشتیبان خودکار'),
-      h('p', { class: 'small muted' }, 'هر بار از برنامه خارج می‌شوی یا آن را می‌بندی، یک نسخه از داده‌ها داخل خود برنامه نگه داشته می‌شود (آخرین ' + fa(AB.MAX) + ' نسخه). قبل از حذف عادت یا دوره و قبل از بازیابی هم نسخه گرفته می‌شود.'),
-      h('div', { class: 'notice' }, 'این نسخه‌ها در همین مرورگر هستند و با پاک شدن اطلاعات مرورگر از بین می‌روند. انتخاب پوشه روی گوشی برای ذخیره خودکار فایل، در صفحه وب اندروید ممکن نیست و در نسخه Flutter اضافه می‌شود. تا آن موقع «دریافت فایل پشتیبان» را گاهی دستی بزن.'),
-      rows.length ? h('div', {}, rows) : h('p', { class: 'small muted' }, 'هنوز نسخه‌ای گرفته نشده. بعد از اولین خروج از برنامه اینجا نمایش داده می‌شود.'));
+        h('div', { class: 'row' }, h('button', attrs, 'بازیابی')));
+    };
+    const list = h('div', {}, items.slice(0, SHOW).map(row));
+    const more = items.length > SHOW ? h('button', { class: 'btn sm', type: 'button', id: 'saved-more', onclick: (e) => { items.slice(SHOW).forEach((it) => list.append(row(it))); e.currentTarget.remove(); } }, 'نمایش بقیه (' + fa(items.length - SHOW) + ')') : null;
+    return h('section', { class: 'card stack', id: 'daily-backups' },
+      h('h2', {}, 'نسخه‌های ذخیره‌شده‌ی خودکار'),
+      h('p', { class: 'small muted' }, 'برنامه خودش از داده‌ها نسخه نگه می‌دارد: روزی یک نسخه (آخرین ' + fa(DAILY.MAX) + ' روز) و هر بار که از برنامه خارج می‌شوی یا قبل از حذف و بازیابی (آخرین ' + fa(AB.MAX) + ' نسخه). هر کدام را می‌توانی برگردانی؛ پیش از جایگزینی، یک نسخه‌ی ایمنی هم گرفته می‌شود.'),
+      h('div', { class: 'notice' }, 'این نسخه‌ها در حافظه‌ی همین مرورگر هستند و جای فایل پشتیبان را نمی‌گیرند؛ با پاک شدن اطلاعات مرورگر از بین می‌روند.'),
+      DAILY.failed ? h('div', { class: 'notice warn' }, 'ذخیره‌ی نسخه‌ی روزانه در این مرورگر ممکن نشد.') : null,
+      items.length ? list : h('p', { class: 'small muted' }, DAILY.ready ? 'هنوز نسخه‌ای گرفته نشده. بعد از اولین خروج از برنامه اینجا نمایش داده می‌شود.' : 'در حال بارگذاری…'),
+      more);
   }
 
+  // کپی قابل اعتماد: اول clipboard، بعد دستور قدیمی کپی روی کادر متن
+  async function copyText(text, ta) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (e) { /* fall through */ }
+    let tmp = null;
+    try {
+      const el = ta || (tmp = h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0', readOnly: false, value: text }));
+      if (tmp) document.body.appendChild(tmp);
+      el.focus(); el.select(); el.setSelectionRange(0, el.value.length);
+      const ok = document.execCommand('copy');
+      if (tmp) tmp.remove();
+      if (ok) return true;
+    } catch (e) { if (tmp) tmp.remove(); }
+    if (ta) { try { ta.focus(); ta.select(); } catch (e) { /* ignore */ } }
+    return false;
+  }
+  function openBackupSheet() {
+    openSheet('پشتیبان‌گیری', ({ close }) => {
+      const text = C.exportJSON(S); const name = fileName('backup', 'json');
+      const msg = h('p', { class: 'small muted', 'aria-live': 'polite' }, 'یکی از راه‌ها را انتخاب کن. هر کدام موفق شود، «آخرین پشتیبان» ثبت می‌شود.');
+      const ta = h('textarea', { class: 'input mono', readOnly: true, 'aria-label': 'متن پشتیبان', value: text });
+      const det = h('details', {}, h('summary', {}, 'دیدن متن پشتیبان'), ta);
+      const rows = h('div', { class: 'stack' });
+      if (navigator.share) {
+        rows.append(h('button', { class: 'btn primary', type: 'button', id: 'backup-send', onclick: async () => {
+          try {
+            const f = new File([text], name, { type: 'application/json' });
+            if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: CFG.APP_NAME + ' - پشتیبان' }); markBackup(); toast('پشتیبان فرستاده شد'); close(); return; }
+          } catch (e) { if (e && e.name === 'AbortError') return; }
+          try { await navigator.share({ title: CFG.APP_NAME + ' - پشتیبان', text }); markBackup(); toast('پشتیبان فرستاده شد'); close(); }
+          catch (e) { if (!(e && e.name === 'AbortError')) msg.textContent = 'مرورگر اجازه‌ی ارسال نداد؛ «کپی متن» یا «ذخیره‌ی فایل» را بزن.'; }
+        } }, icon('share', 20), 'ارسال (بله، ایتا و…)'));
+      }
+      rows.append(h('button', { class: 'btn' + (navigator.share ? '' : ' primary'), type: 'button', id: 'backup-file', onclick: () => { close(); exportFile(); } }, 'ذخیره‌ی فایل'));
+      const copyBtn = h('button', { class: 'btn', type: 'button', id: 'backup-copy', onclick: async () => {
+        det.open = true;
+        const ok = await copyText(text, ta);
+        if (ok) { markBackup(); msg.textContent = 'کپی شد؛ در جایی امن (مثلاً پیام‌های ذخیره‌شده) بچسبان.'; copyBtn.textContent = 'کپی شد ✓'; setTimeout(() => { copyBtn.textContent = 'کپی متن'; }, 2500); }
+        else msg.textContent = 'کپی خودکار ممکن نشد؛ متن انتخاب شد. انگشت را روی آن نگه دار و «کپی» را بزن.';
+      } }, 'کپی متن');
+      rows.append(copyBtn);
+      return h('div', { class: 'stack' }, msg, rows, det);
+    });
+  }
   async function exportFile() {
     const text = C.exportJSON(S);
     const name = fileName('backup', 'json');
@@ -5291,24 +5336,34 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
       if (meta) { const bg = getComputedStyle(r).getPropertyValue('--bg').trim(); if (bg) meta.setAttribute('content', bg); }
     } catch (e) { /* ignore */ }
   }
-  function themeCard() {
-    const cur = S.settings.theme || 'blue', mode = S.settings.themeMode || 'auto';
-    return h('section', { class: 'card stack', id: 'theme-card' }, h('h2', {}, 'تم برنامه'),
-      h('p', { class: 'small muted' }, 'هر تم یک حالت روز و یک حالت شب دارد. در هر کارت، سمت چپ رنگ روز و سمت راست رنگ شب است.'),
-      h('div', { class: 'theme-grid', role: 'radiogroup', 'aria-label': 'تم برنامه' }, PALETTES.map((t) =>
-        h('button', { class: 'theme-opt', type: 'button', role: 'radio', 'aria-checked': cur === t[0] ? 'true' : 'false', 'data-theme-opt': t[0], onclick: () => { S.settings.theme = t[0]; commit(); } },
-          h('span', { class: 'sw', style: 'direction:ltr' }, t[3].map((col) => h('i', { style: 'background:' + col }))),
-          h('b', {}, t[1]), h('span', { class: 'tiny muted' }, t[2])))),
-      h('div', { class: 'field' }, h('label', {}, 'حالت'),
-        h('div', { class: 'opt-row', role: 'radiogroup', 'aria-label': 'حالت روز یا شب' }, MODES.map((m) =>
-          h('button', { class: 'btn sm', type: 'button', role: 'radio', 'aria-checked': mode === m[0] ? 'true' : 'false', 'data-mode-opt': m[0], onclick: () => { S.settings.themeMode = m[0]; commit(); } }, m[1])))));
+  // کارت «ظاهر»: همه‌ی گزینه‌ها فشرده در یک کارت؛ توضیح هر بخش پشت دکمه‌ی «ⓘ»
+  function infoRow(title, text) {
+    const p = h('p', { class: 'tiny muted info-text', hidden: true }, text);
+    const b = h('button', { class: 'info-btn', type: 'button', 'aria-label': 'توضیح ' + title, 'aria-expanded': 'false', onclick: () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', p.hidden ? 'false' : 'true'); } }, 'ⓘ');
+    return h('div', { class: 'stack', style: 'gap:4px' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', { class: 'small' }, title), b), p);
   }
-  function mapStyleCard() {
-    const cur = S.settings.mapStyle === 'bar' ? 'bar' : 'grid';
-    return h('section', { class: 'card stack', id: 'mapstyle-card' }, h('h2', {}, 'نمایش دوره در داشبورد'),
-      h('p', { class: 'small muted' }, 'برای هر عادت یکی از این دو را ببین: نقشه‌ی خانه‌ای (ردیف‌های ۲۰تایی با شماره‌ی روز) یا نوار رنگی باریک.'),
-      h('div', { class: 'opt-row', role: 'radiogroup', 'aria-label': 'سبک نمایش دوره' }, [['grid', 'دو ردیف با شماره‌ی روز'], ['bar', 'نوار رنگی']].map((m) =>
-        h('button', { class: 'btn sm', type: 'button', role: 'radio', 'aria-checked': cur === m[0] ? 'true' : 'false', 'data-mapstyle-opt': m[0], onclick: () => { S.settings.mapStyle = m[0]; commit(); } }, m[1]))));
+  function segRow(cols, items, label) {
+    return h('div', { class: 'seg-grid c' + cols, role: 'radiogroup', 'aria-label': label }, items);
+  }
+  function lookCard() {
+    const cur = S.settings.theme || 'blue', mode = S.settings.themeMode || 'auto', fs = S.settings.fontScale, ms = S.settings.mapStyle === 'bar' ? 'bar' : 'grid';
+    const opt = (on, attrs, label, fn) => h('button', Object.assign({ class: 'btn sm', type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false', onclick: fn }, attrs), label);
+    return h('section', { class: 'card stack', id: 'look-card', style: 'gap:14px' },
+      h('div', { class: 'stack', id: 'theme-card', style: 'gap:6px' },
+        infoRow('تم', 'هر تم یک حالت روز و یک حالت شب دارد. در هر دکمه، سمت چپ رنگ روز و سمت راست رنگ شب است.'),
+        h('div', { class: 'theme-grid', role: 'radiogroup', 'aria-label': 'تم برنامه' }, PALETTES.map((t) =>
+          h('button', { class: 'theme-opt', type: 'button', role: 'radio', 'aria-checked': cur === t[0] ? 'true' : 'false', 'data-theme-opt': t[0], onclick: () => { S.settings.theme = t[0]; commit(); } },
+            h('span', { class: 'sw', style: 'direction:ltr' }, t[3].map((col) => h('i', { style: 'background:' + col }))),
+            h('b', {}, t[1]))))),
+      h('div', { class: 'stack', style: 'gap:6px' },
+        infoRow('حالت', 'خودکار یعنی هماهنگ با روز یا شب بودن گوشی؛ با «روز» یا «شب» همیشه همان حالت می‌ماند.'),
+        segRow(3, MODES.map((m) => opt(mode === m[0], { 'data-mode-opt': m[0] }, m[0] === 'auto' ? 'خودکار' : m[1], () => { S.settings.themeMode = m[0]; commit(); })), 'حالت روز یا شب')),
+      h('div', { class: 'stack', id: 'font-card', style: 'gap:6px' },
+        infoRow('اندازه‌ی متن', 'نوشته‌ها را در همه‌ی صفحه‌ها بزرگ‌تر می‌کند.'),
+        segRow(3, [[1, 'عادی'], [1.15, 'بزرگ'], [1.3, 'بزرگ‌تر']].map((o) => opt(fs === o[0], { 'data-fs': String(o[0]) }, o[1], () => { S.settings.fontScale = o[0]; commit(); })), 'اندازه‌ی متن')),
+      h('div', { class: 'stack', id: 'mapstyle-card', style: 'gap:6px' },
+        infoRow('نمایش دوره در داشبورد', 'برای هر عادت یکی از این دو را ببین: نقشه‌ی خانه‌ای (ردیف‌های ۲۰تایی با شماره‌ی روز) یا نوار رنگی باریک.'),
+        segRow(2, [['grid', 'دو ردیف با شماره'], ['bar', 'نوار رنگی']].map((m) => opt(ms === m[0], { 'data-mapstyle-opt': m[0] }, m[1], () => { S.settings.mapStyle = m[0]; commit(); })), 'سبک نمایش دوره')));
   }
   // نقشه‌ی دوره‌ی یک عادت: خانه‌ها در ردیف‌های ۲۰تایی با شماره‌ی روز؛ لمس هر خانه ← همان روز در «امروز»
   function cycleGrid(cyc, sr, today) {
@@ -5339,8 +5394,8 @@ const ANALYSIS_PROMPT = "## نکته‌ی نسخه‌ی ۲٫۸\nهر عادت م
         h('button', {
           class: 'btn primary', type: 'button',
           onclick: async () => {
-            try { await navigator.clipboard.writeText(text); markBackup(); msg.textContent = 'کپی شد.'; }
-            catch (e) { ta.focus(); ta.select(); msg.textContent = 'متن انتخاب شد؛ با نگه داشتن انگشت روی آن، «کپی» را بزن.'; }
+            if (await copyText(text, ta)) { markBackup(); msg.textContent = 'کپی شد.'; }
+            else msg.textContent = 'متن انتخاب شد؛ با نگه داشتن انگشت روی آن، «کپی» را بزن.';
           },
         }, 'کپی متن'));
     });
