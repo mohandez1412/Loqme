@@ -726,11 +726,28 @@
       return sorted;
     };
     if (!liveChains.length) { orderedGoals().forEach((g) => root.append(habitLogCard(g, date, today))); return root; }
-    if (ui.todayTab !== 'chains' && ui.todayTab !== 'habits') ui.todayTab = 'chains';
+    if (ui.todayTab !== 'chains' && ui.todayTab !== 'habits') ui.todayTab = S.settings.todayTab === 'habits' ? 'habits' : 'chains';
+    // نگه‌داشتن روی یک تب = پیش‌فرض‌کردن آن (در تنظیمات ذخیره می‌شود و در پشتیبان می‌آید)
+    const defTab = S.settings.todayTab === 'habits' ? 'habits' : 'chains';
+    const tabNames = { chains: 'زنجیره‌ها', habits: 'عادت‌های تکی' };
+    let lpTimer = null, lpFired = false;
+    const fireDefault = (code) => { if (lpFired) return; lpFired = true; clearTimeout(lpTimer); if (defTab === code) { toast('«' + tabNames[code] + '» همین الان پیش‌فرض است.'); return; } S.settings.todayTab = code; commit(); toast('«' + tabNames[code] + '» پیش‌فرض شد.', { label: 'برگردان', fn: () => { S.settings.todayTab = defTab; commit(); } }); };
+    let lpX = 0, lpY = 0;
+    const lpStart = (code, x, y) => { clearTimeout(lpTimer); lpFired = false; lpX = x; lpY = y; lpTimer = setTimeout(() => fireDefault(code), 600); };
+    const lpMove = (x, y) => { if (Math.abs(x - lpX) > 12 || Math.abs(y - lpY) > 12) clearTimeout(lpTimer); };
+    const tabHold = (code) => ({
+      ontouchstart: (e) => { const t = e.touches[0]; lpStart(code, t.clientX, t.clientY); },
+      ontouchmove: (e) => { const t = e.touches[0]; lpMove(t.clientX, t.clientY); },
+      ontouchend: () => clearTimeout(lpTimer),
+      onmousedown: (e) => lpStart(code, e.clientX, e.clientY),
+      onmouseup: () => clearTimeout(lpTimer), onmouseleave: () => clearTimeout(lpTimer),
+      oncontextmenu: (e) => { e.preventDefault(); fireDefault(code); },
+    });
+    const dot = (code) => (defTab === code ? h('span', { class: 'tab-dot', 'aria-hidden': 'true', title: 'تب پیش‌فرض' }, ' •') : null);
     const doneCh = liveChains.filter((c) => C.chainProgress(S, date, c).complete).length;
     const tabBar = h('div', { class: 'row seg today-tabs', role: 'tablist' },
-      h('button', { class: 'btn' + (ui.todayTab === 'chains' ? ' primary' : ''), type: 'button', role: 'tab', id: 'today-tab-chains', 'aria-selected': ui.todayTab === 'chains' ? 'true' : 'false', onclick: () => { ui.todayTab = 'chains'; render(); } }, icon('chains', 18), ' زنجیره‌ها (' + fa(doneCh) + ' از ' + fa(liveChains.length) + ')'),
-      h('button', { class: 'btn' + (ui.todayTab === 'habits' ? ' primary' : ''), type: 'button', role: 'tab', id: 'today-tab-habits', 'aria-selected': ui.todayTab === 'habits' ? 'true' : 'false', onclick: () => { ui.todayTab = 'habits'; render(); } }, 'عادت‌های تکی (' + fa(prog.logged) + ' از ' + fa(prog.total) + ')'));
+      h('button', { class: 'btn' + (ui.todayTab === 'chains' ? ' primary' : ''), type: 'button', role: 'tab', id: 'today-tab-chains', ...tabHold('chains'), 'aria-selected': ui.todayTab === 'chains' ? 'true' : 'false', onclick: () => { if (lpFired) { lpFired = false; return; } ui.todayTab = 'chains'; render(); } }, icon('chains', 18), ' زنجیره‌ها (' + fa(doneCh) + ' از ' + fa(liveChains.length) + ')', dot('chains')),
+      h('button', { class: 'btn' + (ui.todayTab === 'habits' ? ' primary' : ''), type: 'button', role: 'tab', id: 'today-tab-habits', ...tabHold('habits'), 'aria-selected': ui.todayTab === 'habits' ? 'true' : 'false', onclick: () => { if (lpFired) { lpFired = false; return; } ui.todayTab = 'habits'; render(); } }, 'عادت‌های تکی (' + fa(prog.logged) + ' از ' + fa(prog.total) + ')', dot('habits')));
     root.append(tabBar);
     if (ui.todayTab === 'chains') {
       root.append(chainSortBar());
@@ -1021,7 +1038,7 @@
   // کارنامه به‌صورت تصویر PNG (برای اشتراک‌گذاری)
   async function reportImage(cyc, today) {
     try {
-      const sc = C.cycleScore(S, cyc, today);
+      const sc = C.cycleScore(S, cyc, today); const ics = C.cycleStats(S, cyc, today);
       const W = 1080, pad = 56, rowsH = sc.rows.reduce((s, r) => s + 150 + r.parts.length * 46, 0);
       const H = 330 + rowsH + 90;
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -1031,13 +1048,13 @@
       x.fillStyle = '#0F2E6E'; x.fillRect(0, 0, W, 250);
       x.fillStyle = '#FFFFFF'; x.font = F('700', 54); x.fillText('کارنامه دوره ' + fa(cyc.number), W - pad, 100);
       x.font = F('400', 32); x.fillText(C.formatJalali(today), W - pad, 158);
-      x.font = F('700', 84); x.textAlign = 'left'; x.fillText(sc100(sc.pct) + ' از ۱۰۰', pad, 150); x.textAlign = 'right';
+      x.font = F('700', 64); canvasScore(x, earnedOfMax(sc.pct, ics, cyc) || { e: 0, max: 100, loss: 0 }, pad, 150, '#FFFFFF', '#FF9AA0');
       let y = 300;
       sc.rows.forEach((r) => {
         const h2 = 150 + r.parts.length * 46 - 20;
         x.fillStyle = '#FFFFFF'; x.beginPath(); x.roundRect ? x.roundRect(pad - 20, y - 40, W - 2 * pad + 40, h2, 24) : x.rect(pad - 20, y - 40, W - 2 * pad + 40, h2); x.fill();
         x.fillStyle = '#151A2D'; x.font = F('700', 40); x.fillText(r.name, W - pad, y + 10);
-        x.fillStyle = '#0F2E6E'; x.textAlign = 'left'; x.fillText(sc100(r.pct) + ' از ۱۰۰', pad, y + 10); x.textAlign = 'right';
+        canvasScore(x, earnedOfMax(r.pct, ics, cyc) || { e: 0, max: 100, loss: 0 }, pad, y + 10, '#0F2E6E', '#B3282B');
         x.fillStyle = '#DCE1EC'; x.fillRect(pad, y + 34, W - 2 * pad, 16);
         x.fillStyle = '#2DB36E'; const bw = (W - 2 * pad) * (r.pct || 0); x.fillRect(W - pad - bw, y + 34, bw, 16);
         let yy = y + 100; x.font = F('400', 28);
@@ -1060,9 +1077,10 @@
   function reportBody(cyc, today) {
     const sc = C.cycleScore(S, cyc, today);
     const active = cyc.status === 'ACTIVE';
+    const rcs = C.cycleStats(S, cyc, today);
     const out = [];
     out.push(h('div', { class: 'card stack', style: 'gap:8px' },
-      h('div', { class: 'big-line' }, h('h2', {}, 'کارنامه دوره ' + fa(cyc.number)), h('span', { class: 'pct tabular' }, sc100(sc.pct) + ' از ۱۰۰')),
+      h('div', { class: 'big-line' }, h('h2', {}, 'کارنامه دوره ' + fa(cyc.number)), h('span', { class: 'pct tabular' }, scoreEl(earnedOfMax(sc.pct, rcs, cyc)))),
       h('div', { class: 'small muted' }, (active ? 'تا امروز · ' : '') + 'میانگین امتیاز عادت‌ها؛ هر عادت از ۱۰۰ و بر پایه‌ی سطح خودش'),
       h('div', { class: 'meter', role: 'img', 'aria-label': 'امتیاز ' + sc100(sc.pct) + ' از ۱۰۰' }, h('i', { class: 'fill', style: 'width:' + Math.round((sc.pct || 0) * 100) + '%' })),
       sc.sameDayRate === null ? null : h('details', { class: 'small', id: 'sameday-rate' }, h('summary', {}, 'انضباط ثبت'), h('div', { class: 'muted', style: 'margin-top:6px' }, 'نرخ ثبت هم‌روز: ', h('b', { class: 'tabular' }, pct100(sc.sameDayRate)), ' (' + fa(sc.onTimeLive) + ' از ' + fa(sc.loggedLive) + ' ثبت)')),
@@ -1074,7 +1092,7 @@
       out.push(h('section', { class: 'card stat-card', 'aria-label': r.name },
         h('div', { class: 'big-line' },
           h('div', { class: 'row' }, h('h3', {}, r.name), levelChip(r.level)),
-          h('span', { class: 'pct tabular' }, sc100(r.pct) + ' از ۱۰۰')),
+          h('span', { class: 'pct tabular' }, scoreEl(earnedOfMax(r.pct, rcs, cyc)))),
         h('div', { class: 'meter', role: 'img', 'aria-label': 'امتیاز ' + r.name + ' ' + sc100(r.pct) }, h('i', { class: 'fill', style: 'width:' + Math.round((r.pct || 0) * 100) + '%' })),
         r.parts.map((p) => h('div', { class: 'row small', style: 'justify-content:space-between' }, h('span', { class: p.lost > 0 ? '' : 'muted' }, (p.lost > 0 ? '▾ ' : '✓ ') + p.label), h('b', { class: 'tabular' }, fmtN(p.earned) + ' از ' + fa(p.max)))),
         r.analysisExempt ? h('div', { class: 'tiny muted' }, 'تحلیل ۱۰ روزه برای این دوره حساب نمی‌شود (دوره پیش از این ویژگی).') : null,
@@ -1799,6 +1817,28 @@
           t.btn2 ? h('button', { class: 'btn sm', type: 'button', 'data-task-go2': t.id, onclick: t.go2 }, t.btn2) : null))));
     return h('section', { class: 'card tasks-card', id: 'open-tasks' }, head, list);
   }
+  // «امتیاز گرفته‌شده تا امروز از بیشترین ممکن»: مثلاً روز ۲۰ از ۴۰ با ۱۰ امتیاز از دست‌رفته ← ۴۰٪ از ۹۰٪
+  function earnedOfMax(ceil, st, cyc) {
+    if (ceil === null || ceil === undefined) return null;
+    const c = Math.round(ceil * 100), loss = 100 - c;
+    if (!cyc || cyc.status !== 'ACTIVE' || !st.total || st.elapsed >= st.total) return { e: c, max: 100, loss: loss, text: fa(c) + ' از ۱۰۰', done: true };
+    const prog = Math.max(0, Math.min(1, st.elapsed / st.total)) * 100;
+    const e = Math.max(0, Math.min(c, Math.round(prog - loss)));
+    const succ = prog > 0 ? Math.max(0, Math.min(100, Math.round((e / prog) * 100))) : null;
+    return { e: e, max: c, loss: loss, text: fa(e) + ' از ' + fa(c), succ: succ, done: false };
+  }
+  // «۴۰ از ۹۰ (-۱۰)»: عدد از دست‌رفته قرمز و با علامت منفی سمت چپ عدد
+  function scoreEl(em) {
+    if (!em || em.dash) return '—';
+    return h('span', { class: 'sc' }, fa(em.e) + ' از ' + fa(em.max), em.loss > 0 ? [' (', h('span', { class: 'neg' }, '-' + fa(em.loss)), ')'] : null);
+  }
+  // نوشتن امتیاز روی بوم تصویر؛ عدد از دست‌رفته قرمز، سمت چپِ متن اصلی
+  function canvasScore(x, em, px, py, color, lossColor) {
+    const main = fa(em.e) + ' از ' + fa(em.max); let off = 0;
+    x.textAlign = 'left';
+    if (em.loss > 0) { const loss = '(-' + fa(em.loss) + ')'; const sd = x.direction; x.direction = 'ltr'; x.fillStyle = lossColor; x.fillText(loss, px, py); off = x.measureText(loss).width + 16; x.direction = sd; }
+    x.fillStyle = color; x.fillText(main, px + off, py); x.textAlign = 'right';
+  }
   function screenDashboard(today) {
     const root = h('div', { class: 'stack' });
     if (!S.cycles.length) {
@@ -1819,6 +1859,7 @@
     root.append(h('a', { class: 'btn block', href: '#analysis', id: 'go-analysis' }, icon('analysis'), ' تحلیل و کارنامه'));
     const st = C.cycleStats(S, cyc, today);
     const dashPct = C.cycleScore(S, cyc, today).pct;
+    const avgEm = earnedOfMax(dashPct, st, cyc) || { dash: true, text: '—', done: true };
     root.append(h('section', { class: 'card stack', style: 'gap:12px' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
         h('h2', {}, 'دوره ' + fa(cyc.number)), h('span', { class: 'badge ' + cyc.status }, CFG.CYCLE_STATUS[cyc.status])),
@@ -1827,9 +1868,11 @@
         cyc.status === 'ACTIVE' ? h('span', { class: 'small muted' }, fa(st.remaining) + ' روز مانده') : null),
       h('div', { class: 'row small muted', style: 'justify-content:space-between' },
         h('span', {}, 'از ' + C.formatJalali(st.start)), h('span', {}, 'تا ' + C.formatJalali(st.end))),
+      st.total ? h('div', { class: 'meter', id: 'cycle-progress', role: 'img', 'aria-label': 'پیشرفت دوره: روز ' + fa(st.elapsed) + ' از ' + fa(st.total) }, h('i', { class: 'fill', style: 'width:' + Math.round(Math.max(0, Math.min(1, st.elapsed / st.total)) * 100) + '%' })) : null,
       dashPct === null ? null : h('div', { class: 'stack', style: 'gap:6px', id: 'avg-points' },
-        h('div', { class: 'big-line' }, h('span', { class: 'small muted' }, 'میانگین امتیاز عادت‌ها'), h('b', { class: 'tabular' }, pct100(dashPct))),
-        h('div', { class: 'meter', role: 'img', 'aria-label': 'میانگین امتیاز ' + pct100(dashPct) }, h('i', { class: 'fill', style: 'width:' + Math.round(dashPct * 100) + '%' })))));
+        h('div', { class: 'big-line' }, h('span', { class: 'small muted' }, 'امتیاز دوره'), h('b', { class: 'tabular' }, scoreEl(avgEm))),
+        avgEm.done ? null : h('div', { class: 'row small muted', style: 'justify-content:space-between', id: 'avg-success' }, h('span', {}, 'موفقیت تا امروز'), h('b', { class: 'tabular' }, avgEm.succ === null ? '—' : fa(avgEm.succ) + '٪')),
+        null)));
     root.append(warningsCard(cyc, today));
     if (!st.rows.length) root.append(h('div', { class: 'notice' }, 'عادت فعالی در این دوره نیست.'));
     const dsc = C.cycleScore(S, cyc, today);
@@ -1839,12 +1882,14 @@
 
   function statCard(r, st, sr, cyc, today) {
     const sp = sr ? sr.pct : null;
+    const em = earnedOfMax(sp, st, cyc);
     const segs = CFG.STATUS_ORDER.concat(CFG.RECOVERY_ORDER).map((code) => r.counts[code] ? h('i', { class: 's-' + code, style: 'width:' + (st.total ? (r.counts[code] / st.total) * 100 : 0) + '%' }) : null);
     const label = r.name + ': ' + CFG.STATUS_ORDER.concat(CFG.RECOVERY_ORDER).map((c) => CFG.STATUS[c].label + ' ' + fa(r.counts[c])).join('، ');
     return h('section', { class: 'card stat-card', 'aria-label': r.name },
       h('div', { class: 'big-line' },
         h('div', { class: 'row' }, h('h3', {}, r.name), levelChip(r.level)),
-        h('span', { class: 'pct tabular' }, pct100(sp))),
+        h('span', { class: 'pct tabular' }, scoreEl(em))),
+      em && !em.done ? h('div', { class: 'row small muted', style: 'justify-content:space-between' }, h('span', {}, 'موفقیت تا امروز'), h('b', { class: 'tabular' }, em.succ === null ? '—' : fa(em.succ) + '٪')) : null,
       S.settings.mapStyle === 'bar' || !cyc ? h('div', { class: 'meter', role: 'img', 'aria-label': label }, segs) : cycleGrid(cyc, sr, today),
       h('div', { class: 'counts tabular' },
         CFG.STATUS_ORDER.map((code) => h('span', {}, h('span', { 'aria-hidden': 'true' }, CFG.STATUS[code].emoji), CFG.STATUS[code].short + ' ' + fa(r.counts[code]))),
@@ -2055,7 +2100,7 @@
         onclick: () => { ui.openCycle = open ? null : c.id; render(); },
       },
         h('span', { class: 'row' }, h('b', {}, 'دوره ' + fa(c.number)), h('span', { class: 'badge ' + c.status }, CFG.CYCLE_STATUS[c.status])),
-        h('span', { class: 'small muted tabular' }, pct100(C.cycleScore(S, c, today).pct))),
+        h('span', { class: 'small muted tabular' }, scoreEl(earnedOfMax(C.cycleScore(S, c, today).pct, st, c)))),
       h('div', { class: 'small muted' }, C.formatJalali(st.start) + ' تا ' + C.formatJalali(st.end) + ' · ' + fa(st.total) + ' روز'),
       compactGoals(c.goals),
       choiceSummary(c),
